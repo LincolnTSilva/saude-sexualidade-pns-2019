@@ -290,12 +290,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="baixe-o-relatório-e-coloque-a-base-na-pasta-certa">3. Baixe o relatório e coloque a base na pasta certa</h2>
 <p><a href="downloads/relatorio.qmd" class="btn btn-primary"><i class="bi bi-download"></i> Baixar o relatório (.qmd)</a></p>
 <p>O relatório lê a base do curso de uma pasta <code>dados</code>, ao lado do arquivo <code>.qmd</code>. A base pode chegar de duas formas.</p>
-<p><strong>No curso, pelo pendrive.</strong> Copie o arquivo <code>pns_2019_selecionados.csv.gz</code> para uma pasta <code>dados</code>, criada ao lado do relatório (ou do Dia 1). Não renomeie nem descompacte o arquivo: o relatório lê o <code>.gz</code> direto.</p>
+<p><strong>No curso, pelo pendrive.</strong> Copie os dois arquivos do pendrive para uma pasta <code>dados</code>, criada ao lado do relatório (ou do Dia 1): a base do curso, <code>pns_2019_selecionados.csv.gz</code>, e o dicionário dos microdados do IBGE, <code>dicionario_PNS_microdados_2019.xls</code>, para consultar os códigos das variáveis. Não renomeie nem descompacte a base: o relatório lê o <code>.gz</code> direto.</p>
 <pre><code>minha-pasta/
 ├── relatorio.qmd   (ou dia1.qmd)
 └── dados/
-    └── pns_2019_selecionados.csv.gz</code></pre>
-<p><strong>Fora do curso, gerada pelo próprio relatório.</strong> Abra o relatório no RStudio, mude o parâmetro <code>gerar_base</code> para <code>true</code> no cabeçalho e clique em <strong>Render</strong>: o relatório baixa os microdados da PNS 2019 do IBGE (cerca de 28 MB) com o pacote <code>PNSIBGE</code> e grava a base na pasta <code>dados</code>. Depois, volte o parâmetro para <code>false</code>.</p>
+    ├── pns_2019_selecionados.csv.gz
+    └── dicionario_PNS_microdados_2019.xls</code></pre>
+<p><strong>Fora do curso, gerada pelo próprio relatório.</strong> Abra o relatório no RStudio, mude o parâmetro <code>gerar_base</code> para <code>true</code> no cabeçalho e clique em <strong>Render</strong>: o relatório baixa os microdados da PNS 2019 do IBGE (cerca de 28 MB) com o pacote <code>PNSIBGE</code> e grava na pasta <code>dados</code> a base e o dicionário. Depois, volte o parâmetro para <code>false</code>.</p>
 <p>Com a base na pasta <code>dados</code> e <code>gerar_base: false</code>, abra o relatório no RStudio e rode pelo botão <strong>Render</strong> ou pelo play dos blocos: o RStudio usa a pasta do <code>.qmd</code> como ponto de partida e encontra a base. Se a base não estiver lá, o relatório para com uma mensagem dizendo onde ela deveria estar.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
