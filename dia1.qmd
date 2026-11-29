@@ -172,7 +172,7 @@ knitr::opts_chunk$set(cache.extra = list(
 
 ### A geração da base
 
-A base do curso foi gerada a partir dos microdados da PNS 2019 com o pacote `PNSIBGE`. A função `get_pns()` baixa os microdados do IBGE e, com `selected = TRUE`, devolve só os moradores selecionados, com o peso do morador selecionado. O argumento `vars` escolhe as variáveis; as variáveis de identificação e do desenho amostral vêm sempre.
+A base do curso foi gerada a partir dos microdados da PNS 2019 com o pacote `PNSIBGE`. A função `get_pns()` baixa os microdados do IBGE e, com `selected = TRUE`, devolve só os moradores selecionados, com o peso do morador selecionado. Sem o argumento `vars`, que permite escolher variáveis, a função traz todas as perguntas da pesquisa, além das variáveis de identificação e do desenho amostral.
 
 O bloco abaixo só roda com o parâmetro `gerar_base: true`. Ele baixa o arquivo de microdados do IBGE (cerca de 28 MB) e grava na pasta `dados` a base do curso e uma cópia do dicionário dos microdados. Em sala, a base já está pronta nessa pasta.
 

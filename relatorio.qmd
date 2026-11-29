@@ -159,7 +159,7 @@ knitr::opts_chunk$set(cache.extra = list(
 
 ### A geração da base
 
-A base do curso foi gerada a partir dos microdados da PNS 2019 com o pacote `PNSIBGE`. A função `get_pns()` baixa os microdados do IBGE e, com `selected = TRUE`, devolve só os moradores selecionados, com o peso do morador selecionado. O argumento `vars` escolhe as variáveis; as variáveis de identificação e do desenho amostral vêm sempre.
+A base do curso foi gerada a partir dos microdados da PNS 2019 com o pacote `PNSIBGE`. A função `get_pns()` baixa os microdados do IBGE e, com `selected = TRUE`, devolve só os moradores selecionados, com o peso do morador selecionado. Sem o argumento `vars`, que permite escolher variáveis, a função traz todas as perguntas da pesquisa, além das variáveis de identificação e do desenho amostral.
 
 O bloco abaixo só roda com o parâmetro `gerar_base: true`. Ele baixa o arquivo de microdados do IBGE (cerca de 28 MB) e grava na pasta `dados` a base do curso e uma cópia do dicionário dos microdados. Em sala, a base já está pronta nessa pasta.
 
@@ -1103,6 +1103,8 @@ teste_violencia |>
 
 Ao nível de 5%, `r conclusao_teste(teste_violencia, 'diferença entre as taxas de violência de mulheres e homens')` (p-valores: `r p_valores_recortes(teste_violencia)`).
 
+Na @tbl-teste-violencia-sexo, a diferença é a taxa das mulheres menos a dos homens, em pontos percentuais. No Brasil, ela é positiva, de poucos pontos percentuais, e significativa ao nível de 5%. Com uma amostra grande, mesmo uma diferença pequena pode ser significativa: o teste diz se há evidência de diferença, e o tamanho dela precisa ser avaliado à parte.
+
 ### Sexo e cor ou raça
 
 A violência não atinge da mesma forma todas as mulheres, nem todos os homens. Cruzar o sexo com a cor ou raça mostra se as desigualdades se somam. O grupo "Outras" (amarelas e indígenas) tem amostra pequena, e os seus intervalos são largos.
@@ -1296,7 +1298,7 @@ bind_rows(amostra_orientacao, total) |>
                format.args = list(big.mark = '.', decimal.mark = ','))
 ```
 
-A @tbl-amostra-orientacao traz contagens da amostra, sem os pesos: ela mostra quantas pessoas sustentam cada estimativa, e não quantas há na população (as estimativas da população estão na @tbl-orientacao-sexo). A grande maioria da amostra se declarou heterossexual, para os dois sexos, e há mais pessoas em "não sabe ou recusou-se" do que em "homossexual ou bissexual". As mulheres são maioria em todos os grupos, exceto no de homossexuais ou bissexuais. O grupo "outra orientação" é tão pequeno que, sobretudo entre os homens, poucas vítimas já mudam bastante a taxa. Quanto menos pessoas no grupo, maior tende a ser o erro-padrão, e cada cruzamento a mais, como o do sexo, deixa os grupos ainda menores. Quando o indicador é raro, como a violência sexual, há ainda poucas vítimas em cada grupo.
+A @tbl-amostra-orientacao traz contagens da amostra, sem os pesos: ela mostra quantas pessoas sustentam cada estimativa, e não quantas há na população (as estimativas da população estão na primeira tabela do bloco 5). A grande maioria da amostra se declarou heterossexual, para os dois sexos, e há mais pessoas em "não sabe ou recusou-se" do que em "homossexual ou bissexual". As mulheres são maioria em todos os grupos, exceto no de homossexuais ou bissexuais. O grupo "outra orientação" é tão pequeno que, sobretudo entre os homens, poucas vítimas já mudam bastante a taxa. Quanto menos pessoas no grupo, maior tende a ser o erro-padrão, e cada cruzamento a mais, como o do sexo, deixa os grupos ainda menores. Quando o indicador é raro, como a violência sexual, há ainda poucas vítimas em cada grupo.
 
 As taxas de violência por orientação sexual:
 
@@ -1415,9 +1417,11 @@ tabela_teste(teste_orientacao)
 
 Ao nível de 5%, `r conclusao_teste(teste_orientacao, 'associação entre a violência e a orientação sexual')` (p-valores: `r p_valores_recortes(teste_orientacao)`). Com grupos pequenos, o teste tem pouco poder: não rejeitar a hipótese nula num recorte pode significar só que a amostra não basta para detectar a diferença. Nos recortes com poucas pessoas em alguma combinação de categorias, o `svychisq()` pode avisar que a aproximação do qui-quadrado pode estar incorreta. Esse aviso não é escondido, porque é um alerta real sobre a qualidade do teste.
 
+A @tbl-teste-violencia-orientacao mostra que, no Brasil, há evidência de associação entre a violência e a orientação sexual, mas não diz entre quais grupos está a diferença. Para isso, é preciso voltar à @fig-violencia-orientacao: a diferença mais nítida é a das pessoas homossexuais ou bissexuais, com taxas maiores do que as das heterossexuais.
+
 ### Quem não sabe ou se recusou a responder
 
-A taxa de pessoas que não sabem ou se recusaram a responder a orientação sexual também é um resultado. Ela mostra onde a pergunta encontra mais dificuldade, por exemplo entre as pessoas com menos anos de estudo, para quem termos como "heterossexual" podem ser pouco familiares.
+A taxa de pessoas que não sabem ou se recusaram a responder a orientação sexual também é um resultado. Ela mostra onde a pergunta encontra mais dificuldade. Uma hipótese é que termos como "heterossexual" sejam menos familiares para as pessoas com menos anos de estudo; a taxa por nível de instrução permite ver se os resultados são compatíveis com ela.
 
 ```{r}
 #| label: nao-sabe-recusou-instrucao
@@ -1436,6 +1440,8 @@ nao_sabe_recusou_instrucao |>
          instrucao = factor(instrucao, levels = unique(instrucao))) |>
   grafico_precisao(x = 'instrucao')
 ```
+
+A @fig-nao-sabe-recusou-instrucao mostra que, no Brasil, a menor taxa estimada de pessoas que não sabem ou se recusaram a responder a orientação sexual é a de quem tem superior completo, para os dois sexos. Entre as mulheres, o intervalo de confiança desse grupo não se sobrepõe ao de nenhum outro nível; entre os homens, sobrepõe-se apenas ao do médio completo e superior incompleto. A taxa, porém, não diminui a cada nível de instrução: a maior estimativa é a de quem tem fundamental completo e médio incompleto, embora o intervalo se sobreponha ao de quem não tem instrução ou tem fundamental incompleto. Em cada nível, os intervalos de mulheres e homens se sobrepõem. A dificuldade com os termos da pergunta pode explicar parte do resultado, mas a categoria junta "não sabe" e "recusou-se", e a figura não separa os dois motivos.
 
 ## 8. Parentalidade
 
@@ -1457,6 +1463,8 @@ tem_filho_idade <- taxa(desenho, 'tem_filho', por = c('faixa_etaria_15', 'sexo')
 grafico_precisao(tem_filho_idade, x = 'faixa_etaria_15')
 ```
 
+A @fig-tem-filho-idade mostra que, no Brasil, a taxa de homens que já tiveram filho é maior a cada grupo de idade, enquanto a de mulheres que já tiveram parto é maior a cada grupo até os 40 a 59 anos e fica praticamente igual entre as de 60 anos ou mais. Até os 39 anos, a taxa das mulheres é maior do que a dos homens, e os intervalos de confiança não se sobrepõem: a maior distância é a dos 15 a 29 anos. Dos 40 aos 59 anos, as taxas são próximas, e os intervalos se sobrepõem. A partir dos 60 anos, a ordem se inverte, e a taxa dos homens é a maior. O resultado sugere que as mulheres têm filhos mais cedo, mas a comparação pede cuidado: as perguntas não são iguais para os dois sexos, e grupos de idade diferentes são também gerações diferentes.
+
 ```{r}
 #| label: tbl-tem-filho-idade
 #| tbl-cap: "Taxa de homens que já tiveram filho biológico e de mulheres que já tiveram parto, entre as pessoas de 15 anos ou mais, por grupo de idade"
@@ -1466,6 +1474,8 @@ tem_filho_idade |>
   arrange(recorte, faixa_etaria_15, sexo) |>
   tabela_precisao()
 ```
+
+A @tbl-tem-filho-idade traz as mesmas estimativas da @fig-tem-filho-idade, com as medidas de precisão. No Brasil, o CV é baixo em todos os grupos de idade, para os dois sexos, porque a amostra é grande e as taxas não são pequenas. O maior CV é o das pessoas de 15 a 29 anos, o grupo com as menores taxas.
 
 O número médio de filhos (homens) e de partos (mulheres), pelos mesmos grupos de idade:
 
@@ -1481,6 +1491,8 @@ numero_filhos_idade |>
   arrange(recorte, faixa_etaria_15, sexo) |>
   tabela_precisao(unidade = 'filhos ou partos')
 ```
+
+A @tbl-numero-filhos mostra que, no Brasil, o número médio de filhos (homens) e de partos (mulheres) é maior nos grupos de idade mais velhos, para os dois sexos. Em todos os grupos, a média das mulheres é maior do que a dos homens, e os intervalos de confiança não se sobrepõem. Isso vale até entre as pessoas de 60 anos ou mais, em que a taxa dos homens que já tiveram filho é maior do que a das mulheres que já tiveram parto (@fig-tem-filho-idade): a taxa conta quem teve ao menos um, e a média, quantos. Como a média inclui quem não teve nenhum, ela é baixa entre os mais jovens. O CV é baixo em todos os grupos, e maior dos 15 aos 29 anos. Filhos e partos não são a mesma contagem, e parte da diferença entre os sexos pode vir das próprias perguntas.
 
 ### A idade dos homens no nascimento do primeiro filho
 
@@ -1500,6 +1512,8 @@ idade_primeiro_filho |>
   arrange(recorte, cor_raca) |>
   tabela_precisao(unidade = 'anos')
 ```
+
+A @tbl-idade-primeiro-filho mostra que, no Brasil, os homens brancos tiveram o primeiro filho mais tarde do que os pretos e os pardos: a diferença entre as médias é de mais de um ano e meio, e os intervalos de confiança não se sobrepõem. As médias dos homens pretos e dos pardos são praticamente iguais. No grupo "Outras", com a menor amostra, o intervalo é o mais largo e se sobrepõe ao dos brancos e, por muito pouco, ao dos pretos. A precisão é boa em todos os grupos, com CV baixo até em "Outras". A média só considera os homens que já são pais: ela não descreve os que ainda terão o primeiro filho.
 
 ### A participação dos homens no pré-natal
 
@@ -1524,6 +1538,8 @@ prenatal_situacao |>
   arrange(recorte, situacao) |>
   tabela_precisao()
 ```
+
+A @tbl-prenatal-situacao mostra que, no Brasil, a taxa de homens que acompanharam o pré-natal é maior no urbano do que no rural: a diferença é de mais de dez pontos percentuais, e os intervalos de confiança não se sobrepõem. O semáforo fica verde nos dois grupos, e o CV é maior no rural. Quem não acompanhou inclui os casos em que a parceira não fez pré-natal (bloco 4). Por isso, a diferença pode refletir tanto a participação dos homens quanto o acesso ao pré-natal, e a tabela não separa as duas coisas.
 
 ### Pais e mães jovens: uma regressão
 
@@ -1568,6 +1584,8 @@ razoes_chances |>
 ```
 
 Mantidas as outras características, a chance de uma mulher de 15 a 29 anos já ter tido parto é `r uma_casa(razoes_chances$estimate[razoes_chances$term == 'sexoMulher'])` vez(es) a chance de um homem da mesma idade já ter tido filho. Parte dessa diferença vem das próprias perguntas: as mulheres respondem sobre partos, e os homens sobre filhos que conhecem.
+
+A @tbl-regressao-filho mostra que, mantidas as outras características, as pessoas pretas e as pardas de 15 a 29 anos têm mais chance de já ter tido filho ou parto do que as brancas, e as que vivem no rural, mais do que as do urbano. Nos três níveis de instrução acima da referência, a chance é menor, e a menor estimativa é a do superior completo. Nenhum dos intervalos de confiança inclui o 1, e todos os efeitos são significativos ao nível de 5%. Os intervalos das pessoas pretas e das pardas se sobrepõem, assim como os dos três níveis de instrução entre si. A regressão mostra associações, e não causas: ter filho cedo também pode interromper os estudos, e a idade, que não está no modelo, se relaciona com a instrução e com ter filhos.
 
 ## 9. Seu indicador
 
@@ -1617,6 +1635,8 @@ violencia_parceiro |>
   tabela_precisao()
 ```
 
+A @tbl-seu-indicador mostra que, no Brasil, a taxa de violência por parceiro íntimo das mulheres é mais que o dobro da dos homens, e os intervalos de confiança não se sobrepõem. O semáforo fica verde para os dois sexos, com CV maior entre os homens, que têm a menor taxa. Diferente da @fig-agressor-sexo, em que o denominador são as vítimas, aqui ele são todas as pessoas de 18 anos ou mais. Como só o agressor da única ocorrência ou da mais grave de cada tipo é registrado, a taxa pode subestimar a violência por parceiro íntimo.
+
 ```{r}
 #| label: tbl-teste-seu-indicador
 #| tbl-cap: "Teste t da diferença entre as taxas de violência por parceiro íntimo de mulheres e homens"
@@ -1630,3 +1650,5 @@ teste_parceiro |>
 ```
 
 Ao nível de 5%, `r conclusao_teste(teste_parceiro, 'diferença entre as taxas de violência por parceiro íntimo de mulheres e homens')` (p-valores: `r p_valores_recortes(teste_parceiro)`).
+
+Na @tbl-teste-seu-indicador, a diferença é a taxa das mulheres menos a dos homens. No Brasil, ela é positiva e maior do que a da violência de qualquer tipo (@tbl-teste-violencia-sexo): a desigualdade entre os sexos aparece mais quando o agressor é um parceiro íntimo.
