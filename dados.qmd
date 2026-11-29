@@ -24,7 +24,8 @@ Por isso, as estimativas do curso usam o **peso do morador selecionado**, e não
 
 | Arquivo | Conteúdo | Usado em |
 |---|---|---|
-| Base do curso (`dados/pns_2019_selecionados.csv.gz`, cerca de 3 MB) | Versão reduzida dos microdados dos moradores selecionados, com as variáveis usadas no curso, em códigos, e as variáveis do desenho amostral (só o peso do morador selecionado) | Todo o relatório: lida com o `readr` no bloco 3 |
+| Base do curso (`dados/pns_2019_selecionados.csv.gz`, cerca de 21 MB) | Microdados dos moradores selecionados, com todas as variáveis, em códigos, e as variáveis do desenho amostral (só o peso do morador selecionado) | Todo o relatório: lida com o `readr` no bloco 3 |
+| Dicionário dos microdados (`dados/dicionario_PNS_microdados_2019.xls`) | Planilha do IBGE com o nome, a descrição, as categorias e os códigos de todas as variáveis da PNS 2019 | Consulta, ao construir ou recodificar variáveis. O [dicionário resumido](materiais.qmd#dicionário-resumido) traz só as variáveis usadas no relatório |
 
 O desenho amostral não precisa de arquivo próprio: com cerca de 90 mil moradores selecionados, a função `pns_design()` o monta a partir da base em menos de um segundo, no bloco 5.
 

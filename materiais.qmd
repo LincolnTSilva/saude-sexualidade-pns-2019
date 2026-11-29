@@ -21,7 +21,7 @@ Modelo para a atividade do bloco 9, disponível no [material do Dia 2](dia2.qmd)
 
 ## Dicionário resumido
 
-As variáveis da base do curso, com nome, descrição e categorias, conforme o dicionário dos microdados da PNS 2019. O dicionário completo está na [página de documentação dos microdados](https://ftp.ibge.gov.br/PNS/2019/Microdados/Documentacao/) do IBGE.
+As variáveis usadas no relatório, com nome, descrição e categorias, conforme o dicionário dos microdados da PNS 2019. A base do curso traz todas as variáveis dos moradores selecionados: as demais estão no dicionário completo, na pasta `dados` e na [página de documentação dos microdados](https://ftp.ibge.gov.br/PNS/2019/Microdados/Documentacao/) do IBGE.
 
 | Grupo | Variável | Descrição | Categorias ou valores |
 |---|---|---|---|
@@ -84,7 +84,7 @@ Os indicadores calculados no [relatório](relatorio.qmd), como na tabela "Das va
 | **Orientação sexual** | | | | |
 | Distribuição por orientação sexual | Distribuição | Pessoas em cada categoria | Pessoas de 18 anos ou mais | `orientacao_sexual` |
 | Taxa de pessoas homossexuais ou bissexuais | Taxa | Pessoas homossexuais ou bissexuais | Pessoas de 18 anos ou mais | `homo_bi` |
-| Taxa de não resposta à orientação sexual | Taxa | Pessoas que não sabem ou se recusaram a responder | Pessoas de 18 anos ou mais | `orientacao_nao_respondida` |
+| Taxa de pessoas que não sabem ou se recusaram a responder a orientação sexual | Taxa | Pessoas que não sabem ou se recusaram a responder | Pessoas de 18 anos ou mais | `nao_sabe_recusou` |
 | **Violência** | | | | |
 | Taxa de violência (qualquer tipo), psicológica, física e sexual nos 12 meses | Taxa | Vítimas de cada tipo | Pessoas de 18 anos ou mais | `violencia`, `violencia_psicologica`, `violencia_fisica`, `violencia_sexual` |
 | Taxa de violência sexual alguma vez na vida | Taxa | Vítimas, nos 12 meses ou antes | Pessoas de 18 anos ou mais | `violencia_sexual_vida` |

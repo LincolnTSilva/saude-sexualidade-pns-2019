@@ -2,6 +2,8 @@
 title: "Dia 2: violência, orientação sexual e parentalidade"
 subtitle: "3 horas · da análise das três dimensões ao indicador da turma"
 code-tools: true
+# Sem larguras fixas: cada coluna das tabelas se ajusta ao conteúdo
+tbl-colwidths: false
 code-links:
   - text: "Baixar o relatório completo (.qmd)"
     icon: download
@@ -115,16 +117,23 @@ recortes_texto <- function(x) {
 }
 
 # A conclusão sai da decisão de cada recorte, ao nível de 5%
-conclusao_teste <- function(teste) {
+# 'efeito' diz o que a rejeição da hipótese nula indica, por exemplo
+# 'diferença entre as taxas de violência de mulheres e homens'. Não rejeitar
+# não prova que não há efeito: a amostra só não traz evidência dele
+conclusao_teste <- function(teste, efeito) {
   rejeita <- teste$recorte[teste$rejeita_h0]
   nao_rejeita <- teste$recorte[!teste$rejeita_h0]
   if (length(nao_rejeita) == 0) {
-    'a hipótese nula é rejeitada em todos os recortes'
+    paste0('a hipótese nula é rejeitada em todos os recortes. Ou seja, há ',
+           'evidência de ', efeito, ' em todos eles')
   } else if (length(rejeita) == 0) {
-    'a hipótese nula não é rejeitada em nenhum recorte'
+    paste0('a hipótese nula não é rejeitada em nenhum recorte. Ou seja, a ',
+           'amostra não traz evidência de ', efeito)
   } else {
     paste0('a hipótese nula é rejeitada ', recortes_texto(rejeita),
-           ', mas não ', recortes_texto(nao_rejeita))
+           ', mas não ', recortes_texto(nao_rejeita), '. Ou seja, há ',
+           'evidência de ', efeito, ' ', recortes_texto(rejeita), ', mas não ',
+           recortes_texto(nao_rejeita))
   }
 }
 
@@ -136,7 +145,7 @@ p_valores_recortes <- function(teste) {
 
 # Tabela de um teste: recorte, estatística, p-valor e decisão
 tabela_teste <- function(teste) {
-  teste |>
+  tabela <- teste |>
     mutate(
       across(any_of(c('diferenca', 'estatistica_t', 'estatistica_f')), uma_casa),
       p_valor = p_valor_texto(p_valor),
@@ -146,8 +155,11 @@ tabela_teste <- function(teste) {
       Recorte = 'recorte', 'Diferença M - H (p.p.)' = 'diferenca',
       'Estatística t' = 'estatistica_t', 'Estatística F' = 'estatistica_f',
       'p-valor' = 'p_valor', 'Rejeita H0 (5%)?' = 'rejeita_h0'
-    ))) |>
-    knitr::kable(align = 'l')
+    )))
+
+  # Recorte e conclusão à esquerda; números à direita
+  knitr::kable(tabela, align = if_else(
+    names(tabela) %in% c('Recorte', 'Rejeita H0 (5%)?'), 'l', 'r'))
 }
 ```
 
@@ -173,6 +185,8 @@ violencia_sexo <- taxa(
 grafico_precisao(violencia_sexo, x = 'indicador')
 ```
 
+A @fig-violencia-sexo indica que, no Brasil, a taxa de violência (qualquer tipo) é maior entre as mulheres do que entre os homens. O mesmo acontece com a violência psicológica e com a sexual, e os intervalos de confiança dos dois sexos não se sobrepõem. Na violência física, as taxas são próximas e os intervalos se sobrepõem. A desigualdade é mais evidente na violência sexual alguma vez na vida: a taxa das mulheres é mais de três vezes a dos homens. Essa taxa considera um período maior do que as outras, que se referem aos 12 meses anteriores à entrevista. Mais adiante, um teste de hipóteses verifica se há evidência de diferença entre as taxas de mulheres e homens para a violência de qualquer tipo.
+
 ```{r}
 #| label: tbl-violencia-sexo
 #| tbl-cap: "Taxas de violência entre as pessoas de 18 anos ou mais, por tipo e sexo"
@@ -181,6 +195,10 @@ violencia_sexo |>
   arrange(recorte, indicador, sexo) |>
   tabela_precisao()
 ```
+
+A @tbl-violencia-sexo traz as mesmas estimativas da @fig-violencia-sexo, com as medidas de precisão. No Brasil, o CV é maior na violência sexual dos 12 meses, para os dois sexos, embora ela tenha o menor erro-padrão: é a menor das taxas, e poucas vítimas aparecem na amostra. Para a violência de qualquer tipo e a psicológica, que têm as maiores taxas, o CV é o menor. Mesmo na violência sexual, o CV ainda indica boa precisão para o Brasil, mas cruzar essa taxa com outras características, como a idade ou a cor ou raça, reduziria o número de vítimas em cada grupo e aumentaria o CV.
+
+A taxa de violência de qualquer tipo não é a soma das taxas dos três tipos: quem sofreu mais de um tipo de violência entra na taxa de cada um deles, mas uma vez só em "qualquer tipo". Por isso, ela fica entre a maior das três taxas e a soma delas. A taxa de violência sexual alguma vez na vida também não entra nessa conta: é de outro período e já inclui a violência sexual dos 12 meses.
 
 ### Mulheres e homens são vítimas na mesma proporção?
 
@@ -207,7 +225,7 @@ teste_violencia |>
   tabela_teste()
 ```
 
-Ao nível de 5%, `r conclusao_teste(teste_violencia)` (p-valores: `r p_valores_recortes(teste_violencia)`).
+Ao nível de 5%, `r conclusao_teste(teste_violencia, 'diferença entre as taxas de violência de mulheres e homens')` (p-valores: `r p_valores_recortes(teste_violencia)`).
 
 ### Sexo e cor ou raça
 
@@ -227,6 +245,8 @@ violencia_cor_sexo <- taxa(desenho_adultos, 'violencia', por = c('cor_raca', 'se
 grafico_precisao(violencia_cor_sexo, x = 'cor_raca')
 ```
 
+A @fig-violencia-cor-sexo mostra que, no Brasil, a taxa de violência (qualquer tipo) é maior entre as pessoas pretas e pardas do que entre as brancas, para os dois sexos. Entre brancos, pretos e pardos, a estimativa das mulheres é maior do que a dos homens, e as duas desigualdades se somam: as mulheres pretas têm a maior taxa estimada, e os homens brancos, a menor. Só entre as pessoas brancas os intervalos dos dois sexos não se sobrepõem, mas a sobreposição, sozinha, não permite descartar uma diferença nos outros grupos.
+
 ```{r}
 #| label: tbl-violencia-cor-sexo
 #| tbl-cap: "Taxa de violência (qualquer tipo, 12 meses) entre as pessoas de 18 anos ou mais, por cor ou raça e sexo"
@@ -236,6 +256,8 @@ violencia_cor_sexo |>
   arrange(recorte, cor_raca, sexo) |>
   tabela_precisao()
 ```
+
+A @tbl-violencia-cor-sexo traz as mesmas estimativas da @fig-violencia-cor-sexo, com as medidas de precisão. No Brasil, o CV é baixo entre as pessoas brancas, pretas e pardas, e um pouco maior entre as pretas, que são menos numerosas na amostra do que as brancas e as pardas. No grupo "Outras", que tem a menor amostra, o erro-padrão e o CV são bem maiores para os dois sexos. Por isso, embora a diferença estimada entre mulheres e homens seja a maior nesse grupo, ela é também a mais incerta.
 
 ### Quem agride e onde
 
@@ -264,39 +286,60 @@ agressor_sexo <- lapply(names(tipos_violencia), function(tipo) {
   bind_rows()
 ```
 
-```{r, fig.height = 6}
+```{r, fig.height = 9}
 #| label: fig-agressor-sexo
 #| fig-cap: "Distribuição das vítimas de 18 anos ou mais pelo agressor da única ocorrência ou da mais grave, por tipo de violência e sexo, com IC de 95%"
 
-agressor_sexo |>
+grafico_agressor <- agressor_sexo |>
   filter(recorte == 'Brasil') |>
-  ggplot(aes(x = estimativa, y = categoria, colour = sexo)) +
-  geom_pointrange(aes(xmin = ic_inf, xmax = ic_sup),
-                  position = position_dodge(width = 0.6)) +
+  mutate(texto = paste0(tipo, '<br>', categoria, '<br>', sexo, ': ',
+                        texto_ic(estimativa, ic_inf, ic_sup))) |>
+  # group define a posição dos pontos: nos gráficos horizontais, o primeiro
+  # grupo fica embaixo, então Mulher vem antes para Homem aparecer em cima,
+  # na mesma ordem da legenda
+  ggplot(aes(x = estimativa, y = categoria, colour = sexo, text = texto,
+             group = factor(sexo, levels = c('Mulher', 'Homem')))) +
+  geom_linerange(aes(xmin = ic_inf, xmax = ic_sup), na.rm = TRUE,
+                 position = position_dodge(width = 0.6)) +
+  geom_point(position = position_dodge(width = 0.6)) +
   facet_wrap(~ tipo, ncol = 1) +
   scale_colour_manual(values = cores_sexo) +
-  scale_y_discrete(limits = rev, labels = \(x) str_wrap(x, 25)) +
-  labs(x = 'Distribuição das vítimas (%)', y = NULL, colour = NULL,
-       subtitle = 'Brasil') +
-  theme_minimal() +
-  theme(legend.position = 'top')
+  # Rótulos longos quebrados em linhas de até 35 caracteres: com linhas mais
+  # curtas, os rótulos de três linhas se sobrepõem
+  scale_y_discrete(limits = rev, labels = \(x) str_wrap(x, 35)) +
+  labs(x = 'Distribuição das vítimas (%), Brasil', y = NULL, colour = NULL) +
+  theme_minimal()
+
+ggplotly(grafico_agressor, tooltip = 'text') |>
+  layout(legend = legenda_topo) |>
+  config(displayModeBar = FALSE)
 ```
+
+Na @fig-agressor-sexo, no Brasil, o perfil dos agressores é diferente para mulheres e homens em todos os tipos de violência. Entre as mulheres, os agressores mais frequentes são os parceiros íntimos (cônjuge, companheiro(a), namorado(a) ou ex), sobretudo, e os familiares, como pai, mãe, padrasto, madrasta, irmão(ã) e filho(a). Na violência sexual, quase todos os agressores desse conjunto são parceiros ou ex-parceiros. Entre os homens, o perfil se inverte: os agressores mais frequentes são pessoas de fora das relações íntimas e familiares, como amigo(a), colega ou vizinho(a) e pessoas desconhecidas. Na violência sexual contra homens, os intervalos de confiança são largos, e essa leitura é menos segura. Uma ressalva: a categoria "Outros" inclui outros parentes (código 07 do agressor). Por isso, "familiares" aqui são só os listados na figura.
 
 ```{r}
 #| label: tbl-agressor-sexo
 #| tbl-cap: "Distribuição das vítimas de 18 anos ou mais pelo agressor da única ocorrência ou da mais grave, por tipo de violência e sexo"
 
+# Os dois rótulos mais longos são encurtados só na tabela, para todas as linhas
+# terem a mesma altura; os rótulos completos estão na figura
 agressor_sexo |>
   arrange(recorte, tipo, sexo, categoria) |>
+  mutate(categoria = case_when(
+    str_detect(categoria, '^Cônjuge') ~ 'Parceiro(a) íntimo(a) ou ex',
+    str_detect(categoria, '^Pai, mãe') ~ 'Familiares (pais, irmãos, filhos)',
+    .default = as.character(categoria)
+  )) |>
   rename(agressor = categoria) |>
   tabela_precisao()
 ```
 
+A @tbl-agressor-sexo traz as mesmas estimativas da @fig-agressor-sexo, com as medidas de precisão. No Brasil, a precisão diminui da violência psicológica para a física e desta para a sexual, porque o número de vítimas na amostra é cada vez menor. Na psicológica e na física, o CV é baixo em todas as categorias. Na sexual, só a parcela de parceiros íntimos entre as mulheres tem CV baixo: nas demais categorias, para as mulheres e para os homens, o CV é mais alto, sobretudo entre os familiares, que são a menor parcela nos dois sexos. Por isso, as conclusões sobre a violência sexual devem se limitar às diferenças mais nítidas: a parcela de parceiros íntimos, maior entre as mulheres, e a de amigos, colegas ou vizinhos, maior entre os homens, embora os intervalos de confiança dos dois sexos quase se toquem.
+
 O local da ocorrência completa o quadro. Para a violência física:
 
 ```{r}
-#| label: tbl-local-fisica
-#| tbl-cap: "Distribuição das vítimas de violência física de 18 anos ou mais pelo local da única ocorrência ou da mais grave, por sexo"
+#| label: local-fisica
 #| cache: true
 #| cache.vars: 'local_fisica'
 
@@ -305,12 +348,45 @@ vitimas_fisica <- sem_avisos_inofensivos(
 )
 
 local_fisica <- distribuicao(vitimas_fisica, 'local_fisica')
+```
+
+```{r, fig.height = 4.5}
+#| label: fig-local-fisica
+#| fig-cap: "Distribuição das vítimas de violência física de 18 anos ou mais pelo local da única ocorrência ou da mais grave, por sexo, com IC de 95%"
+
+grafico_local <- local_fisica |>
+  filter(recorte == 'Brasil') |>
+  mutate(texto = paste0(categoria, '<br>', sexo, ': ',
+                        texto_ic(estimativa, ic_inf, ic_sup))) |>
+  # Como na figura do agressor, group põe Homem em cima
+  ggplot(aes(x = estimativa, y = categoria, colour = sexo, text = texto,
+             group = factor(sexo, levels = c('Mulher', 'Homem')))) +
+  geom_linerange(aes(xmin = ic_inf, xmax = ic_sup), na.rm = TRUE,
+                 position = position_dodge(width = 0.6)) +
+  geom_point(position = position_dodge(width = 0.6)) +
+  scale_colour_manual(values = cores_sexo) +
+  scale_y_discrete(limits = rev, labels = \(x) str_wrap(x, 25)) +
+  labs(x = 'Distribuição das vítimas (%), Brasil', y = NULL, colour = NULL) +
+  theme_minimal()
+
+ggplotly(grafico_local, tooltip = 'text') |>
+  layout(legend = legenda_topo) |>
+  config(displayModeBar = FALSE)
+```
+
+A @fig-local-fisica mostra que, no Brasil, o local da violência física é diferente para mulheres e homens, e os intervalos de confiança dos dois sexos não se sobrepõem em nenhum dos locais. Entre as mulheres, a grande maioria das vítimas foi agredida numa residência, o que combina com o perfil dos agressores da @fig-agressor-sexo, em que predominam os parceiros íntimos e os familiares. Entre os homens vítimas, a via pública ou outro local público é o local mais frequente, seguido da residência, e o trabalho e os outros locais têm parcelas maiores do que entre as mulheres vítimas.
+
+```{r}
+#| label: tbl-local-fisica
+#| tbl-cap: "Distribuição das vítimas de violência física de 18 anos ou mais pelo local da única ocorrência ou da mais grave, por sexo"
 
 local_fisica |>
   arrange(recorte, sexo, categoria) |>
   rename(local = categoria) |>
   tabela_precisao()
 ```
+
+A @tbl-local-fisica traz as mesmas estimativas da @fig-local-fisica, com as medidas de precisão. No Brasil, o CV é menor nos locais mais frequentes, a residência e a via pública, e maior nos menos frequentes. O maior CV é o do trabalho entre as mulheres, um local com poucas vítimas na amostra, e essa estimativa deve ser lida com mais cautela.
 
 ::: {.callout-note}
 ## Distribuições entre as vítimas
@@ -321,20 +397,30 @@ Nas distribuições por agressor e por local, o denominador são as vítimas, e 
 
 ### Violência segundo a orientação sexual
 
-A população que se declara homossexual ou bissexual é pequena, e a amostra também. O bloco anterior comparou homens e mulheres, grupos com dezenas de milhares de pessoas na amostra cada um. Aqui, a comparação é com grupos de algumas centenas ou dezenas de pessoas. Antes de estimar, vale contar quantas pessoas da amostra há em cada grupo:
+A população que se declara homossexual ou bissexual é pequena, e a amostra também. O bloco anterior comparou homens e mulheres, grupos com dezenas de milhares de pessoas na amostra cada um. Aqui, os grupos têm tamanhos muito diferentes: o de heterossexuais continua com dezenas de milhares de pessoas, mas o de homossexuais ou bissexuais tem algumas centenas em cada sexo, e o de outra orientação, só algumas dezenas. Antes de estimar, vale contar quantas pessoas da amostra há em cada grupo:
 
 ```{r}
 #| label: tbl-amostra-orientacao
 #| tbl-cap: "Pessoas de 18 anos ou mais na amostra, por orientação sexual e sexo"
 
-pns |>
+amostra_orientacao <- pns |>
   filter(adulto == 1) |>
   count(orientacao_sexual, sexo) |>
   pivot_wider(names_from = sexo, values_from = n) |>
+  # De fator para texto, para a linha do total caber na mesma coluna
+  mutate(orientacao_sexual = as.character(orientacao_sexual))
+
+# Linha com o total da amostra de cada sexo
+total <- amostra_orientacao |>
+  summarise(orientacao_sexual = 'Total', across(c(Homem, Mulher), sum))
+
+bind_rows(amostra_orientacao, total) |>
   rename('Orientação sexual' = orientacao_sexual) |>
-  knitr::kable(align = 'l',
+  knitr::kable(align = c('l', 'r', 'r'),
                format.args = list(big.mark = '.', decimal.mark = ','))
 ```
+
+A @tbl-amostra-orientacao traz contagens da amostra, sem os pesos: ela mostra quantas pessoas sustentam cada estimativa, e não quantas há na população (as estimativas da população estão na @tbl-orientacao-sexo). A grande maioria da amostra se declarou heterossexual, para os dois sexos, e há mais pessoas em "não sabe ou recusou-se" do que em "homossexual ou bissexual". As mulheres são maioria em todos os grupos, exceto no de homossexuais ou bissexuais. O grupo "outra orientação" é tão pequeno que, sobretudo entre os homens, poucas vítimas já mudam bastante a taxa. Quanto menos pessoas no grupo, maior tende a ser o erro-padrão, e cada cruzamento a mais, como o do sexo, deixa os grupos ainda menores. Quando o indicador é raro, como a violência sexual, há ainda poucas vítimas em cada grupo.
 
 As taxas de violência por orientação sexual:
 
@@ -356,14 +442,16 @@ violencia_orientacao <- taxa(
 grafico_precisao(violencia_orientacao, x = 'indicador', cor = 'orientacao_sexual')
 ```
 
-### O semáforo do coeficiente de variação
+A @fig-violencia-orientacao mostra que, no Brasil, as pessoas homossexuais ou bissexuais têm taxas de violência maiores do que as heterossexuais em todos os tipos, e os intervalos de confiança dos dois grupos não se sobrepõem. A taxa de violência de qualquer tipo é mais que o dobro da observada entre as pessoas heterossexuais, e a de violência sexual, mais de sete vezes. As pessoas que não sabem ou se recusaram a responder ficam numa posição intermediária: as suas taxas são maiores do que as das heterossexuais, exceto na violência sexual, em que os intervalos se sobrepõem, e menores do que as das homossexuais ou bissexuais. No grupo "outra orientação", os intervalos são muito largos, e a figura não permite conclusões.
+
+### O semáforo do coeficiente de variação 
 
 O coeficiente de variação ajuda a decidir se uma estimativa pode ser divulgada. Não há um limite único; uma convenção comum, usada aqui, é:
 
-- 🟢 **até 15%:** estimativa precisa;
+- 🟢 **até 15%:** estimativa precisa; 
 - 🟡 **de 15% a 30%:** usar com cautela, sempre com o intervalo de confiança;
 - 🔴 **mais de 30%:** estimativa imprecisa, que não deve ser divulgada sozinha;
-- ⚪ **sem casos na amostra:** nenhuma pessoa da amostra no numerador. A estimativa é 0%, mas não há como medir a sua precisão: o CV e o IC não existem.
+- ⚪ **sem casos na amostra:** nenhuma pessoa da amostra no numerador. A estimativa é 0%, mas não há como medir a sua precisão: o CV e o IC não existem. Um 0,0 com CV preenchido é diferente: há casos na amostra, e a taxa só ficou abaixo de 0,05% no arredondamento.
 
 ```{r}
 #| label: funcao-semaforo
@@ -371,7 +459,7 @@ O coeficiente de variação ajuda a decidir se uma estimativa pode ser divulgada
 # Classificação do CV pela convenção acima
 semaforo <- function(cv) {
   case_when(
-    is.na(cv) ~ '⚪ sem casos na amostra',
+    is.na(cv) ~ '⚪ sem casos',
     cv <= 15 ~ '🟢 até 15%',
     cv <= 30 ~ '🟡 15% a 30%',
     .default = '🔴 mais de 30%'
@@ -389,7 +477,9 @@ violencia_orientacao |>
   tabela_precisao()
 ```
 
-O semáforo fica vermelho com mais frequência na categoria "Outra orientação", que tem poucas dezenas de pessoas na amostra, e nos recortes geográficos. Quando a estimativa de um grupo é imprecisa, há três caminhos: agregar o grupo a outro com sentido teórico próximo, agregar o território (uma Grande Região em vez de uma UF, ou o Brasil), ou não divulgar a estimativa. Os três têm custos: agregar esconde diferenças dentro do grupo novo, e não divulgar tira o grupo da análise.
+A @tbl-violencia-orientacao traz as mesmas estimativas da @fig-violencia-orientacao, com as medidas de precisão e o semáforo do CV. No Brasil, o semáforo fica verde em todas as taxas das pessoas heterossexuais. Entre as homossexuais ou bissexuais e as que não sabem ou se recusaram a responder, fica verde em todas as taxas, menos na de violência sexual, em que fica amarelo: é o indicador mais raro, e há poucas vítimas em cada grupo. No grupo "outra orientação", nenhuma taxa fica verde: a de qualquer tipo e a psicológica ficam amarelas, e a física e a sexual, vermelhas. O semáforo resume a precisão, mas não substitui o intervalo de confiança: nesse grupo, mesmo as taxas amarelas têm intervalos muito largos.
+
+Quando a estimativa de um grupo é imprecisa, há três caminhos: agregar o grupo a outro com sentido teórico próximo, agregar o território (uma Grande Região em vez de uma UF, ou o Brasil), ou não divulgar a estimativa. Os três têm custos: agregar esconde diferenças dentro do grupo novo, e não divulgar tira o grupo da análise.
 
 ### Agregar ou separar?
 
@@ -423,6 +513,8 @@ violencia_orientacao_detalhada |>
   tabela_precisao()
 ```
 
+A @tbl-violencia-orientacao-detalhada mostra que, no Brasil, as pessoas homossexuais e as bissexuais têm taxas de violência maiores do que as heterossexuais, para os dois sexos, e os intervalos de confiança não se sobrepõem aos das heterossexuais. As estimativas das pessoas bissexuais são as maiores, sobretudo entre as mulheres, o que a agregação esconde. Mas os intervalos das pessoas homossexuais e bissexuais do mesmo sexo se sobrepõem, e a tabela, sozinha, não permite concluir que as duas taxas são diferentes. Entre mulheres e homens, os intervalos só não se sobrepõem no grupo heterossexual. O custo de separar, aqui também por sexo, aparece na precisão: o semáforo continua verde, mas o CV de cada grupo é bem maior do que o do grupo agregado na @tbl-violencia-orientacao, e o dos homens bissexuais fica perto do limite do amarelo.
+
 ### A violência depende da orientação sexual?
 
 O teste qui-quadrado de independência verifica se a violência (qualquer tipo) e a orientação sexual estão associadas:
@@ -445,25 +537,25 @@ teste_orientacao <- testa_independencia(desenho_adultos, 'violencia',
 tabela_teste(teste_orientacao)
 ```
 
-Ao nível de 5%, `r conclusao_teste(teste_orientacao)` (p-valores: `r p_valores_recortes(teste_orientacao)`). Com grupos pequenos, o teste tem pouco poder: não rejeitar a hipótese nula num recorte pode significar só que a amostra não basta para detectar a diferença. Nos recortes com poucas pessoas em alguma combinação de categorias, o `svychisq()` pode avisar que a aproximação do qui-quadrado pode estar incorreta. Esse aviso não é escondido, porque é um alerta real sobre a qualidade do teste.
+Ao nível de 5%, `r conclusao_teste(teste_orientacao, 'associação entre a violência e a orientação sexual')` (p-valores: `r p_valores_recortes(teste_orientacao)`). Com grupos pequenos, o teste tem pouco poder: não rejeitar a hipótese nula num recorte pode significar só que a amostra não basta para detectar a diferença. Nos recortes com poucas pessoas em alguma combinação de categorias, o `svychisq()` pode avisar que a aproximação do qui-quadrado pode estar incorreta. Esse aviso não é escondido, porque é um alerta real sobre a qualidade do teste.
 
-### Quem não respondeu
+### Quem não sabe ou se recusou a responder
 
 A taxa de pessoas que não sabem ou se recusaram a responder a orientação sexual também é um resultado. Ela mostra onde a pergunta encontra mais dificuldade, por exemplo entre as pessoas com menos anos de estudo, para quem termos como "heterossexual" podem ser pouco familiares.
 
 ```{r}
-#| label: nao-resposta-instrucao
+#| label: nao-sabe-recusou-instrucao
 #| cache: true
 
-nao_resposta_instrucao <- taxa(desenho_adultos, 'orientacao_nao_respondida',
+nao_sabe_recusou_instrucao <- taxa(desenho_adultos, 'nao_sabe_recusou',
                                por = c('instrucao', 'sexo'))
 ```
 
 ```{r, fig.height = 4.5}
-#| label: fig-nao-resposta-instrucao
+#| label: fig-nao-sabe-recusou-instrucao
 #| fig-cap: "Taxa de pessoas de 18 anos ou mais que não sabem ou se recusaram a responder a orientação sexual, por nível de instrução e sexo, com IC de 95%"
 
-nao_resposta_instrucao |>
+nao_sabe_recusou_instrucao |>
   mutate(instrucao = str_wrap(instrucao, 20),
          instrucao = factor(instrucao, levels = unique(instrucao))) |>
   grafico_precisao(x = 'instrucao')
@@ -559,7 +651,7 @@ prenatal_situacao |>
 
 ### Pais e mães jovens: uma regressão
 
-Entre as pessoas de 15 a 29 anos, a chance de já ter tido filho (homens) ou parto (mulheres) depende do sexo, da cor ou raça, do nível de instrução e da situação do domicílio. Uma regressão logística com o desenho amostral (`svyglm()` com `family = quasibinomial()`) estima o efeito de cada característica mantendo as outras fixas. O resultado é apresentado como **razão de chances**: acima de 1, a categoria tem mais chance de ter filho que a categoria de referência (homem, branca, sem instrução e fundamental incompleto, urbana); abaixo de 1, menos. A regressão é feita só para o Brasil.
+Entre as pessoas de 15 a 29 anos, a chance de já ter tido filho (homens) ou parto (mulheres) depende do sexo, da cor ou raça, do nível de instrução e da situação do domicílio. Uma regressão logística com o desenho amostral (`svyglm()` com `family = quasibinomial()`) estima o efeito de cada característica mantendo as outras fixas. O resultado é apresentado como **razão de chances**: acima de 1, a categoria tem mais chance de ter filho que a categoria de referência (homem, branca, sem instrução e fundamental incompleto, urbano); abaixo de 1, menos. A regressão é feita só para o Brasil.
 
 ```{r}
 #| label: tbl-regressao-filho
@@ -592,11 +684,11 @@ razoes_chances |>
   mutate(
     Termo = sapply(term, rotulo_termo),
     'Razão de chances' = uma_casa(estimate),
-    'IC de 95%' = paste0(uma_casa(conf.low), ' a ', uma_casa(conf.high)),
+    'IC de 95%' = paste0(uma_casa(conf.low), '\u00a0a\u00a0', uma_casa(conf.high)),
     'p-valor' = p_valor_texto(p.value)
   ) |>
   select(Termo, 'Razão de chances', 'IC de 95%', 'p-valor') |>
-  knitr::kable(align = 'l')
+  knitr::kable(align = c('l', 'r', 'r', 'r'))
 ```
 
 Mantidas as outras características, a chance de uma mulher de 15 a 29 anos já ter tido parto é `r uma_casa(razoes_chances$estimate[razoes_chances$term == 'sexoMulher'])` vez(es) a chance de um homem da mesma idade já ter tido filho. Parte dessa diferença vem das próprias perguntas: as mulheres respondem sobre partos, e os homens sobre filhos que conhecem.
@@ -678,7 +770,7 @@ teste_parceiro |>
   tabela_teste()
 ```
 
-Ao nível de 5%, `r conclusao_teste(teste_parceiro)` (p-valores: `r p_valores_recortes(teste_parceiro)`).
+Ao nível de 5%, `r conclusao_teste(teste_parceiro, 'diferença entre as taxas de violência por parceiro íntimo de mulheres e homens')` (p-valores: `r p_valores_recortes(teste_parceiro)`).
 
 <!-- dia: fim -->
 ## Encerramento

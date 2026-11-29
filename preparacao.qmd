@@ -48,16 +48,17 @@ for (pacote in pacotes) {
 
 O relatório lê a base do curso de uma pasta `dados`, ao lado do arquivo `.qmd`. A base pode chegar de duas formas.
 
-**No curso, pelo pendrive.** Copie o arquivo `pns_2019_selecionados.csv.gz` para uma pasta `dados`, criada ao lado do relatório (ou do Dia 1). Não renomeie nem descompacte o arquivo: o relatório lê o `.gz` direto.
+**No curso, pelo pendrive.** Copie os dois arquivos do pendrive para uma pasta `dados`, criada ao lado do relatório (ou do Dia 1): a base do curso, `pns_2019_selecionados.csv.gz`, e o dicionário dos microdados do IBGE, `dicionario_PNS_microdados_2019.xls`, para consultar os códigos das variáveis. Não renomeie nem descompacte a base: o relatório lê o `.gz` direto.
 
 ```
 minha-pasta/
 ├── relatorio.qmd   (ou dia1.qmd)
 └── dados/
-    └── pns_2019_selecionados.csv.gz
+    ├── pns_2019_selecionados.csv.gz
+    └── dicionario_PNS_microdados_2019.xls
 ```
 
-**Fora do curso, gerada pelo próprio relatório.** Abra o relatório no RStudio, mude o parâmetro `gerar_base` para `true` no cabeçalho e clique em **Render**: o relatório baixa os microdados da PNS 2019 do IBGE (cerca de 28 MB) com o pacote `PNSIBGE` e grava a base na pasta `dados`. Depois, volte o parâmetro para `false`.
+**Fora do curso, gerada pelo próprio relatório.** Abra o relatório no RStudio, mude o parâmetro `gerar_base` para `true` no cabeçalho e clique em **Render**: o relatório baixa os microdados da PNS 2019 do IBGE (cerca de 28 MB) com o pacote `PNSIBGE` e grava na pasta `dados` a base e o dicionário. Depois, volte o parâmetro para `false`.
 
 Com a base na pasta `dados` e `gerar_base: false`, abra o relatório no RStudio e rode pelo botão **Render** ou pelo play dos blocos: o RStudio usa a pasta do `.qmd` como ponto de partida e encontra a base. Se a base não estiver lá, o relatório para com uma mensagem dizendo onde ela deveria estar.
 
