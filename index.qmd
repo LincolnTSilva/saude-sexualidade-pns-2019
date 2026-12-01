@@ -1,6 +1,6 @@
 ---
 title: "Indicadores de orientação sexual, violência e parentalidade com dados da PNS em R"
-subtitle: "Minicurso 2 · 6 horas em 2 encontros de 3 horas · 1º e 2 de dezembro"
+subtitle: "Minicurso 2 · 6 horas em 2 encontros de 3 horas · 1 e 2 de dezembro"
 toc: false
 ---
 
@@ -63,15 +63,10 @@ Desta vez, a leitura da base e o código de preparação andam mais rápido, par
 
 | | |
 |---|---|
-| **Datas** | 1º e 2 de dezembro de 2026, das 9:30 às 12:30 |
+| **Datas** | 1 e 2 de dezembro |
 | **Carga horária** | 6 horas, em 2 encontros de 3 horas |
 | **Local** | Laboratório de informática da universidade |
 | **Pré-requisito** | Alguma familiaridade com R |
 | **Programas** | R, RStudio e Quarto |
 | **Pacotes do R** | `dplyr`, `tidyr`, `stringr`, `readr`, `ggplot2`, `plotly`, `survey`, `srvyr`, `broom` e `PNSIBGE` |
 | **Dados** | Pesquisa Nacional de Saúde 2019, microdados (IBGE) |
-
-::: {.callout-tip}
-## Antes do curso
-Os computadores do laboratório já estarão configurados. Se quiser acompanhar também no seu computador, veja a página [Preparação](preparacao.qmd).
-:::

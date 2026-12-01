@@ -2,11 +2,6 @@
 title: "Preparação"
 ---
 
-::: {.callout-note}
-## No laboratório
-Os computadores do laboratório estarão configurados antes do curso, com R, RStudio, pacotes, projeto e base de dados. Esta página é para quem quiser acompanhar também no próprio computador.
-:::
-
 ## 1. Instale os programas
 
 | Programa | Onde baixar |
@@ -61,10 +56,5 @@ minha-pasta/
 **Fora do curso, gerada pelo próprio relatório.** Abra o relatório no RStudio, mude o parâmetro `gerar_base` para `true` no cabeçalho e clique em **Render**: o relatório baixa os microdados da PNS 2019 do IBGE (cerca de 28 MB) com o pacote `PNSIBGE` e grava na pasta `dados` a base e o dicionário. Depois, volte o parâmetro para `false`.
 
 Com a base na pasta `dados` e `gerar_base: false`, abra o relatório no RStudio e rode pelo botão **Render** ou pelo play dos blocos: o RStudio usa a pasta do `.qmd` como ponto de partida e encontra a base. Se a base não estiver lá, o relatório para com uma mensagem dizendo onde ela deveria estar.
-
-::: {.callout-warning}
-## Instale os pacotes antes do curso
-A base vem pronta, mas os pacotes não. Instale-os antes da aula, pelo passo 2 desta página: na rede do local do curso, alguns sites podem estar bloqueados.
-:::
 
 Mais detalhes sobre os arquivos na página [Dados](dados.qmd).

@@ -15,13 +15,9 @@ title: "Materiais"
 
 [<i class="bi bi-download"></i> Baixar o relatório (.qmd)](downloads/relatorio.qmd){.btn .btn-primary}
 
-## Ficha de indicador
-
-Modelo para a atividade do bloco 9, disponível no [material do Dia 2](dia2.qmd).
-
 ## Dicionário resumido
 
-As variáveis usadas no relatório, com nome, descrição e categorias, conforme o dicionário dos microdados da PNS 2019. A base do curso traz todas as variáveis dos moradores selecionados: as demais estão no dicionário completo, na pasta `dados` e na [página de documentação dos microdados](https://ftp.ibge.gov.br/PNS/2019/Microdados/Documentacao/) do IBGE.
+As variáveis usadas no relatório e outras úteis para exercícios e novos indicadores, com nome, descrição e categorias, conforme o dicionário dos microdados da PNS 2019. A base do curso traz todas as variáveis dos moradores selecionados: as demais estão no dicionário completo, na pasta `dados` e na [página de documentação dos microdados](https://ftp.ibge.gov.br/PNS/2019/Microdados/Documentacao/) do IBGE.
 
 | Grupo | Variável | Descrição | Categorias ou valores |
 |---|---|---|---|
@@ -46,13 +42,13 @@ As variáveis usadas no relatório, com nome, descrição e categorias, conforme
 | Violência | `V001` | Privacidade assegurada na aplicação do módulo | 1 Sim; 2 Não |
 | Violência | `V00101` | Quem preencheu o questionário do módulo | 1 Próprio morador; 2 Entrevistador |
 | Violência | `V00201` a `V00205` | Violência psicológica nos 12 meses: ofendido ou humilhado; gritaram ou xingaram; ameaçado ou exposto pelas redes sociais; ameaçaram ferir alguém importante; destruíram algo de propósito | 1 Sim; 2 Não |
-| Violência | `V006`, `V018`, `V032` | Agressor da violência psicológica, física e sexual | 01 Cônjuge; 02 Ex-cônjuge; 03 Parceiro(a), namorado(a) ou ex; 04 Pai, mãe, padrasto ou madrasta; 05 Filho(a); 06 Irmão(ã); 07 Outro parente; 08 Amigo(a), colega ou vizinho(a); 09 Empregado(a); 10 Patrão ou chefe; 11 Pessoa desconhecida; 12 Policial; 13 Outro |
-| Violência | `V007`, `V019`, `V033` | Local da violência psicológica, física e sexual | 1 Residência; 2 Trabalho; 3 Estabelecimento de ensino; 4 Bar ou restaurante; 5 Via pública; 6 Internet (só `V007`) ou outro; 7 Outro (só `V007`) |
+| Violência | `V006`, `V018`, `V032` | Agressor da violência psicológica, física e sexual | 01 Cônjuge; 02 Ex-cônjuge; 03 Parceiro(a), namorado(a) ou ex; 04 Pai, mãe, padrasto ou madrasta; 05 Filho(a) ou enteado(a); 06 Irmão(ã); 07 Outro parente; 08 Amigo(a), colega ou vizinho(a); 09 Empregado(a); 10 Patrão ou chefe; 11 Pessoa desconhecida; 12 Policial; 13 Outro |
+| Violência | `V007`, `V019`, `V033` | Local da violência psicológica, física e sexual | 1 Residência; 2 Trabalho; 3 Estabelecimento de ensino; 4 Bar ou restaurante; 5 Via pública ou outro local público; `V007`: 6 Internet, redes sociais ou celular, 7 Outro; `V019` e `V033`: 6 Outro |
 | Violência | `V01401` a `V01405` | Violência física nos 12 meses: tapa; empurrado ou segurado com força; soco ou chute; estrangulado ou queimado; ameaçado ou ferido com arma ou objeto | 1 Sim; 2 Não |
 | Violência | `V02701`, `V02702` | Violência sexual nos 12 meses: tocado ou exposto contra a vontade; forçado a relações ou atos sexuais | 1 Sim; 2 Não |
 | Violência | `V02801`, `V02802` | As mesmas situações de violência sexual, alguma vez na vida (para quem respondeu não nos 12 meses) | 1 Sim; 2 Não |
 | Violência | `V034` | Nos últimos 12 meses, deixou de realizar atividades habituais por causa da violência sofrida | 1 Sim; 2 Não |
-| Atividade sexual | `Y001`, `Y00101` | Primeira relação sexual e idade em que ocorreu | `Y001`: 1 Idade em anos; 2 Nunca teve; 3 Não sabe; 4 Recusou-se |
+| Atividade sexual | `Y001`, `Y00101` | Primeira relação sexual e idade em que ocorreu | `Y001`: 1 Idade em anos; 2 Nunca teve; 3 Não sabe ou não lembra; 4 Recusou-se |
 | Atividade sexual | `Y002` | Teve relações sexuais nos últimos 12 meses | 1 Sim; 2 Não; 3 Recusou-se |
 | Atividade sexual | `Y003` | Frequência de uso de camisinha nos últimos 12 meses | 1 Sempre; 2 Às vezes; 3 Nenhuma vez; 4 Recusou-se |
 | Orientação sexual | `Y008` | Qual é a sua orientação sexual? | 1 Heterossexual; 2 Bissexual; 3 Homossexual; 4 Outra; 5 Não sabe; 6 Recusou-se |
@@ -67,11 +63,11 @@ As variáveis usadas no relatório, com nome, descrição e categorias, conforme
 | Paternidade | `Z009` a `Z012` | Exames solicitados e feitos; incentivo a palestras; informado sobre participar do parto | 1 Sim; 2 Não; 9 Ignorado |
 | Maternidade | `S065` | Alguma vez ficou grávida | 1 Sim; 2 Não; 9 Ignorado |
 | Maternidade | `S066` | Número de partos | 00 a 30; 99 Ignorado |
-| Maternidade | `S06701` a `S06703` | Data do último parto (dia, mês e ano) | |
+| Maternidade | `S06701` a `S06703` | Data do último parto (dia, mês e ano) | Dia e mês: 99 Ignorado; ano: 9999 Ignorado (na base) |
 | Saúde da mulher | `R031` | Teve relações sexuais nos últimos 12 meses | 1 Sim; 2 Não; 3 Recusou-se; 9 Ignorado |
 | Saúde da mulher | `R032` | Participou de grupo de planejamento familiar nos últimos 12 meses | 1 Sim; 2 Não; 9 Ignorado |
 | Saúde da mulher | `R034` | Usa algum método para evitar a gravidez | 1 Sim; 2 Não; 9 Ignorado |
-| Saúde da mulher | `VDR001` | Método contraceptivo mais eficaz que usa | 1 Laqueadura; 2 Vasectomia do parceiro; 3 DIU; 4 Injeção; 5 Pílula; 6 Camisinha masculina; 7 Outro |
+| Saúde da mulher | `VDR001` | Método contraceptivo mais eficaz que usa | 1 Laqueadura; 2 Vasectomia do parceiro; 3 DIU; 4 Injeção; 5 Pílula; 6 Camisinha masculina; 7 Outro método moderno; 8 Tabelinha/Billings; 9 Outro método tradicional |
 
 : Fonte: IBGE, dicionário dos microdados da PNS 2019. Nas perguntas de um módulo, o valor fica vazio (`NA`) para as pessoas fora do público da pergunta.
 
