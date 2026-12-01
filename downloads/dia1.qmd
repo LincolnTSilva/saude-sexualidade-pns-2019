@@ -1029,26 +1029,25 @@ homo_bi_idade |>
 
 A @tbl-homo-bi-idade traz as mesmas estimativas da @fig-homo-bi-idade, com as medidas de precisão. No Brasil, o CV é maior entre as pessoas de 60 anos ou mais, sobretudo entre as mulheres, embora o erro-padrão desse grupo seja o menor: como a taxa é muito pequena, mesmo um erro pequeno é grande em relação a ela. O bloco 7 volta a esse ponto, com uma classificação do CV.
 
-A taxa de pessoas que não sabem ou se recusaram a responder a orientação sexual, também por grupo de idade e sexo:
+Os resultados devem ser lidos com as ressalvas do bloco 1: a pergunta capta a autoidentificação, e a resposta pode ser afetada pelo estigma e pela falta de privacidade. O bloco 7 volta à categoria "não sabe ou recusou-se", por nível de instrução.
+
+### Exercício: quem não sabe ou se recusou a responder explica a diferença entre as idades?
+
+Na @fig-homo-bi-idade, a taxa de pessoas homossexuais ou bissexuais é menor nos grupos de idade mais velhos. Uma explicação possível é que as pessoas mais velhas tenham mais dificuldade ou menos disposição para responder à pergunta. Se fosse assim, o que se esperaria da taxa de "não sabe ou recusou-se" em cada grupo de idade?
+
+1. Calcule a taxa de pessoas que não sabem ou se recusaram a responder (`nao_sabe_recusou`) por grupo de idade e sexo, entre as pessoas de 18 anos ou mais.
+2. Faça o gráfico, como na @fig-homo-bi-idade.
+3. Compare os dois gráficos, no Brasil: a taxa de "não sabe ou recusou-se" explica a diferença entre as idades na taxa de pessoas homossexuais ou bissexuais? O que essa comparação não permite saber?
 
 ```{r}
-#| label: nao-sabe-recusou-idade
-#| cache: true
+#| label: exercicio-nao-sabe-recusou
 
-nao_sabe_recusou_idade <- taxa(
-  desenho_adultos,
-  'nao_sabe_recusou',
-  por = c('faixa_etaria', 'sexo')
-)
+# 1. A taxa por grupo de idade e sexo
+
+
+# 2. O gráfico
+
+
 ```
 
-```{r, fig.height = 4.5}
-#| label: fig-nao-sabe-recusou-idade
-#| fig-cap: "Taxa de pessoas de 18 anos ou mais que não sabem ou se recusaram a responder a orientação sexual, por grupo de idade e sexo, com IC de 95%"
-
-grafico_precisao(nao_sabe_recusou_idade, x = 'faixa_etaria')
-```
-
-A @fig-homo-bi-idade e a @fig-nao-sabe-recusou-idade devem ser lidas juntas. No Brasil, as pessoas de 18 a 29 anos têm as maiores taxas nas duas figuras: são as que mais se declaram homossexuais ou bissexuais e também as que mais não sabem ou se recusam a responder. A partir dos 30 anos, porém, as duas taxas se comportam de forma diferente: a de homossexuais ou bissexuais continua menor a cada grupo, e a de "não sabe ou recusou-se" não segue uma tendência única. Por isso, entre as pessoas mais velhas, a taxa de "não sabe ou recusou-se" é bem maior do que a taxa de homossexuais ou bissexuais, e a possível subestimação desse grupo pesa mais, em termos relativos. Mesmo assim, essa categoria não parece explicar sozinha a diferença entre as idades: ainda que todas as pessoas que não souberam ou se recusaram a responder fossem homossexuais ou bissexuais, a soma das duas taxas seria maior entre os jovens.
-
-Os resultados devem ser lidos com as ressalvas do bloco 1: a pergunta capta a autoidentificação, e a resposta pode ser afetada pelo estigma e pela falta de privacidade. O bloco 7 volta à categoria "não sabe ou recusou-se", por nível de instrução.
+**Sua análise:**
