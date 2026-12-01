@@ -147,14 +147,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="./dia1.html">
  <span class="dropdown-text">Dia 1: da pesquisa aos primeiros indicadores</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="./dia2.html">
- <span class="dropdown-text">Dia 2: violência, orientação sexual e parentalidade</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./relatorio.html">
- <span class="dropdown-text">Relatório</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -174,13 +166,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Sobre</span></a>
   </li>  
 </ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/LincolnTSilva/saude-sexualidade-pns-2019"> <i class="bi bi-github" role="img" aria-label="Repositório no GitHub">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
-</ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
@@ -198,7 +183,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#instale-os-programas" id="toc-instale-os-programas" class="nav-link active" data-scroll-target="#instale-os-programas">1. Instale os programas</a></li>
   <li><a href="#instale-os-pacotes" id="toc-instale-os-pacotes" class="nav-link" data-scroll-target="#instale-os-pacotes">2. Instale os pacotes</a></li>
-  <li><a href="#baixe-o-relatório-e-coloque-a-base-na-pasta-certa" id="toc-baixe-o-relatório-e-coloque-a-base-na-pasta-certa" class="nav-link" data-scroll-target="#baixe-o-relatório-e-coloque-a-base-na-pasta-certa">3. Baixe o relatório e coloque a base na pasta certa</a></li>
+  <li><a href="#baixe-o-dia-1-e-coloque-a-base-na-pasta-certa" id="toc-baixe-o-dia-1-e-coloque-a-base-na-pasta-certa" class="nav-link" data-scroll-target="#baixe-o-dia-1-e-coloque-a-base-na-pasta-certa">3. Baixe o Dia 1 e coloque a base na pasta certa</a></li>
   </ul>
 </nav>
     </div>
@@ -224,19 +209,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>No laboratório
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Os computadores do laboratório estarão configurados antes do curso, com R, RStudio, pacotes, projeto e base de dados. Esta página é para quem quiser acompanhar também no próprio computador.</p>
-</div>
-</div>
 <section id="instale-os-programas" class="level2">
 <h2 class="anchored" data-anchor-id="instale-os-programas">1. Instale os programas</h2>
 <table class="caption-top table">
@@ -286,31 +258,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  }</span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="baixe-o-relatório-e-coloque-a-base-na-pasta-certa" class="level2">
-<h2 class="anchored" data-anchor-id="baixe-o-relatório-e-coloque-a-base-na-pasta-certa">3. Baixe o relatório e coloque a base na pasta certa</h2>
-<p><a href="downloads/relatorio.qmd" class="btn btn-primary"><i class="bi bi-download"></i> Baixar o relatório (.qmd)</a></p>
-<p>O relatório lê a base do curso de uma pasta <code>dados</code>, ao lado do arquivo <code>.qmd</code>. A base pode chegar de duas formas.</p>
-<p><strong>No curso, pelo pendrive.</strong> Copie os dois arquivos do pendrive para uma pasta <code>dados</code>, criada ao lado do relatório (ou do Dia 1): a base do curso, <code>pns_2019_selecionados.csv.gz</code>, e o dicionário dos microdados do IBGE, <code>dicionario_PNS_microdados_2019.xls</code>, para consultar os códigos das variáveis. Não renomeie nem descompacte a base: o relatório lê o <code>.gz</code> direto.</p>
+<section id="baixe-o-dia-1-e-coloque-a-base-na-pasta-certa" class="level2">
+<h2 class="anchored" data-anchor-id="baixe-o-dia-1-e-coloque-a-base-na-pasta-certa">3. Baixe o Dia 1 e coloque a base na pasta certa</h2>
+<p><a href="downloads/dia1.qmd" class="btn btn-primary"><i class="bi bi-download"></i> Baixar o Dia 1 (.qmd)</a></p>
+<p>O Dia 1 lê a base do curso de uma pasta <code>dados</code>, ao lado do arquivo <code>.qmd</code>. A base pode chegar de duas formas.</p>
+<p><strong>No curso, pelo pendrive.</strong> Copie os dois arquivos do pendrive para uma pasta <code>dados</code>, criada ao lado do arquivo do Dia 1: a base do curso, <code>pns_2019_selecionados.csv.gz</code>, e o dicionário dos microdados do IBGE, <code>dicionario_PNS_microdados_2019.xls</code>, para consultar os códigos das variáveis. Não renomeie nem descompacte a base: o arquivo lê o <code>.gz</code> direto.</p>
 <pre><code>minha-pasta/
-├── relatorio.qmd   (ou dia1.qmd)
+├── dia1.qmd
 └── dados/
     ├── pns_2019_selecionados.csv.gz
     └── dicionario_PNS_microdados_2019.xls</code></pre>
-<p><strong>Fora do curso, gerada pelo próprio relatório.</strong> Abra o relatório no RStudio, mude o parâmetro <code>gerar_base</code> para <code>true</code> no cabeçalho e clique em <strong>Render</strong>: o relatório baixa os microdados da PNS 2019 do IBGE (cerca de 28 MB) com o pacote <code>PNSIBGE</code> e grava na pasta <code>dados</code> a base e o dicionário. Depois, volte o parâmetro para <code>false</code>.</p>
-<p>Com a base na pasta <code>dados</code> e <code>gerar_base: false</code>, abra o relatório no RStudio e rode pelo botão <strong>Render</strong> ou pelo play dos blocos: o RStudio usa a pasta do <code>.qmd</code> como ponto de partida e encontra a base. Se a base não estiver lá, o relatório para com uma mensagem dizendo onde ela deveria estar.</p>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Aviso</span>Instale os pacotes antes do curso
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>A base vem pronta, mas os pacotes não. Instale-os antes da aula, pelo passo 2 desta página: na rede do local do curso, alguns sites podem estar bloqueados.</p>
-</div>
-</div>
+<p><strong>Fora do curso, gerada pelo próprio Dia 1.</strong> Abra o arquivo no RStudio, mude o parâmetro <code>gerar_base</code> para <code>true</code> no cabeçalho e clique em <strong>Render</strong>: o arquivo baixa os microdados da PNS 2019 do IBGE (cerca de 28 MB) com o pacote <code>PNSIBGE</code> e grava na pasta <code>dados</code> a base e o dicionário. Depois, volte o parâmetro para <code>false</code>.</p>
+<p>Com a base na pasta <code>dados</code> e <code>gerar_base: false</code>, abra o Dia 1 no RStudio e rode pelo botão <strong>Render</strong> ou pelo play dos blocos: o RStudio usa a pasta do <code>.qmd</code> como ponto de partida e encontra a base. Se a base não estiver lá, a execução para com uma mensagem dizendo onde ela deveria estar.</p>
 <p>Mais detalhes sobre os arquivos na página <a href="./dados.html">Dados</a>.</p>
 
 
