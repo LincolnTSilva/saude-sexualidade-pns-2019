@@ -11,7 +11,7 @@ code-links:
     href: downloads/dia1.qmd
 params:
   # Recortes geográficos, além do Brasil: siglas de UF ou nomes de Grandes
-  # Regiões (a definir na construção do relatório)
+  # Regiões
   recortes: ["RJ"]
   gerar_base: false
 ---
@@ -641,7 +641,7 @@ desenho |>
   mutate(across(starts_with('proporcao_homo_bi'), ~ .x * 100))
 ```
 
-- **Intervalo de confiança de 95%:** Para proporções, o IC é calculado na escala logit (`prop_method = 'xlogit'`), que mantém os limites entre 0% e 100%.
+- **Intervalo de confiança de 95%:** para proporções, o IC é calculado na escala logit (`prop_method = 'xlogit'`), que mantém os limites entre 0% e 100%.
 - **Coeficiente de variação:** o erro-padrão dividido pela estimativa, em %. Permite comparar a precisão de estimativas de escalas diferentes. No bloco 7, ele vira um semáforo.
 
 ::: {.callout-note}

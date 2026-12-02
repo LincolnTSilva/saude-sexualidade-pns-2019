@@ -11,7 +11,7 @@ code-links:
     href: downloads/relatorio.qmd
 params:
   # Recortes geográficos, além do Brasil: siglas de UF ou nomes de Grandes
-  # Regiões (a definir na construção do relatório)
+  # Regiões
   recortes: ["RJ"]
   gerar_base: false
 ---
@@ -644,7 +644,7 @@ desenho |>
   mutate(across(starts_with('proporcao_homo_bi'), ~ .x * 100))
 ```
 
-- **Intervalo de confiança de 95%:** Para proporções, o IC é calculado na escala logit (`prop_method = 'xlogit'`), que mantém os limites entre 0% e 100%.
+- **Intervalo de confiança de 95%:** para proporções, o IC é calculado na escala logit (`prop_method = 'xlogit'`), que mantém os limites entre 0% e 100%.
 - **Coeficiente de variação:** o erro-padrão dividido pela estimativa, em %. Permite comparar a precisão de estimativas de escalas diferentes. No bloco 7, ele vira um semáforo.
 
 ::: {.callout-note}
@@ -1308,7 +1308,7 @@ teste_violencia |>
 
 Ao nível de 5%, `r conclusao_teste(teste_violencia, 'diferença entre mulheres e homens na proporção de vítimas de violência')` (p-valores: `r p_valores_recortes(teste_violencia)`).
 
-Na @tbl-teste-violencia-sexo, a diferença é a proporção de vítimas entre as mulheres menos a proporção entre os homens, em pontos percentuais. No Brasil, ela é positiva, de poucos pontos percentuais, e significativa ao nível de 5%. Com uma amostra grande, mesmo uma diferença pequena pode ser significativa: o teste diz se há evidência de diferença, e o tamanho dela precisa ser avaliado à parte.
+Na @tbl-teste-violencia-sexo, a diferença é a proporção de vítimas entre as mulheres menos a proporção entre os homens, em pontos percentuais. No Brasil, ela é positiva, de poucos pontos percentuais, e significativa ao nível de 5%. Com a amostra do Brasil, de dezenas de milhares de pessoas, mesmo uma diferença pequena pode ser significativa: o teste diz se há evidência de diferença, e o tamanho dela precisa ser avaliado à parte.
 
 ### Sexo e cor ou raça
 
@@ -1639,7 +1639,7 @@ razoes_violencia |>
 
 ```{r, fig.height = 6}
 #| label: fig-regressao-violencia
-#| fig-cap: "Razões de chances de sofrer violência (12 meses) segundo a orientação sexual e o sexo, pessoas de 18 anos ou mais, Brasil, com IC de 95% (escala logarítmica)"
+#| fig-cap: "Razões de chances de sofrer violência (12 meses) segundo a orientação sexual e o sexo, pessoas de 18 anos ou mais, Brasil, com IC de 95%. Os valores são razões de chances; o eixo está em escala logarítmica, em que a distância de 1 a 2 é igual à de 2 a 4"
 
 # Número com duas casas decimais, para o texto do mouse
 duas_casas <- function(x) format(round(x, 2), nsmall = 2, decimal.mark = ',')
@@ -1692,7 +1692,11 @@ grafico_razoes <- razoes_violencia |>
   geom_point(position = position_dodge(width = 0.7)) +
   scale_y_discrete(limits = rev) +
   scale_colour_viridis_d(end = 0.85) +
-  labs(x = 'Razão de chances (escala logarítmica)', y = NULL, colour = NULL) +
+  labs(
+    x = 'Razão de chances (eixo em escala logarítmica)',
+    y = NULL,
+    colour = NULL
+  ) +
   theme_minimal()
 
 # Escala logarítmica no plotly, e livre: ao esconder um grupo na legenda
@@ -1719,9 +1723,9 @@ ggplotly(grafico_razoes, tooltip = 'text') |>
   config(displayModeBar = FALSE)
 ```
 
-A @tbl-regressao-violencia e a @fig-regressao-violencia mostram que, no Brasil, mantido o sexo, a chance de sofrer violência é maior entre as pessoas homossexuais ou bissexuais do que entre as heterossexuais, nos quatro tipos, com p-valores abaixo de 0,001. A razão de chances cresce com a gravidade da violência: é de mais de três na de qualquer tipo e na psicológica, de mais de quatro na física e de quase oito na sexual. As pessoas que não sabem ou se recusaram a responder também têm chance maior do que as heterossexuais, exceto na violência sexual. As estimativas de "outra orientação" vêm de um grupo muito pequeno e são muito imprecisas: na figura, os seus intervalos de confiança são os mais largos. Clicar em "Outra orientação" na legenda esconde esse grupo, e a escala se ajusta aos demais. Mantida a orientação sexual, as mulheres têm chance maior do que os homens de sofrer violência de qualquer tipo, psicológica e sexual, mas não física, como na @fig-violencia-sexo.
+A @tbl-regressao-violencia e a @fig-regressao-violencia mostram que, no Brasil, mantido o sexo, a chance de sofrer violência é maior entre as pessoas homossexuais ou bissexuais do que entre as heterossexuais, nos quatro tipos, com p-valores abaixo de 0,001. A razão de chances é de mais de três na de qualquer tipo e na psicológica, de mais de quatro na física e de quase oito na sexual. As pessoas que não sabem ou se recusaram a responder também têm chance maior do que as heterossexuais, exceto na violência sexual. As estimativas de "outra orientação" vêm de um grupo muito pequeno e são muito imprecisas: na figura, os seus intervalos de confiança são os mais largos. Clicar em "Outra orientação" na legenda esconde esse grupo, e a escala se ajusta aos demais. Mantida a orientação sexual, as mulheres têm chance maior do que os homens de sofrer violência de qualquer tipo, psicológica e sexual, mas não física, como na @fig-violencia-sexo.
 
-### O semáforo do coeficiente de variação 
+### O semáforo do coeficiente de variação
 
 O coeficiente de variação ajuda a decidir se uma estimativa pode ser divulgada. O IBGE classifica as estimativas quanto à precisão em faixas de CV (IBGE, 2018) e define o que fazer em cada uma na divulgação dos seus resultados (IBGE, 2024). As cores do semáforo são deste relatório e seguem essas faixas:
 
@@ -1813,7 +1817,17 @@ violencia_orientacao_detalhada |>
   tabela_precisao()
 ```
 
-A @tbl-violencia-orientacao-detalhada mostra que, no Brasil, a proporção de vítimas de violência é maior entre as pessoas homossexuais e entre as bissexuais do que entre as heterossexuais, para os dois sexos, e os intervalos de confiança não se sobrepõem aos das heterossexuais. As estimativas das pessoas bissexuais são as maiores, sobretudo entre as mulheres, o que a agregação esconde. Mas os intervalos das pessoas homossexuais e bissexuais do mesmo sexo se sobrepõem, e a tabela, sozinha, não permite concluir que as duas proporções são diferentes. Entre mulheres e homens, os intervalos só não se sobrepõem no grupo heterossexual. O custo de separar, aqui também por sexo, aparece na precisão: o semáforo continua verde, mas o CV de cada grupo é bem maior do que o do grupo agregado na @tbl-violencia-orientacao, e o dos homens bissexuais fica perto do limite do amarelo.
+A @tbl-violencia-orientacao-detalhada mostra o custo de separar, aqui também por sexo, na precisão: o semáforo continua verde, mas o CV de cada grupo é bem maior do que o do grupo agregado na @tbl-violencia-orientacao, e o dos homens bissexuais fica perto do limite do amarelo.
+
+```{r, fig.height = 4.5}
+#| label: fig-violencia-orientacao-detalhada
+#| fig-cap: "Proporção de pessoas de 18 anos ou mais que sofreram violência (qualquer tipo, 12 meses), por orientação sexual detalhada, com IC de 95%"
+
+grafico_precisao(violencia_orientacao_detalhada, x = 'orientacao_detalhada')
+```
+
+A @fig-violencia-orientacao-detalhada mostra que, no Brasil, a proporção de vítimas de violência é maior entre as pessoas homossexuais e entre as bissexuais do que entre as heterossexuais, para os dois sexos, e os intervalos de confiança não se sobrepõem aos das heterossexuais. As estimativas das pessoas bissexuais são as maiores, sobretudo entre as mulheres, o que a agregação esconde. Mas os intervalos das pessoas homossexuais e bissexuais do mesmo sexo se sobrepõem, e a figura, sozinha, não permite concluir que as duas proporções são diferentes. Entre mulheres e homens, os intervalos só não se sobrepõem no grupo heterossexual.
+
 
 ### A violência depende da orientação sexual?
 
@@ -1897,7 +1911,7 @@ tem_filho_idade <- proporcao(
 grafico_precisao(tem_filho_idade, x = 'faixa_etaria_15')
 ```
 
-A leitura da @fig-tem-filho-idade se concentra nos três primeiros grupos de idade: a partir dos 60 anos, o período reprodutivo das mulheres já terminou, e a proporção descreve outra geração. No Brasil, a maior mudança entre grupos vizinhos é a dos 15 a 29 para os 30 a 39 anos: no primeiro grupo, a minoria já teve filho ou parto; no segundo, a maioria. A proporção é ainda maior dos 40 aos 59 anos, sobretudo entre os homens, o que é compatível com parte das pessoas tendo o primeiro filho depois dos 30. Até os 39 anos, a proporção de mulheres que já tiveram parto é maior do que a de homens que já tiveram filho, e os intervalos de confiança não se sobrepõem; dos 40 aos 59, as proporções são próximas, e os intervalos se sobrepõem, o que sugere que as mulheres têm o primeiro filho mais cedo. A figura não mostra, porém, com que idade os filhos nasceram: quem tem de 30 a 39 anos pode ter tido filho antes dos 30. Para os homens, o IBGE aponta um aumento da idade ao nascimento do primeiro filho, em especial no urbano; para as mulheres, a PNS 2019 não traz essa idade.
+De acordo com a @fig-tem-filho-idade, no Brasil, a maior mudança entre grupos vizinhos é a dos 15 a 29 para os 30 a 39 anos: no primeiro grupo, a minoria já teve filho ou parto; no segundo, a maioria. A proporção é ainda maior dos 40 aos 59 anos, sobretudo entre os homens, o que é compatível com parte das pessoas tendo o primeiro filho depois dos 30. Até os 39 anos, a proporção de mulheres que já tiveram parto é maior do que a de homens que já tiveram filho, e os intervalos de confiança não se sobrepõem; dos 40 aos 59, as proporções são próximas, e os intervalos se sobrepõem, o que sugere que as mulheres têm o primeiro filho mais cedo. A figura não mostra, porém, com que idade os filhos nasceram: quem tem de 30 a 39 anos pode ter tido filho antes dos 30. Para os homens, o IBGE aponta um aumento da idade ao nascimento do primeiro filho, em especial no urbano; para as mulheres, a PNS 2019 não traz essa idade.
 
 ```{r}
 #| label: tbl-tem-filho-idade
@@ -1950,7 +1964,22 @@ idade_primeiro_filho |>
   tabela_precisao(unidade = 'anos')
 ```
 
-A @tbl-idade-primeiro-filho mostra que, no Brasil, os homens brancos tiveram o primeiro filho mais tarde do que os pretos e os pardos: a diferença entre as médias é de mais de um ano e meio, e os intervalos de confiança não se sobrepõem. As médias dos homens pretos e dos pardos são praticamente iguais. No grupo "Outras", com a menor amostra, o intervalo é o mais largo e se sobrepõe ao dos brancos e, por muito pouco, ao dos pretos. A precisão é boa em todos os grupos, com CV baixo até em "Outras". A média só considera os homens que já são pais: ela não descreve os que ainda terão o primeiro filho.
+A @tbl-idade-primeiro-filho traz as idades médias com as medidas de precisão. No Brasil, a precisão é boa em todos os grupos, com CV baixo até em "Outras", o grupo com a menor amostra e o intervalo de confiança mais largo. A média só considera os homens que já são pais: ela não descreve os que ainda terão o primeiro filho.
+
+```{r, fig.height = 4.5}
+#| label: fig-idade-primeiro-filho
+#| fig-cap: "Idade média dos homens de 15 anos ou mais no nascimento do primeiro filho, entre os que já tiveram filho biológico, por cor ou raça, com IC de 95%"
+
+grafico_precisao(
+  idade_primeiro_filho,
+  x = 'cor_raca',
+  cor = 'cor_raca',
+  titulo_y = 'Idade média (anos)'
+) |>
+  escala_livre()
+```
+
+A @fig-idade-primeiro-filho mostra que, no Brasil, os homens brancos tiveram o primeiro filho mais tarde do que os pretos e os pardos: a diferença entre as médias é de mais de um ano e meio, e os intervalos de confiança não se sobrepõem. As médias dos homens pretos e dos pardos são praticamente iguais. O intervalo de "Outras" se sobrepõe ao dos brancos e, por muito pouco, ao dos pretos.
 
 ### A participação dos homens no pré-natal
 
@@ -2107,7 +2136,7 @@ violencia_parceiro |>
   tabela_precisao()
 ```
 
-A @tbl-seu-indicador mostra que, no Brasil, a proporção de vítimas de violência por parceiro íntimo entre as mulheres é mais que o dobro da observada entre os homens, e os intervalos de confiança não se sobrepõem. O semáforo fica verde para os dois sexos, com CV maior entre os homens, em que a proporção é menor. Diferente da @fig-agressor-sexo, em que o denominador são as vítimas, aqui ele são todas as pessoas de 18 anos ou mais. Como só o agressor da única ocorrência ou da mais grave de cada tipo é registrado, a proporção pode subestimar a violência por parceiro íntimo.
+A @tbl-seu-indicador mostra que, no Brasil, a proporção de vítimas de violência por parceiro íntimo entre as mulheres é mais que o dobro da observada entre os homens, e os intervalos de confiança não se sobrepõem. O semáforo fica verde para os dois sexos, com CV maior entre os homens, em que a proporção é menor. Diferentemente da @fig-agressor-sexo, em que o denominador são as vítimas, aqui o denominador são todas as pessoas de 18 anos ou mais. Como só o agressor da única ocorrência ou da mais grave de cada tipo é registrado, a proporção pode subestimar a violência por parceiro íntimo.
 
 ```{r}
 #| label: tbl-teste-seu-indicador
