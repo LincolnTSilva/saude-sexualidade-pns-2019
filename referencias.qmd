@@ -9,6 +9,11 @@ title: "Referências"
 - IBGE. [Pesquisa Nacional de Saúde 2019: ciclos de vida](https://www.ibge.gov.br/estatisticas/sociais/saude/9160-pesquisa-nacional-de-saude.html). Rio de Janeiro: IBGE, 2021.
 - IBGE. [Pesquisa Nacional de Saúde](https://www.ibge.gov.br/estatisticas/sociais/saude/9160-pesquisa-nacional-de-saude.html): página da pesquisa, com questionários, microdados e documentação.
 
+## Precisão das estimativas
+
+- IBGE (2018). [Coeficiente de variação](https://ftp.ibge.gov.br/Indicadores_Sociais/Sintese_de_Indicadores_Sociais/Indicadores_Sociais_2018_tabulacoes_especiais/documentacao/Coeficiente_de_Variacao.pdf): classificação das estimativas quanto à precisão, na documentação da Síntese de Indicadores Sociais 2018.
+- IBGE (2024). [Guia para lidar com estimativas imprecisas](https://biblioteca.ibge.gov.br/visualizacao/livros/liv102146.pdf). Rio de Janeiro: IBGE, 2024.
+
 ## Pacotes e ferramentas
 
 - [PNSIBGE](https://cran.r-project.org/package=PNSIBGE): download e leitura dos microdados da PNS.

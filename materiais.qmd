@@ -79,17 +79,17 @@ Os indicadores calculados no [relatório](relatorio.qmd), como na tabela "Das va
 |---|---|---|---|---|
 | **Orientação sexual** | | | | |
 | Distribuição por orientação sexual | Distribuição | Pessoas em cada categoria | Pessoas de 18 anos ou mais | `orientacao_sexual` |
-| Taxa de pessoas homossexuais ou bissexuais | Taxa | Pessoas homossexuais ou bissexuais | Pessoas de 18 anos ou mais | `homo_bi` |
-| Taxa de pessoas que não sabem ou se recusaram a responder a orientação sexual | Taxa | Pessoas que não sabem ou se recusaram a responder | Pessoas de 18 anos ou mais | `nao_sabe_recusou` |
+| Proporção de pessoas homossexuais ou bissexuais | Proporção | Pessoas homossexuais ou bissexuais | Pessoas de 18 anos ou mais | `homo_bi` |
+| Proporção de pessoas que não sabem ou se recusaram a responder a orientação sexual | Proporção | Pessoas que não sabem ou se recusaram a responder | Pessoas de 18 anos ou mais | `nao_sabe_recusou` |
 | **Violência** | | | | |
-| Taxa de violência (qualquer tipo), psicológica, física e sexual nos 12 meses | Taxa | Vítimas de cada tipo | Pessoas de 18 anos ou mais | `violencia`, `violencia_psicologica`, `violencia_fisica`, `violencia_sexual` |
-| Taxa de violência sexual alguma vez na vida | Taxa | Vítimas, nos 12 meses ou antes | Pessoas de 18 anos ou mais | `violencia_sexual_vida` |
+| Proporção de vítimas de violência (qualquer tipo), psicológica, física e sexual nos 12 meses | Proporção | Vítimas de cada tipo | Pessoas de 18 anos ou mais | `violencia`, `violencia_psicologica`, `violencia_fisica`, `violencia_sexual` |
+| Proporção de vítimas de violência sexual alguma vez na vida | Proporção | Vítimas, nos 12 meses ou antes | Pessoas de 18 anos ou mais | `violencia_sexual_vida` |
 | Agressor e local da ocorrência | Distribuição | Vítimas em cada categoria | Vítimas de cada tipo | `agressor_*`, `local_*` |
 | **Parentalidade** | | | | |
-| Taxa de homens que já foram pais | Taxa | Homens com filho biológico | Homens de 15 anos ou mais | `pai` |
-| Taxa de mulheres que já tiveram parto | Taxa | Mulheres com pelo menos um parto | Mulheres de 15 anos ou mais | `mae` |
+| Proporção de homens que já foram pais | Proporção | Homens com filho biológico | Homens de 15 anos ou mais | `pai` |
+| Proporção de mulheres que já tiveram parto | Proporção | Mulheres com pelo menos um parto | Mulheres de 15 anos ou mais | `mae` |
 | Número médio de filhos (homens) ou de partos (mulheres) | Média | Soma dos filhos ou dos partos | Homens ou mulheres de 15 anos ou mais | `numero_filhos` |
 | Idade média ao nascimento do primeiro filho | Média | Soma das idades | Homens com filho biológico | `idade_primeiro_filho` |
-| Taxa de participação no pré-natal | Taxa | Homens que acompanharam o pré-natal | Homens com mulher grávida ou com filho de menos de 6 anos | `acompanhou_prenatal` |
+| Proporção de homens que participaram do pré-natal | Proporção | Homens que acompanharam o pré-natal | Homens com mulher grávida ou com filho de menos de 6 anos | `acompanhou_prenatal` |
 
 : Todos os indicadores podem ser desagregados por `sexo`, `cor_raca`, `faixa_etaria`, `instrucao`, `rendimento`, `situacao` e pelo recorte geográfico. Os de violência também por `orientacao_sexual`.

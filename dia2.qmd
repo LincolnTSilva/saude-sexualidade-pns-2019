@@ -1,0 +1,2132 @@
+---
+title: "Dia 2: violência, orientação sexual e parentalidade"
+subtitle: "3 horas · da análise das três dimensões ao indicador da turma"
+lang: pt
+code-tools: true
+# Sem larguras fixas: cada coluna das tabelas se ajusta ao conteúdo
+tbl-colwidths: false
+code-links:
+  - text: "Baixar o relatório completo (.qmd)"
+    icon: download
+    href: downloads/relatorio.qmd
+params:
+  # Recortes geográficos, além do Brasil: siglas de UF ou nomes de Grandes
+  # Regiões (a definir na construção do relatório)
+  recortes: ["RJ"]
+  gerar_base: false
+---
+
+<!-- Página gerada por _sincroniza-dias.py: o texto e o código fora dos marcadores "dia" vêm do relatorio.qmd. Edite no relatório e rode o script de novo. -->
+
+<!-- dia: inicio -->
+[![](imagens/baixar-relatorio.svg){fig-alt="Baixar o relatório completo (.qmd)"}](downloads/relatorio.qmd)
+
+O segundo dia analisa as três dimensões do curso e termina com um indicador criado pela turma.
+
+## Programa
+
+::: {.programa}
+
+| Bloco | Conteúdo |
+|---|---|
+| 6. Violência por sexo | Violência psicológica, física e sexual, agressor e local por sexo, sexo e cor ou raça, teste de diferença |
+| 7. Orientação sexual e grupos pequenos | Violência segundo a orientação sexual, intervalos largos, semáforo do coeficiente de variação, quando agregar ou não divulgar |
+| 8. Parentalidade | Paternidade e maternidade, comparação entre pais e mães |
+| 9. Seu indicador | Em grupos, com a ficha do indicador |
+
+:::
+
+## Ponto de partida
+
+Esta página traz o relatório inteiro: os blocos 1 a 5, vistos no Dia 1, e os blocos 6 a 9, do Dia 2, com a mesma numeração de figuras e tabelas do [relatório](relatorio.qmd). A aula começa no [bloco 6](#violência-por-sexo).
+<!-- /dia -->
+
+## 1. Enquadramento
+
+Este relatório constrói indicadores sobre três dimensões da vida da população adulta brasileira: a **orientação sexual**, a **violência** e a **parentalidade**. Em todas elas, a pergunta de fundo é a mesma: como essas experiências se distribuem entre homens e mulheres, entre grupos de cor ou raça e entre grupos de orientação sexual, e o que essas diferenças revelam sobre desigualdades e situações de vulnerabilidade.
+
+- **Orientação sexual.** Segundo o IBGE, a PNS 2019 foi a primeira pesquisa domiciliar do Instituto a investigar a orientação sexual das pessoas. Até então, as informações disponíveis sobre o tema eram indiretas: os casais do mesmo sexo identificados no Censo Demográfico 2010 e em outras pesquisas domiciliares, e os casamentos entre pessoas do mesmo sexo registrados nas estatísticas do registro civil. A informação permite estimar o tamanho da população que se declara homossexual ou bissexual e comparar as suas condições de vida e de saúde com as da população heterossexual. Ela atende a uma demanda da Política Nacional de Saúde Integral LGBT, que prevê a inclusão do quesito nos instrumentos de vigilância em saúde.
+- **Violência.** A violência interpessoal é um problema de saúde pública, com impactos físicos e psicológicos duradouros. A PNS 2019 investiga a violência psicológica, física e sexual, quem foi o agressor e onde ela ocorreu, o que permite ver como a violência contra as mulheres se concentra nas relações próximas e no domicílio.
+- **Parentalidade.** A fecundidade costuma ser medida só pelas mulheres. A PNS 2019 incluiu um módulo respondido pelos próprios homens sobre paternidade e participação no pré-natal, o que permite comparar a experiência de pais e mães.
+
+::: {.callout-important}
+## Sexo, gênero e orientação sexual na PNS 2019
+- **Sexo.** A PNS registra o sexo da pessoa em duas categorias, homem e mulher. A pesquisa não investiga a identidade de gênero. Os indicadores comparam homens e mulheres, mas não permitem analisar a população trans ou de outras identidades de gênero.
+- **Orientação sexual autoidentificada.** A pergunta "Qual é a sua orientação sexual?" capta como a pessoa se identifica. A orientação sexual tem outras dimensões, como a atração e o comportamento sexual, que a PNS não investiga: uma pessoa pode se declarar heterossexual e ter atração por pessoas do mesmo sexo.
+- **Estatística experimental.** O IBGE divulgou os resultados de orientação sexual como estatísticas experimentais, ainda em avaliação. A pergunta é sensível: o estigma, o medo da discriminação, a falta de privacidade na entrevista e a dificuldade com termos como "heterossexual" podem levar a pessoa a não se declarar, a dizer que não sabe ou a se recusar a responder. As estimativas devem ser lidas com cautela, e as categorias "não sabe" e "recusou-se a responder" merecem atenção própria.
+:::
+
+## 2. A PNS 2019 e o questionário
+
+A Pesquisa Nacional de Saúde (PNS) é realizada pelo IBGE em convênio com o Ministério da Saúde. A primeira edição foi a campo em 2013, e a segunda, usada neste relatório, em 2019. A pesquisa investiga o acesso e o uso dos serviços de saúde, as condições de saúde da população e os fatores de risco para doenças crônicas, com atenção especial à equidade.
+
+**O desenho amostral.** O plano amostral é conglomerado em três estágios, com estratificação das unidades primárias de amostragem. No primeiro estágio, são sorteadas as unidades primárias de amostragem (UPAs), formadas por setores censitários, a partir da Amostra Mestra do IBGE. No segundo, um número fixo de domicílios em cada UPA. No terceiro, **um morador de 15 anos ou mais em cada domicílio**, sorteado no momento da entrevista: o **morador selecionado**.
+
+**Três questionários.** O questionário do domicílio trata das características da moradia. O questionário dos moradores traz as características de todas as pessoas, como sexo, idade, cor ou raça, educação, trabalho e rendimento. O questionário individual é respondido pelo morador selecionado, que fala por si, e traz os temas sensíveis deste relatório. Por isso, todas as estimativas usam o **peso do morador selecionado**, que expande a amostra de moradores selecionados para a população de 15 anos ou mais.
+
+**Quem responde o quê.** Cada módulo do questionário individual tem a sua população:
+
+| Dimensão | Módulo da PNS 2019 | Quem responde |
+|---|---|---|
+| Orientação sexual | Y. Atividade sexual (pergunta final do módulo) | Morador selecionado de 18 anos ou mais |
+| Violência | V. Violência | Morador selecionado de 18 anos ou mais |
+| Paternidade | Z. Paternidade e pré-natal do parceiro | Homens selecionados de 15 anos ou mais |
+| Maternidade | S. Atendimento pré-natal (só as perguntas iniciais: gravidez, número de partos e data do último parto) | Mulheres selecionadas de 15 anos ou mais |
+| Saúde da mulher | R. Saúde da mulher (contracepção e planejamento familiar) | Mulheres selecionadas de 15 anos ou mais |
+
+: Fonte: IBGE, questionário e dicionário dos microdados da PNS 2019.
+
+**Questionário e dicionário.** O questionário mostra as perguntas como foram feitas e a quem cada uma se aplica; ele está na [página da PNS](https://www.ibge.gov.br/estatisticas/sociais/saude/9160-pesquisa-nacional-de-saude.html) no portal do IBGE. O dicionário dos microdados dá o nome de cada variável no arquivo, as suas categorias e os seus códigos. Ele está na [página de documentação dos microdados](https://ftp.ibge.gov.br/PNS/2019/Microdados/Documentacao/) da PNS 2019, no arquivo `Dicionario_e_input` (o dicionário é a planilha `dicionario_PNS_microdados_2019.xls`), e uma cópia da planilha vai na pasta `dados`, junto com a base do curso. As variáveis cujo nome começa com `VD` são **variáveis derivadas**, construídas pelo IBGE a partir de várias perguntas, como o nível de instrução e a faixa de rendimento domiciliar per capita.
+
+::: {.callout-note}
+## Violência: um questionário novo em 2019
+Em 2013, a PNS considerava vítima de violência quem respondia "sim" a duas perguntas diretas, sobre agressão por pessoa desconhecida e por pessoa conhecida. Em 2019, o questionário passou a listar situações concretas de agressão psicológica, física e sexual, e é vítima quem responde "sim" a pelo menos uma delas. Por isso, os resultados de violência das duas edições não são comparáveis.
+:::
+
+## 3. A base
+
+### Pacotes
+
+```{r}
+#| label: pacotes
+#| message: false
+#| warning: false
+
+# Repositório do CRAN mantido pela Posit (RStudio), para instalar pacotes caso
+# necessário
+options(repos = c(CRAN = 'https://cran.rstudio.com'))
+
+pacotes <- c(
+  'dplyr', 'tidyr', 'stringr', 'ggplot2', 'plotly', 'readr', 'survey',
+  'srvyr', 'broom', 'PNSIBGE'
+)
+
+# Para cada pacote, o require() tenta carregar e devolve FALSE se ele não
+# estiver instalado; nesse caso, o install.packages() instala e o library()
+# carrega. warn.conflicts = FALSE esconde as mensagens de funções com o
+# mesmo nome em pacotes diferentes (por exemplo, filter() no dplyr e no stats)
+for (pacote in pacotes) {
+  if (!require(
+    pacote,
+    character.only = TRUE,
+    quietly = TRUE,
+    warn.conflicts = FALSE
+  )) {
+    install.packages(pacote)
+    library(pacote, character.only = TRUE, warn.conflicts = FALSE)
+  }
+}
+```
+
+### Parâmetros
+
+Os recortes geográficos vêm do cabeçalho do relatório, no parâmetro `recortes`. O Brasil entra sempre; os recortes são acrescentados a ele e podem ser siglas de UF (`"RJ"`) ou nomes de Grandes Regiões (`"Sudeste"`). O bloco abaixo confere os recortes antes de qualquer cálculo e interrompe o relatório, com uma mensagem clara, se algum não existir.
+
+```{r}
+#| label: parametros
+
+# Código, sigla e nome de cada UF, com a sua Grande Região. O código é o da
+# variável V0001 da PNS
+tabela_ufs <- tribble(
+  ~V0001, ~sigla, ~nome_uf,              ~regiao,
+  11,     'RO',   'Rondônia',            'Norte',
+  12,     'AC',   'Acre',                'Norte',
+  13,     'AM',   'Amazonas',            'Norte',
+  14,     'RR',   'Roraima',             'Norte',
+  15,     'PA',   'Pará',                'Norte',
+  16,     'AP',   'Amapá',               'Norte',
+  17,     'TO',   'Tocantins',           'Norte',
+  21,     'MA',   'Maranhão',            'Nordeste',
+  22,     'PI',   'Piauí',               'Nordeste',
+  23,     'CE',   'Ceará',               'Nordeste',
+  24,     'RN',   'Rio Grande do Norte', 'Nordeste',
+  25,     'PB',   'Paraíba',             'Nordeste',
+  26,     'PE',   'Pernambuco',          'Nordeste',
+  27,     'AL',   'Alagoas',             'Nordeste',
+  28,     'SE',   'Sergipe',             'Nordeste',
+  29,     'BA',   'Bahia',               'Nordeste',
+  31,     'MG',   'Minas Gerais',        'Sudeste',
+  32,     'ES',   'Espírito Santo',      'Sudeste',
+  33,     'RJ',   'Rio de Janeiro',      'Sudeste',
+  35,     'SP',   'São Paulo',           'Sudeste',
+  41,     'PR',   'Paraná',              'Sul',
+  42,     'SC',   'Santa Catarina',      'Sul',
+  43,     'RS',   'Rio Grande do Sul',   'Sul',
+  50,     'MS',   'Mato Grosso do Sul',  'Centro-Oeste',
+  51,     'MT',   'Mato Grosso',         'Centro-Oeste',
+  52,     'GO',   'Goiás',               'Centro-Oeste',
+  53,     'DF',   'Distrito Federal',    'Centro-Oeste'
+)
+
+# Cada recorte precisa ser uma sigla de UF ou o nome de uma Grande Região
+recortes <- params$recortes
+validos <- c(tabela_ufs$sigla, unique(tabela_ufs$regiao))
+invalidos <- setdiff(recortes, validos)
+
+if (length(invalidos) > 0) {
+  stop(
+    'Recorte não encontrado: ',
+    paste(invalidos, collapse = ', '),
+    '. Use siglas de UF (por exemplo, "RJ") ou nomes de Grandes ',
+    'Regiões ("Norte", "Nordeste", "Sudeste", "Sul", "Centro-Oeste").'
+  )
+}
+
+# Cache: os blocos com cache: true guardam o resultado e só são calculados
+# de novo quando o código do bloco muda. Com a opção abaixo, também quando
+# os recortes mudam ou quando a base muda (a impressão digital md5 do arquivo)
+knitr::opts_chunk$set(
+  cache.extra = list(
+    recortes = params$recortes,
+    base = unname(tools::md5sum('dados/pns_2019_selecionados.csv.gz'))
+  )
+)
+```
+
+### A geração da base
+
+A base do curso foi gerada a partir dos microdados da PNS 2019 com o pacote `PNSIBGE`. A função `get_pns()` baixa os microdados do IBGE e, com `selected = TRUE`, devolve só os moradores selecionados, com o peso do morador selecionado. Sem o argumento `vars`, que permite escolher variáveis, a função traz todas as perguntas da pesquisa, além das variáveis de identificação e do desenho amostral.
+
+O bloco abaixo só roda com o parâmetro `gerar_base: true`. Ele baixa o arquivo de microdados do IBGE (cerca de 28 MB) e grava na pasta `dados` a base do curso e uma cópia do dicionário dos microdados. Em sala, a base já está pronta nessa pasta.
+
+```{r}
+#| label: geracao-base
+
+# Executado só com gerar_base: true. O if protege quem roda o bloco pelo play
+# do RStudio, que ignora a opção eval
+if (params$gerar_base) {
+
+  # Todas as variáveis dos moradores selecionados (sem o argumento vars), para
+  # que outras perguntas da PNS possam ser usadas em exercícios
+  pns_bruta <- get_pns(
+    year = 2019,
+    selected = TRUE,
+    labels = FALSE,
+    deflator = FALSE,
+    design = FALSE,
+    savedir = tempdir()
+  )
+
+  # Desenho amostral: só o peso do morador selecionado (V0029 sem calibração,
+  # V00291 com calibração) e a projeção de população usada na calibração
+  # (V00292 e V00293). O get_pns(selected = TRUE) já não traz os outros
+  # conjuntos de pesos; o any_of() garante, sem erro se eles não existirem
+  pns_base <- pns_bruta |>
+    select(
+      -any_of(
+        c(
+          'V0028', 'V00281', 'V00282', 'V00283',
+          'V0030', 'V00301', 'V00302', 'V00303'
+        )
+      )
+    )
+
+  dir.create('dados', showWarnings = FALSE)
+  write_csv(pns_base, 'dados/pns_2019_selecionados.csv.gz', na = '')
+
+  # O get_pns() também baixa o dicionário do IBGE para a pasta temporária:
+  # uma cópia vai para a pasta dados, para consulta
+  dicionario <- list.files(
+    tempdir(),
+    pattern = '^dicionario_PNS_microdados_2019',
+    full.names = TRUE
+  )
+  file.copy(dicionario, 'dados', overwrite = TRUE)
+}
+```
+
+::: {.callout-warning}
+## Só o peso do morador selecionado
+O microdado da PNS tem três conjuntos de pesos: o dos domicílios e moradores (`V0028`), o do morador selecionado (`V0029`) e o da antropometria (`V0030`), cada um com a sua versão calibrada e a sua projeção de população. A função `pns_design()`, que monta o desenho amostral no bloco 5, usa o primeiro conjunto que encontra na base, nessa ordem. Por isso, a base do curso guarda só o conjunto do morador selecionado: assim, não há como o desenho usar o peso errado.
+:::
+
+### A leitura da base
+
+A base é um arquivo `.csv.gz` com os códigos das variáveis, como no dicionário do IBGE. Ela traz todas as variáveis dos moradores selecionados, mais de mil, e não só as usadas neste relatório: as outras perguntas da PNS ficam à mão para exercícios e para novos indicadores. Na leitura, o tipo de cada coluna é definido: sem essa definição, o `readr` adivinha e erra nos dois sentidos (identificadores viram número; códigos com zero à esquerda viram texto). Os identificadores e os códigos do desenho ficam como texto, os códigos das categorias como números inteiros, e os pesos, as idades e as contagens como números.
+
+```{r}
+#| label: leitura-base
+
+# Tipos das colunas: texto para identificadores e códigos do desenho; número
+# com casas decimais para pesos, projeções, rendimento e as medidas com
+# decimais (P00103 peso informado; W00101 a W00203 medidas de peso e altura da
+# antropometria); as demais colunas, códigos de categorias, idades e
+# contagens, como inteiros
+tipos <- cols(
+  ID_DOMICILIO = col_character(),
+  V0006_PNS = col_character(),
+  V0024 = col_character(),
+  UPA_PNS = col_character(),
+  V00293 = col_character(),
+  V0029 = col_double(),
+  V00291 = col_double(),
+  V00292 = col_double(),
+  VDF003 = col_double(),
+  P00103 = col_double(),
+  W00101 = col_double(),
+  W00102 = col_double(),
+  W00103 = col_double(),
+  W00201 = col_double(),
+  W00202 = col_double(),
+  W00203 = col_double(),
+  .default = col_integer()
+)
+
+# A base fica na pasta dados, ao lado do relatório
+arquivo_base <- 'dados/pns_2019_selecionados.csv.gz'
+
+if (!file.exists(arquivo_base)) {
+  stop(
+    'A base não está em ',
+    arquivo_base,
+    '. Rode o relatório com ',
+    'gerar_base: true, que baixa os microdados do IBGE e grava a base.'
+  )
+}
+
+pns <- read_csv(arquivo_base, col_types = tipos)
+
+# Qualquer valor que não coube no tipo definido vira NA com aviso: melhor parar
+if (nrow(problems(pns)) > 0) {
+  print(problems(pns))
+  stop('Valores que não couberam no tipo definido na leitura da base.')
+}
+
+# Número de linhas (moradores selecionados) e de colunas (variáveis)
+dim(pns)
+
+# Com mais de mil colunas, o glimpse() da base inteira seria longo demais:
+# aqui, só algumas das variáveis usadas no relatório
+pns |>
+  select(
+    V0001, UPA_PNS, V00291, C006, C008, C009, VDD004A, Y008, V00201,
+    Z001, S065
+  ) |>
+  glimpse()
+```
+
+## 4. Das variáveis aos indicadores
+
+Os códigos da base viram variáveis com nomes e categorias legíveis. Cada indicador do relatório parte de uma dessas variáveis, como mostra a tabela "Das variáveis aos indicadores", no fim desta seção.
+
+### Características da pessoa e do domicílio
+
+As categorias de idade, nível de instrução e cor ou raça seguem as publicações do IBGE sobre a PNS 2019. Na cor ou raça, as pessoas amarelas e indígenas formam o grupo "Outras", pequeno demais para ser analisado sozinho; as dez pessoas com cor ou raça ignorada ficam sem categoria (`NA`).
+
+```{r}
+#| label: variaveis-pessoa
+
+pns <- pns |>
+  left_join(tabela_ufs, by = 'V0001') |>
+  mutate(
+    sexo = factor(C006, levels = 1:2, labels = c('Homem', 'Mulher')),
+    idade = C008,
+
+    # Grupos de idade da população adulta (18 anos ou mais), usados nos
+    # indicadores de orientação sexual e de violência
+    faixa_etaria = case_when(
+      idade >= 18 & idade <= 29 ~ '18 a 29 anos',
+      idade >= 30 & idade <= 39 ~ '30 a 39 anos',
+      idade >= 40 & idade <= 59 ~ '40 a 59 anos',
+      idade >= 60 ~ '60 anos ou mais'
+    ),
+
+    # Grupos de idade a partir de 15 anos, usados nos indicadores de
+    # parentalidade, como nas publicações do IBGE
+    faixa_etaria_15 = case_when(
+      idade <= 29 ~ '15 a 29 anos',
+      idade <= 39 ~ '30 a 39 anos',
+      idade <= 59 ~ '40 a 59 anos',
+      .default = '60 anos ou mais'
+    ),
+
+    cor_raca = case_when(
+      C009 == 1 ~ 'Branca',
+      C009 == 2 ~ 'Preta',
+      C009 == 4 ~ 'Parda',
+      C009 %in% c(3, 5) ~ 'Outras'
+    ),
+    cor_raca = factor(
+      cor_raca,
+      levels = c('Branca', 'Preta', 'Parda', 'Outras')
+    ),
+
+    instrucao = case_when(
+      VDD004A %in% 1:2 ~ 'Sem instrução e fundamental incompleto',
+      VDD004A %in% 3:4 ~ 'Fundamental completo e médio incompleto',
+      VDD004A %in% 5:6 ~ 'Médio completo e superior incompleto',
+      VDD004A == 7 ~ 'Superior completo'
+    ),
+    instrucao = factor(
+      instrucao,
+      levels = c(
+        'Sem instrução e fundamental incompleto',
+        'Fundamental completo e médio incompleto',
+        'Médio completo e superior incompleto',
+        'Superior completo'
+      )
+    ),
+
+    situacao = factor(V0026, levels = 1:2, labels = c('Urbano', 'Rural')),
+
+    # Faixas de rendimento domiciliar per capita, em salários mínimos
+    rendimento = factor(
+      VDF004,
+      levels = 1:7,
+      labels = c(
+        'Até 1/4 SM', 'Mais de 1/4 a 1/2 SM', 'Mais de 1/2 a 1 SM',
+        'Mais de 1 a 2 SM', 'Mais de 2 a 3 SM', 'Mais de 3 a 5 SM',
+        'Mais de 5 SM'
+      )
+    ),
+
+    adulto = if_else(idade >= 18, 1, 0)
+  )
+```
+
+### Orientação sexual
+
+A pergunta `Y008` foi feita às pessoas de 18 anos ou mais. A variável `orientacao_sexual` junta homossexuais e bissexuais, como nas tabelas do IBGE, e mantém as respostas "não sabe" e "recusou-se a responder" como uma categoria própria, e não como dado faltante: elas dizem algo sobre a dificuldade de captar o tema.
+
+```{r}
+#| label: variaveis-orientacao
+
+pns <- pns |>
+  mutate(
+    orientacao_sexual = case_when(
+      Y008 == 1 ~ 'Heterossexual',
+      Y008 %in% 2:3 ~ 'Homossexual ou bissexual',
+      Y008 == 4 ~ 'Outra orientação',
+      Y008 %in% 5:6 ~ 'Não sabe ou recusou-se'
+    ),
+    orientacao_sexual = factor(
+      orientacao_sexual,
+      levels = c(
+        'Heterossexual', 'Homossexual ou bissexual', 'Outra orientação',
+        'Não sabe ou recusou-se'
+      )
+    ),
+
+    # Dummy: 1 para homossexual ou bissexual, 0 para as demais respostas
+    # (inclusive não sabe e recusa); NA abaixo de 18 anos
+    homo_bi = if_else(Y008 %in% 2:3, 1, 0),
+    homo_bi = if_else(adulto == 1, homo_bi, NA),
+
+    # Dummy: 1 para não sabe ou recusou-se, 0 para as demais respostas
+    nao_sabe_recusou = if_else(Y008 %in% 5:6, 1, 0),
+    nao_sabe_recusou = if_else(adulto == 1, nao_sabe_recusou, NA)
+  )
+```
+
+### Violência
+
+Uma pessoa é vítima de um tipo de violência quando responde "sim" (código 1) a pelo menos uma das situações listadas para esse tipo, nos 12 meses anteriores à entrevista. As perguntas foram feitas às pessoas de 18 anos ou mais; abaixo dessa idade, as dummies ficam `NA`.
+
+| Tipo | Situações (12 meses) | Variáveis |
+|---|---|---|
+| Psicológica | Ofendido, humilhado ou ridicularizado; gritaram ou xingaram; ameaçado ou exposto pelas redes sociais ou celular; ameaçaram ferir alguém importante; destruíram algo de propósito | `V00201` a `V00205` |
+| Física | Tapa ou bofetada; empurrado, segurado com força ou jogaram algo; soco, chute ou arrastado pelo cabelo; estrangulado, asfixiado ou queimado; ameaçado ou ferido com faca, arma de fogo ou outro objeto | `V01401` a `V01405` |
+| Sexual | Tocado, manipulado, beijado ou com partes do corpo expostas contra a vontade; ameaçado ou forçado a ter relações ou atos sexuais | `V02701` e `V02702` |
+
+: Fonte: IBGE, dicionário dos microdados da PNS 2019.
+
+A violência sexual **alguma vez na vida** junta as vítimas nos 12 meses e as pessoas que, sem violência sexual nos 12 meses, responderam "sim" às mesmas situações em algum momento da vida (`V02801` e `V02802`, perguntadas só a quem respondeu "não" às duas anteriores).
+
+```{r}
+#| label: variaveis-violencia
+
+pns <- pns |>
+  mutate(
+    # if_any() devolve TRUE se pelo menos uma das variáveis for 1. Abaixo de
+    # 18 anos, as respostas são NA, e o resultado também
+    violencia_psicologica = if_else(if_any(V00201:V00205, ~ .x == 1), 1, 0),
+    violencia_fisica = if_else(if_any(V01401:V01405, ~ .x == 1), 1, 0),
+    violencia_sexual = if_else(if_any(V02701:V02702, ~ .x == 1), 1, 0),
+
+    # Qualquer dos três tipos
+    violencia = if_else(
+      violencia_psicologica == 1 | violencia_fisica == 1 |
+        violencia_sexual == 1,
+      1,
+      0
+    ),
+
+    # Alguma vez na vida: nos 12 meses ou antes. Para as vítimas nos 12 meses,
+    # V02801 e V02802 são NA, e o | com TRUE dá TRUE
+    violencia_sexual_vida = if_else(
+      violencia_sexual == 1 | V02801 %in% 1 | V02802 %in% 1,
+      1,
+      0
+    )
+  )
+```
+
+Para cada tipo de violência, a vítima informou quem foi o agressor e o local da única ocorrência ou da mais grave. As funções abaixo agrupam os códigos do dicionário, que são os mesmos nos três tipos.
+
+```{r}
+#| label: variaveis-agressor-local
+
+# Agressor: os códigos 01 a 13 do dicionário (V006, V018 e V032).
+# Outro parente (07) fica em "Outros"
+agrupa_agressor <- function(codigo) {
+  agressor <- case_when(
+    codigo %in% 1:3 ~ 'Cônjuge, companheiro(a), namorado(a) ou ex',
+    codigo %in% 4:6 ~ 'Pai, mãe, padrasto, madrasta, irmão(ã) ou filho(a)',
+    codigo == 8 ~ 'Amigo(a), colega ou vizinho(a)',
+    codigo == 11 ~ 'Pessoa desconhecida',
+    codigo %in% c(7, 9, 10, 12, 13) ~ 'Outros'
+  )
+  factor(
+    agressor,
+    levels = c(
+      'Cônjuge, companheiro(a), namorado(a) ou ex',
+      'Pai, mãe, padrasto, madrasta, irmão(ã) ou filho(a)',
+      'Amigo(a), colega ou vizinho(a)', 'Pessoa desconhecida', 'Outros'
+    )
+  )
+}
+
+# Local: residência, trabalho e via pública; os demais em "Outros" (V007,
+# V019 e V033; só a V007 tem a opção internet, código 6)
+agrupa_local <- function(codigo) {
+  local <- case_when(
+    codigo == 1 ~ 'Residência',
+    codigo == 2 ~ 'Trabalho',
+    codigo == 5 ~ 'Via pública ou outro local público',
+    !is.na(codigo) ~ 'Outros'
+  )
+  factor(
+    local,
+    levels = c(
+      'Residência', 'Trabalho', 'Via pública ou outro local público', 'Outros'
+    )
+  )
+}
+
+pns <- pns |>
+  mutate(
+    agressor_psicologica = agrupa_agressor(V006),
+    agressor_fisica = agrupa_agressor(V018),
+    agressor_sexual = agrupa_agressor(V032),
+    local_psicologica = agrupa_local(V007),
+    local_fisica = agrupa_local(V019),
+    local_sexual = agrupa_local(V033)
+  )
+```
+
+### Parentalidade
+
+A paternidade vem do Módulo Z, respondido pelos homens selecionados de 15 anos ou mais. A maternidade vem das perguntas iniciais do Módulo S, respondidas pelas mulheres selecionadas de 15 anos ou mais. As perguntas não são iguais:
+
+- os homens informam se têm **filhos biológicos** (`Z001`) e quantos são, homens (`Z00101`) e mulheres (`Z00102`);
+- as mulheres informam se **alguma vez ficaram grávidas** (`S065`) e **quantos partos tiveram** (`S066`).
+
+Por isso, a comparação entre pais e mães usa duas aproximações: ter tido filho (homens) ou parto (mulheres), e o número de filhos (homens) ou de partos (mulheres). Um parto de gêmeos conta como um parto, e uma gravidez que não chegou ao fim não conta como parto. A idade ao nascimento do primeiro filho (`Z002`) só existe para os homens.
+
+Os denominadores seguem as publicações do IBGE. Na paternidade, são todos os homens de 15 anos ou mais: quem respondeu "não sabe" ou teve a resposta ignorada fica no denominador, fora do numerador. Na participação no pré-natal, são todos os homens com mulher grávida ou com filho de menos de 6 anos (os que responderam à pergunta `Z005`), inclusive aqueles cuja parceira não fez pré-natal.
+
+```{r}
+#| label: variaveis-parentalidade
+
+pns <- pns |>
+  mutate(
+    # Homens: tem filho biológico (Z001: 1 sim, 2 não, 3 não sabe, 9 ignorado).
+    # Não sabe e ignorado ficam no denominador, como nas tabelas do IBGE
+    pai = if_else(Z001 == 1, 1, 0),
+    filhos_pai = case_when(
+      Z001 == 2 ~ 0,
+      Z001 == 1 & Z00101 != 99 & Z00102 != 99 ~ Z00101 + Z00102
+    ),
+    idade_primeiro_filho = if_else(Z002 == 99, NA, Z002),
+
+    # Mulheres: teve parto (S065: alguma vez grávida; S066: número de
+    # partos, perguntado só a quem já engravidou; 99 = ignorado)
+    mae = case_when(
+      S065 == 2 ~ 0,
+      S066 == 0 ~ 0,
+      S066 >= 1 & S066 <= 30 ~ 1
+    ),
+    partos_mae = case_when(
+      S065 == 2 ~ 0,
+      S066 <= 30 ~ S066
+    ),
+
+    # As duas aproximações numa variável só, para comparar homens e mulheres
+    tem_filho = if_else(sexo == 'Homem', pai, mae),
+    numero_filhos = if_else(sexo == 'Homem', filhos_pai, partos_mae),
+
+    # Pré-natal do parceiro. Denominador: homens com mulher grávida ou com
+    # filho de menos de 6 anos, os que responderam à Z005. A Z008 (acompanhou
+    # o pré-natal: 1 sim, 2 não, 9 ignorado) só foi perguntada quando houve
+    # pré-natal (Z006 = 1); sem pré-natal, o homem conta como não acompanhou
+    acompanhou_prenatal = if_else(!is.na(Z005), if_else(Z008 %in% 1, 1, 0), NA)
+  )
+```
+
+### Das variáveis aos indicadores
+
+| Indicador | Tipo | Numerador | Denominador | Variáveis |
+|---|---|---|---|---|
+| **Orientação sexual** | | | | |
+| Distribuição por orientação sexual | Distribuição | Pessoas em cada categoria | Pessoas de 18 anos ou mais | `orientacao_sexual` |
+| Proporção de pessoas homossexuais ou bissexuais | Proporção | Pessoas homossexuais ou bissexuais | Pessoas de 18 anos ou mais | `homo_bi` |
+| Proporção de pessoas que não sabem ou se recusaram a responder a orientação sexual | Proporção | Pessoas que não sabem ou se recusaram a responder | Pessoas de 18 anos ou mais | `nao_sabe_recusou` |
+| **Violência** | | | | |
+| Proporção de vítimas de violência (qualquer tipo), psicológica, física e sexual nos 12 meses | Proporção | Vítimas de cada tipo | Pessoas de 18 anos ou mais | `violencia`, `violencia_psicologica`, `violencia_fisica`, `violencia_sexual` |
+| Proporção de vítimas de violência sexual alguma vez na vida | Proporção | Vítimas, nos 12 meses ou antes | Pessoas de 18 anos ou mais | `violencia_sexual_vida` |
+| Agressor e local da ocorrência | Distribuição | Vítimas em cada categoria | Vítimas de cada tipo | `agressor_*`, `local_*` |
+| **Parentalidade** | | | | |
+| Proporção de homens que já foram pais | Proporção | Homens com filho biológico | Homens de 15 anos ou mais | `pai` |
+| Proporção de mulheres que já tiveram parto | Proporção | Mulheres com pelo menos um parto | Mulheres de 15 anos ou mais | `mae` |
+| Número médio de filhos (homens) ou de partos (mulheres) | Média | Soma dos filhos ou dos partos | Homens ou mulheres de 15 anos ou mais | `numero_filhos` |
+| Idade média ao nascimento do primeiro filho | Média | Soma das idades | Homens com filho biológico | `idade_primeiro_filho` |
+| Proporção de homens que participaram do pré-natal | Proporção | Homens que acompanharam o pré-natal | Homens com mulher grávida ou com filho de menos de 6 anos | `acompanhou_prenatal` |
+
+: Todos os indicadores podem ser desagregados por `sexo`, `cor_raca`, `faixa_etaria`, `instrucao`, `rendimento`, `situacao` e pelo recorte geográfico. Os de violência também por `orientacao_sexual`.
+
+## 5. Desenho amostral e indicadores com precisão
+
+### A estimativa pontual: a soma dos pesos
+
+Cada morador selecionado representa um número de pessoas da população: o seu peso, `V00291`. Uma proporção é a soma dos pesos das pessoas do numerador dividida pela soma dos pesos das pessoas do denominador. Com o `dplyr`, a proporção de pessoas homossexuais ou bissexuais entre os adultos, por sexo, é:
+
+```{r}
+#| label: proporcao-dplyr
+
+pns |>
+  filter(adulto == 1) |>
+  group_by(sexo) |>
+  summarise(
+    pessoas_amostra = n(),
+    proporcao_homo_bi = sum(V00291 * homo_bi) / sum(V00291) * 100
+  )
+```
+
+A conta dá a estimativa pontual, a mesma que o desenho amostral vai dar abaixo. Mas ela não diz o quão precisa é a estimativa: para isso, é preciso saber como a amostra foi sorteada.
+
+### O desenho amostral
+
+A função `pns_design()`, do `PNSIBGE`, monta o desenho a partir da base: os estratos (`V0024`), as UPAs (`UPA_PNS`), o peso do morador selecionado sem calibração (`V0029`) e a calibração pela projeção de população (`V00292`, por domínio `V00293`). O peso calibrado que resulta é igual ao `V00291`. Com cerca de 90 mil moradores selecionados, o desenho fica pronto em menos de um segundo.
+
+```{r}
+#| label: desenho
+
+desenho <- pns_design(pns)
+
+# O peso do desenho calibrado é o V00291
+all.equal(weights(desenho), pns$V00291, check.attributes = FALSE)
+
+# O pns_design() já ligou estas opções do survey: em estratos com uma só
+# UPA, a variância é calculada em torno da média geral, em vez de dar erro
+getOption('survey.lonely.psu')
+getOption('survey.adjust.domain.lonely')
+```
+
+Com o desenho, a mesma proporção ganha erro-padrão (EP), intervalo de confiança de 95% (IC) e coeficiente de variação (CV). No `srvyr`, o desenho vira um objeto que aceita os verbos do `dplyr`:
+
+```{r}
+#| label: proporcao-srvyr
+#| warning: false
+
+desenho |>
+  as_survey() |>
+  filter(adulto == 1) |>
+  group_by(sexo) |>
+  summarise(
+    proporcao_homo_bi = survey_mean(
+      homo_bi,
+      na.rm = TRUE,
+      proportion = TRUE,
+      prop_method = 'xlogit',
+      vartype = c('se', 'ci', 'cv')
+    )
+  ) |>
+  mutate(across(starts_with('proporcao_homo_bi'), ~ .x * 100))
+```
+
+- **Intervalo de confiança de 95%:** Para proporções, o IC é calculado na escala logit (`prop_method = 'xlogit'`), que mantém os limites entre 0% e 100%.
+- **Coeficiente de variação:** o erro-padrão dividido pela estimativa, em %. Permite comparar a precisão de estimativas de escalas diferentes. No bloco 7, ele vira um semáforo.
+
+::: {.callout-note}
+## O aviso "strata have only one PSU in this subset"
+Quando a estimativa é feita para uma parte da população, como uma UF ou só os adultos, alguns estratos ficam com uma única UPA na parte escolhida. Com uma UPA só, não há como medir a variação dentro do estrato. O `pns_design()` liga duas opções do `survey` para esses casos, mostradas no bloco do desenho: `survey.lonely.psu = 'adjust'` calcula a variância do estrato em torno da média geral, em vez de dar erro, e `survey.adjust.domain.lonely = TRUE` faz o mesmo quando a UPA fica sozinha só dentro do domínio estimado (uma UF, só os adultos). O `survey` avisa cada vez que isso acontece. O aviso não indica erro no cálculo. Nos blocos acima, ele foi escondido com `warning: false`; nas funções abaixo, só esse aviso é descartado, junto com outro igualmente inofensivo dos testes e da regressão (o `glm` informa que ignorou as pessoas com peso zero, as de fora do recorte), e qualquer outro aviso continua aparecendo.
+:::
+
+### Funções para o Brasil e os recortes
+
+Os indicadores dos próximos blocos são calculados para o Brasil e para cada recorte dos parâmetros, sempre com as mesmas medidas de precisão. As funções abaixo fazem isso com o `svyby()`, do `survey`, que estima todas as categorias de uma variável de uma vez e é bem mais rápido que o `srvyr` quando há muitos grupos. O recorte é tratado como domínio: o desenho continua com toda a amostra, e as pessoas de fora do recorte entram com peso zero, o que mantém o cálculo do erro-padrão correto.
+
+```{r}
+#| label: funcoes-estimacao
+
+# O Brasil e os recortes escolhidos nos parâmetros
+recortes_estimacao <- c('Brasil', recortes)
+
+# Nome do recorte nas tabelas e gráficos: o nome da UF no lugar da sigla
+nome_recorte <- function(recorte) {
+  nome <- tabela_ufs$nome_uf[match(recorte, tabela_ufs$sigla)]
+  if_else(is.na(nome), recorte, nome)
+}
+
+# Desenho de um recorte: o Brasil inteiro, uma UF (sigla) ou uma Grande Região
+desenho_recorte <- function(desenho, recorte) {
+  if (recorte == 'Brasil') {
+    return(desenho)
+  }
+  subset(desenho, sigla == recorte | regiao == recorte)
+}
+
+# Roda uma expressão e descarta só dois avisos inofensivos: estrato com uma
+# UPA no recorte e, nos testes e na regressão, pessoas com peso zero ignoradas
+# pelo glm (a mensagem pode vir em português ou em inglês)
+sem_avisos_inofensivos <- function(expressao) {
+  withCallingHandlers(expressao, warning = function(aviso) {
+    if (grepl('only one PSU|peso zero|zero weight', conditionMessage(aviso))) {
+      invokeRestart('muffleWarning')
+    }
+  })
+}
+
+# Estimativa com o svyby() para o Brasil e cada recorte. 'variavel' e 'por'
+# são nomes de variáveis, como texto; as pessoas com NA nas variáveis de 'por'
+# ficam de fora. Devolve o resultado do svyby() de cada recorte, empilhado
+estima_recortes <- function(desenho, variavel, por) {
+  lapply(recortes_estimacao, function(recorte) {
+    estimativa <- sem_avisos_inofensivos({
+      d <- desenho_recorte(desenho, recorte)
+      for (grupo in por) {
+        d <- d[!is.na(d$variables[[grupo]]), ]
+      }
+      svyby(reformulate(variavel), reformulate(por), d, svymean, na.rm = TRUE)
+    })
+    as_tibble(estimativa) |>
+      mutate(recorte = nome_recorte(recorte), .before = 1)
+  }) |>
+    bind_rows()
+}
+
+# IC na escala logit (por padrão, de 95%), como o prop_method = 'xlogit' do
+# srvyr, e CV, a partir da estimativa e do EP de uma proporção entre 0 e 1;
+# depois, tudo em %. Num grupo sem nenhum caso na amostra (proporção 0) ou só
+# com casos (proporção 1), o logit é infinito: o IC fica NA. Com proporção 0,
+# o CV também fica NA (divisão por zero)
+#
+# nivel: nível de confiança do IC (0.95 = 95%). O z é o quantil da normal
+# padrão que deixa (1 - nivel) / 2 em cada cauda: 1,96 para 95%, 1,64 para
+# 90%, 2,58 para 99%
+com_ic_logit <- function(resultado, nivel = 0.95) {
+  z <- qnorm(1 - (1 - nivel) / 2)
+
+  resultado |>
+    mutate(
+      dentro = estimativa > 0 & estimativa < 1,
+      logit_ep = if_else(dentro, ep / (estimativa * (1 - estimativa)), NA),
+      ic_inf = plogis(qlogis(estimativa) - z * logit_ep),
+      ic_sup = plogis(qlogis(estimativa) + z * logit_ep),
+      cv = if_else(estimativa > 0, ep / estimativa * 100, NA),
+      across(c(estimativa, ep, ic_inf, ic_sup), ~ .x * 100)
+    ) |>
+    select(-dentro, -logit_ep)
+}
+
+# O svyby() devolve uma coluna por estimativa e outra por EP (com o prefixo
+# se.). Esta função as empilha: uma linha por grupo e por estimativa, com o
+# nome da estimativa na coluna 'nome'
+empilha <- function(estimativas, por, prefixo = '') {
+  estimativas |>
+    pivot_longer(
+      -c(recorte, all_of(por)),
+      names_to = c('medida', 'nome'),
+      names_pattern = paste0('^(se\\.)?', prefixo, '(.*)$')
+    ) |>
+    # A estimativa não tem prefixo: o grupo opcional (se\.) fica vazio ou NA
+    mutate(medida = if_else(medida %in% 'se.', 'ep', 'estimativa')) |>
+    pivot_wider(names_from = medida, values_from = value)
+}
+
+# Nomes legíveis dos indicadores, na ordem dos gráficos e das tabelas
+nomes_indicadores <- c(
+  homo_bi = 'Homossexual ou bissexual',
+  nao_sabe_recusou = 'Não sabe ou recusou-se',
+  violencia = 'Qualquer tipo',
+  violencia_psicologica = 'Psicológica',
+  violencia_fisica = 'Física',
+  violencia_sexual = 'Sexual',
+  violencia_sexual_vida = 'Sexual, alguma vez na vida',
+  tem_filho = 'Teve filho (homens) ou parto (mulheres)',
+  acompanhou_prenatal = 'Acompanhou o pré-natal'
+)
+
+# Proporção (média de uma dummy), em %. Aceita várias dummies de uma vez, por
+# exemplo variavel = c('violencia_fisica', 'violencia_sexual'): o svyby()
+# estima todas na mesma passada, e a coluna 'indicador' diz de qual dummy é
+# cada linha. nivel: nível de confiança do IC (0.95 = 95%)
+proporcao <- function(desenho, variavel, por = 'sexo', nivel = 0.95) {
+  estimativas <- estima_recortes(desenho, variavel, por)
+
+  # Com uma dummy só, o svyby() chama as colunas de 'nome' e 'se'; com
+  # várias, de 'nome' e 'se.nome'. Aqui, sempre 'se.nome'
+  names(estimativas)[names(estimativas) == 'se'] <- paste0('se.', variavel)
+
+  nomes <- coalesce(nomes_indicadores[variavel], variavel)
+
+  empilha(estimativas, por) |>
+    rename(indicador = nome) |>
+    mutate(
+      indicador = factor(
+        coalesce(nomes_indicadores[indicador], indicador),
+        levels = nomes
+      )
+    ) |>
+    com_ic_logit(nivel = nivel)
+}
+
+# Média, com IC simétrico. nivel: nível de confiança do IC (0.95 = 95%), com
+# o z da normal padrão, como em com_ic_logit()
+media <- function(desenho, variavel, por = 'sexo', nivel = 0.95) {
+  z <- qnorm(1 - (1 - nivel) / 2)
+
+  estima_recortes(desenho, variavel, por) |>
+    rename(estimativa = all_of(variavel), ep = se) |>
+    mutate(
+      ic_inf = estimativa - z * ep,
+      ic_sup = estimativa + z * ep,
+      cv = ep / estimativa * 100
+    )
+}
+
+# Distribuição de uma variável categórica (fator), em %. O svyby() devolve
+# uma coluna por categoria (estimativa e EP); o pivot_longer() as empilha.
+# nivel: nível de confiança do IC (0.95 = 95%)
+distribuicao <- function(desenho, variavel, por = 'sexo', nivel = 0.95) {
+  estima_recortes(desenho, variavel, por) |>
+    empilha(por, prefixo = variavel) |>
+    rename(categoria = nome) |>
+    mutate(
+      categoria = factor(
+        categoria,
+        levels = levels(desenho$variables[[variavel]])
+      )
+    ) |>
+    com_ic_logit(nivel = nivel)
+}
+```
+
+As duas funções seguintes apresentam os resultados: uma tabela com a estimativa e as medidas de precisão, e um gráfico com a estimativa (ponto) e o IC (linha).
+
+```{r}
+#| label: funcoes-apresentacao
+
+# Número com uma casa decimal, no formato brasileiro
+uma_casa <- function(x) {
+  format(
+    round(x, 1),
+    nsmall = 1,
+    decimal.mark = ',',
+    big.mark = '.',
+    trim = TRUE
+  )
+}
+
+# Nomes legíveis das variáveis de agrupamento, para os títulos das colunas
+rotulos <- c(
+  sexo = 'Sexo',
+  faixa_etaria = 'Grupo de idade',
+  faixa_etaria_15 = 'Grupo de idade',
+  cor_raca = 'Cor ou raça',
+  instrucao = 'Nível de instrução',
+  rendimento = 'Rendimento per capita',
+  situacao = 'Situação do domicílio',
+  orientacao_sexual = 'Orientação sexual',
+  orientacao_detalhada = 'Orientação sexual',
+  categoria = 'Categoria',
+  indicador = 'Indicador',
+  tipo = 'Tipo de violência',
+  precisao = 'Precisão',
+  agressor = 'Agressor',
+  local = 'Local'
+)
+
+# Tabela com a estimativa e as medidas de precisão
+# nivel: o nível de confiança usado na estimativa, só para o título da coluna
+# do IC (o mesmo passado a proporcao(), media() ou distribuicao())
+tabela_precisao <- function(resultado, unidade = '%', nivel = 0.95) {
+  tabela <- resultado |>
+    mutate(
+      # IC e CV que não existem (grupo sem casos na amostra) aparecem como –.
+      # Entre os limites, espaços que não quebram a linha (\u00a0): o IC fica
+      # sempre numa linha só, e a coluna de texto mais longa é que se ajusta
+      ic = if_else(
+        is.na(ic_inf),
+        '–',
+        paste0(uma_casa(ic_inf), '\u00a0a\u00a0', uma_casa(ic_sup))
+      ),
+      cv = if_else(is.na(cv), '–', uma_casa(cv)),
+      across(c(estimativa, ep), uma_casa)
+    ) |>
+    select(-ic_inf, -ic_sup) |>
+    relocate(ic, .before = cv) |>
+    # Variáveis de agrupamento: o nome legível, se estiver em 'rotulos'
+    rename_with(
+      ~ coalesce(rotulos[.x], .x),
+      -c(recorte, estimativa, ep, ic, cv)
+    ) |>
+    rename(
+      Recorte = recorte,
+      !!paste0('Estimativa (', unidade, ')') := estimativa,
+      EP = ep,
+      !!paste0('IC de ', format(nivel * 100, decimal.mark = ','), '%') := ic,
+      'CV (%)' = cv
+    )
+
+  # Texto à esquerda e números à direita, para que unidades e dezenas fiquem
+  # alinhadas. As colunas numéricas são reconhecidas pelo nome
+  numericas <- grepl('^(Estimativa|EP$|IC de|CV)', names(tabela))
+  knitr::kable(tabela, align = if_else(numericas, 'r', 'l'))
+}
+
+# Cores dos sexos: Homem antes de Mulher
+cores_sexo <- c(Homem = '#1f6e78', Mulher = '#e8793a')
+
+# Texto da estimativa com o IC, para a caixa que o plotly mostra ao passar o
+# mouse sobre um ponto
+texto_ic <- function(estimativa, ic_inf, ic_sup) {
+  paste0(
+    uma_casa(estimativa),
+    if_else(
+      is.na(ic_inf),
+      ' (sem IC)',
+      paste0(' (IC: ', uma_casa(ic_inf), ' a ', uma_casa(ic_sup), ')')
+    )
+  )
+}
+
+# Legenda do plotly no topo, à esquerda, acima dos painéis
+legenda_topo <- list(
+  orientation = 'h',
+  x = 0,
+  xanchor = 'left',
+  y = 1.02,
+  yanchor = 'bottom'
+)
+
+# Gráfico interativo com a estimativa e o IC, um painel por recorte. 'x' é a
+# variável do eixo horizontal e 'cor' a das cores (o sexo, no padrão), como
+# texto. O ggplot2 monta o gráfico e o ggplotly() o torna interativo
+grafico_precisao <- function(
+  resultado,
+  x,
+  cor = 'sexo',
+  titulo_y = 'Proporção (%)'
+) {
+  cores <- if (cor == 'sexo') {
+    scale_colour_manual(values = cores_sexo)
+  } else {
+    scale_colour_viridis_d(end = 0.85)
+  }
+
+  # Texto que o plotly mostra ao passar o mouse sobre um ponto
+  resultado <- resultado |>
+    mutate(
+      texto = paste0(
+        recorte,
+        '<br>',
+        .data[[x]],
+        '<br>',
+        .data[[cor]],
+        ': ',
+        texto_ic(estimativa, ic_inf, ic_sup)
+      )
+    )
+
+  # O ponto e a linha do IC em camadas separadas: num grupo sem casos na
+  # amostra, o IC não existe e só a linha some (na.rm = TRUE), o ponto fica
+  grafico <- ggplot(
+    resultado,
+    aes(x = .data[[x]], y = estimativa, colour = .data[[cor]], text = texto)
+  ) +
+    geom_linerange(
+      aes(ymin = ic_inf, ymax = ic_sup),
+      na.rm = TRUE,
+      position = position_dodge(width = 0.6)
+    ) +
+    geom_point(position = position_dodge(width = 0.6)) +
+    facet_wrap(~ factor(recorte, levels = nome_recorte(recortes_estimacao))) +
+    cores +
+    labs(x = NULL, y = titulo_y, colour = NULL) +
+    theme_minimal() +
+    theme(axis.text.x = element_text(angle = 30, hjust = 1))
+
+  ggplotly(grafico, tooltip = 'text') |>
+    layout(legend = legenda_topo) |>
+    config(displayModeBar = FALSE)
+}
+
+# Libera o eixo vertical: ao esconder uma série na legenda, a escala se ajusta
+# às que ficaram. O ggplotly() fixa os limites e as marcas do eixo
+# eixo: 'y' (o vertical, no padrão) ou 'x' (o horizontal)
+escala_livre <- function(grafico, eixo = 'y') {
+  eixos <- grep(
+    paste0('^', eixo, 'axis'),
+    names(grafico$x$layout),
+    value = TRUE
+  )
+  for (eixo in eixos) {
+    grafico$x$layout[[eixo]]$autorange <- TRUE
+    grafico$x$layout[[eixo]]$range <- NULL
+    grafico$x$layout[[eixo]]$tickmode <- 'auto'
+  }
+  layout(grafico, separators = ',.')
+}
+```
+
+### A orientação sexual da população adulta
+
+A distribuição da população de 18 anos ou mais por orientação sexual, por sexo. A população é a dos adultos: o desenho é recortado com `subset()`, que mantém toda a amostra e dá peso zero às pessoas de 15 a 17 anos.
+
+```{r}
+#| label: desenho-adultos
+
+desenho_adultos <- subset(desenho, adulto == 1)
+```
+
+```{r}
+#| label: tbl-orientacao-sexo
+#| tbl-cap: "Distribuição das pessoas de 18 anos ou mais por orientação sexual, por sexo"
+#| cache: true
+
+orientacao_sexo <- distribuicao(desenho_adultos, 'orientacao_sexual')
+
+orientacao_sexo |>
+  arrange(recorte, sexo, categoria) |>
+  rename(orientacao_sexual = categoria) |>
+  tabela_precisao()
+```
+
+Na @tbl-orientacao-sexo, a distribuição por orientação sexual é parecida entre homens e mulheres no Brasil: a grande maioria se declara heterossexual, e os intervalos de confiança dos dois sexos se sobrepõem em todas as categorias, exceto "outra orientação", que reúne muito poucas pessoas. Cabe destacar que "não sabe ou recusou-se" é a segunda maior categoria, acima de "homossexual ou bissexual". Isso sugere como o tema é sensível: parte das pessoas prefere não revelar a sua orientação sexual, por receio de discriminação ou por falta de privacidade na entrevista, e outra parte pode ter dificuldade com os termos da pergunta. Por isso, a proporção de pessoas homossexuais ou bissexuais mede quem se declarou assim na entrevista e pode subestimar esse grupo.
+
+Os resultados estão arredondados para uma casa decimal, como nas publicações do IBGE. Por isso, um 0,0 na estimativa ou no EP não quer dizer zero: uma proporção positiva menor que 0,05% aparece como 0,0. O CV preenchido mostra que há casos na amostra; quando não há nenhum, o IC e o CV aparecem como "–".
+
+A proporção de pessoas homossexuais ou bissexuais por grupo de idade e sexo:
+
+```{r}
+#| label: homo-bi-idade
+#| cache: true
+
+homo_bi_idade <- proporcao(
+  desenho_adultos,
+  'homo_bi',
+  por = c('faixa_etaria', 'sexo')
+)
+```
+
+```{r, fig.height = 4.5}
+#| label: fig-homo-bi-idade
+#| fig-cap: "Proporção de pessoas homossexuais ou bissexuais entre as pessoas de 18 anos ou mais, por grupo de idade e sexo, com IC de 95%"
+
+grafico_precisao(homo_bi_idade, x = 'faixa_etaria')
+```
+
+::: {.callout-tip}
+## O que o gráfico interativo permite
+Os gráficos do relatório são feitos com o `ggplot2` e transformados em gráficos interativos com o `ggplotly()`, do pacote `plotly`:
+
+- **passar o mouse** sobre um ponto mostra o recorte, o grupo, a estimativa e o IC;
+- **clicar num item da legenda** esconde ou mostra aquela série;
+- **clicar duas vezes** num item da legenda isola só ele;
+- **arrastar** sobre uma área do gráfico amplia essa área, e clicar duas vezes volta ao tamanho original.
+
+Para um relatório em PDF ou Word, basta a função `grafico_precisao()` devolver o objeto `grafico` em vez de chamar o `ggplotly()`: o gráfico sai estático.
+:::
+
+Na @fig-homo-bi-idade, no Brasil, a proporção de pessoas homossexuais ou bissexuais é menor nos grupos de idade mais velhos, para os dois sexos, e os intervalos de confiança de grupos de idade vizinhos não se sobrepõem. Como a PNS 2019 retrata um único momento, a figura não permite separar o efeito da idade do efeito da geração, nem saber quanto da diferença vem da disposição para declarar a orientação sexual.
+
+```{r}
+#| label: tbl-homo-bi-idade
+#| tbl-cap: "Proporção de pessoas homossexuais ou bissexuais entre as pessoas de 18 anos ou mais, por grupo de idade e sexo"
+
+homo_bi_idade |>
+  select(-indicador) |>
+  arrange(recorte, faixa_etaria, sexo) |>
+  tabela_precisao()
+```
+
+A @tbl-homo-bi-idade traz as mesmas estimativas da @fig-homo-bi-idade, com as medidas de precisão. No Brasil, o CV é maior entre as pessoas de 60 anos ou mais, sobretudo entre as mulheres, embora o erro-padrão desse grupo seja o menor: como a proporção é muito pequena, mesmo um erro pequeno é grande em relação a ela. O bloco 7 volta a esse ponto, com uma classificação do CV.
+
+Os resultados devem ser lidos com as ressalvas do bloco 1: a pergunta capta a autoidentificação, e a resposta pode ser afetada pelo estigma e pela falta de privacidade. O bloco 7 volta à categoria "não sabe ou recusou-se", por nível de instrução.
+
+### Exercício: quem não sabe ou se recusou a responder explica a diferença entre as idades?
+
+Na @fig-homo-bi-idade, a proporção de pessoas homossexuais ou bissexuais é menor nos grupos de idade mais velhos. Uma explicação possível é que as pessoas mais velhas tenham mais dificuldade ou menos disposição para responder à pergunta. Se fosse assim, o que se esperaria da proporção de "não sabe ou recusou-se" em cada grupo de idade?
+
+1. Calcule a proporção de pessoas que não sabem ou se recusaram a responder (`nao_sabe_recusou`) por grupo de idade e sexo, entre as pessoas de 18 anos ou mais.
+2. Faça o gráfico, como na @fig-homo-bi-idade.
+3. Compare os dois gráficos, no Brasil: a proporção de "não sabe ou recusou-se" explica a diferença entre as idades na proporção de pessoas homossexuais ou bissexuais? O que essa comparação não permite saber?
+
+#### Resolução
+
+```{r}
+#| label: nao-sabe-recusou-idade
+#| cache: true
+
+# 1. A proporção por grupo de idade e sexo
+nao_sabe_recusou_idade <- proporcao(
+  desenho_adultos,
+  'nao_sabe_recusou',
+  por = c('faixa_etaria', 'sexo')
+)
+```
+
+```{r, fig.height = 4.5}
+#| label: fig-nao-sabe-recusou-idade
+#| fig-cap: "Proporção de pessoas de 18 anos ou mais que não sabem ou se recusaram a responder a orientação sexual, por grupo de idade e sexo, com IC de 95%"
+
+# 2. O gráfico
+grafico_precisao(nao_sabe_recusou_idade, x = 'faixa_etaria')
+```
+
+Se a explicação fosse a dificuldade ou a menor disposição das pessoas mais velhas para responder, a proporção de "não sabe ou recusou-se" deveria ser maior entre elas. A @fig-nao-sabe-recusou-idade mostra que, no Brasil, não é o que acontece: as pessoas de 18 a 29 anos têm as maiores proporções nas duas figuras. São as que mais se declaram homossexuais ou bissexuais e também as que mais não sabem ou se recusam a responder. A partir dos 30 anos, as duas proporções se comportam de forma diferente: a de homossexuais ou bissexuais continua menor a cada grupo, e a de "não sabe ou recusou-se" não segue uma tendência única. Por isso, entre as pessoas mais velhas, a proporção de "não sabe ou recusou-se" é bem maior do que a de homossexuais ou bissexuais, e a possível subestimação desse grupo pesa mais, em termos relativos.
+
+Mesmo assim, essa categoria não parece explicar sozinha a diferença entre as idades: ainda que todas as pessoas que não souberam ou se recusaram a responder fossem homossexuais ou bissexuais, a soma das duas proporções seria maior entre os jovens. A comparação não permite saber por que a pessoa não respondeu, porque a categoria junta "não sabe" e "recusou-se", nem separar o efeito da idade do efeito da geração.
+
+## 6. Violência por sexo
+
+### Funções para os testes
+
+Os blocos 6 a 8 comparam grupos com testes de hipóteses feitos com o desenho amostral. As funções abaixo fazem cada teste para o Brasil e para os recortes e montam as frases do texto a partir dos resultados, para que o texto não dependa dos recortes escolhidos.
+
+```{r}
+#| label: funcoes-testes
+
+# Teste t da diferença entre mulheres e homens na média de uma variável (para
+# uma dummy, a diferença entre as proporções, em pontos percentuais), em cada
+# recorte. O svyttest() estima a diferença Mulher - Homem
+testa_sexo <- function(desenho, variavel) {
+  lapply(recortes_estimacao, function(recorte) {
+    teste <- sem_avisos_inofensivos(
+      svyttest(reformulate('sexo', variavel), desenho_recorte(desenho, recorte))
+    )
+    tibble(
+      recorte = nome_recorte(recorte),
+      diferenca = unname(teste$estimate),
+      estatistica_t = unname(teste$statistic),
+      p_valor = teste$p.value
+    )
+  }) |>
+    bind_rows() |>
+    mutate(rejeita_h0 = p_valor < 0.05)
+}
+
+# Teste qui-quadrado de independência entre duas variáveis categóricas, com a
+# correção de Rao-Scott do survey (estatística F), em cada recorte
+testa_independencia <- function(desenho, variavel1, variavel2) {
+  lapply(recortes_estimacao, function(recorte) {
+    teste <- sem_avisos_inofensivos(
+      svychisq(
+        reformulate(c(variavel1, variavel2)),
+        desenho_recorte(desenho, recorte)
+      )
+    )
+    tibble(
+      recorte = nome_recorte(recorte),
+      estatistica_f = unname(teste$statistic),
+      p_valor = unname(teste$p.value)
+    )
+  }) |>
+    bind_rows() |>
+    mutate(rejeita_h0 = p_valor < 0.05)
+}
+
+# p-valor no formato brasileiro, com três casas
+p_valor_texto <- function(p) {
+  if_else(
+    p < 0.001,
+    '<0,001',
+    format(round(p, 3), nsmall = 3, decimal.mark = ',')
+  )
+}
+
+# Junta os nomes dos recortes, sem depender do artigo de cada um:
+# 'no recorte Bahia', 'nos recortes Brasil, Bahia e Sul'
+recortes_texto <- function(x) {
+  if (length(x) == 1) {
+    return(paste('no recorte', x))
+  }
+  paste(
+    'nos recortes',
+    paste(paste(x[-length(x)], collapse = ', '), 'e', x[length(x)])
+  )
+}
+
+# A conclusão sai da decisão de cada recorte, ao nível de 5%
+# 'efeito' diz o que a rejeição da hipótese nula indica, por exemplo
+# 'diferença entre mulheres e homens na proporção de vítimas de violência'.
+# Não rejeitar não prova que não há efeito: a amostra só não traz evidência
+# dele
+conclusao_teste <- function(teste, efeito) {
+  rejeita <- teste$recorte[teste$rejeita_h0]
+  nao_rejeita <- teste$recorte[!teste$rejeita_h0]
+  if (length(nao_rejeita) == 0) {
+    paste0(
+      'a hipótese nula é rejeitada em todos os recortes. Ou seja, há ',
+      'evidência de ',
+      efeito,
+      ' em todos eles'
+    )
+  } else if (length(rejeita) == 0) {
+    paste0(
+      'a hipótese nula não é rejeitada em nenhum recorte. Ou seja, a ',
+      'amostra não traz evidência de ',
+      efeito
+    )
+  } else {
+    paste0(
+      'a hipótese nula é rejeitada ',
+      recortes_texto(rejeita),
+      ', mas não ',
+      recortes_texto(nao_rejeita),
+      '. Ou seja, há ',
+      'evidência de ',
+      efeito,
+      ' ',
+      recortes_texto(rejeita),
+      ', mas não ',
+      recortes_texto(nao_rejeita)
+    )
+  }
+}
+
+# Os p-valores de cada recorte: 'Brasil, <0,001; Rio de Janeiro, 0,012'
+p_valores_recortes <- function(teste) {
+  paste(
+    teste$recorte,
+    p_valor_texto(teste$p_valor),
+    sep = ', ',
+    collapse = '; '
+  )
+}
+
+# Tabela de um teste: recorte, estatística, p-valor e decisão
+tabela_teste <- function(teste) {
+  tabela <- teste |>
+    mutate(
+      across(
+        any_of(c('diferenca', 'estatistica_t', 'estatistica_f')),
+        uma_casa
+      ),
+      p_valor = p_valor_texto(p_valor),
+      rejeita_h0 = if_else(rejeita_h0, 'Sim', 'Não')
+    ) |>
+    rename(
+      any_of(
+        c(
+          Recorte = 'recorte',
+          'Diferença M - H (p.p.)' = 'diferenca',
+          'Estatística t' = 'estatistica_t',
+          'Estatística F' = 'estatistica_f',
+          'p-valor' = 'p_valor',
+          'Rejeita H0 (5%)?' = 'rejeita_h0'
+        )
+      )
+    )
+
+  # Recorte e conclusão à esquerda; números à direita
+  knitr::kable(
+    tabela,
+    align = if_else(
+      names(tabela) %in% c('Recorte', 'Rejeita H0 (5%)?'),
+      'l',
+      'r'
+    )
+  )
+}
+```
+
+### As proporções de vítimas de violência
+
+As quatro proporções de vítimas de violência nos 12 meses anteriores à entrevista e a de vítimas de violência sexual alguma vez na vida, por sexo, entre as pessoas de 18 anos ou mais. Uma única chamada da `proporcao()` estima as cinco dummies.
+
+```{r}
+#| label: violencia-sexo
+#| cache: true
+
+violencia_sexo <- proporcao(
+  desenho_adultos,
+  c(
+    'violencia', 'violencia_psicologica', 'violencia_fisica',
+    'violencia_sexual', 'violencia_sexual_vida'
+  )
+)
+```
+
+```{r, fig.height = 4.5}
+#| label: fig-violencia-sexo
+#| fig-cap: "Proporção de pessoas de 18 anos ou mais que sofreram violência, por tipo e sexo, com IC de 95%. Exceto na última, o período é de 12 meses antes da entrevista"
+
+grafico_precisao(violencia_sexo, x = 'indicador')
+```
+
+A @fig-violencia-sexo indica que, no Brasil, a proporção de vítimas de violência (qualquer tipo) é maior entre as mulheres do que entre os homens. O mesmo acontece com a violência psicológica e com a sexual, e os intervalos de confiança dos dois sexos não se sobrepõem. Na violência física, as proporções são próximas e os intervalos se sobrepõem. A desigualdade é mais evidente na violência sexual alguma vez na vida: a proporção de vítimas entre as mulheres é mais de três vezes a observada entre os homens. Essa proporção considera um período maior do que as outras, que se referem aos 12 meses anteriores à entrevista. Mais adiante, um teste de hipóteses verifica se há evidência de diferença entre mulheres e homens na proporção de vítimas de violência de qualquer tipo.
+
+```{r}
+#| label: tbl-violencia-sexo
+#| tbl-cap: "Proporção de pessoas de 18 anos ou mais que sofreram violência, por tipo e sexo"
+
+violencia_sexo |>
+  arrange(recorte, indicador, sexo) |>
+  tabela_precisao()
+```
+
+A @tbl-violencia-sexo traz as mesmas estimativas da @fig-violencia-sexo, com as medidas de precisão. No Brasil, o CV é maior na violência sexual dos 12 meses, para os dois sexos, embora ela tenha o menor erro-padrão: é a menor das proporções, e poucas vítimas aparecem na amostra. Para a violência de qualquer tipo e a psicológica, que têm as maiores proporções, o CV é o menor. Mesmo na violência sexual, o CV ainda indica boa precisão para o Brasil, mas cruzar essa proporção com outras características, como a idade ou a cor ou raça, reduziria o número de vítimas em cada grupo e aumentaria o CV.
+
+A proporção de vítimas de violência de qualquer tipo não é a soma das proporções dos três tipos: quem sofreu mais de um tipo de violência entra na proporção de cada um deles, mas uma vez só em "qualquer tipo". Por isso, ela fica entre a maior das três proporções e a soma delas. A proporção de vítimas de violência sexual alguma vez na vida também não entra nessa conta: é de outro período e já inclui a violência sexual dos 12 meses.
+
+### Mulheres e homens são vítimas na mesma proporção?
+
+O teste t com o desenho amostral compara a proporção de vítimas de violência (qualquer tipo) entre as mulheres com a proporção entre os homens:
+
+$$
+\begin{cases}
+H_0: p_M = p_H \\
+H_1: p_M \neq p_H
+\end{cases}
+$$
+
+em que $p_M$ e $p_H$ são as proporções de vítimas de violência entre as mulheres e entre os homens de 18 anos ou mais na população.
+
+```{r}
+#| label: tbl-teste-violencia-sexo
+#| tbl-cap: "Teste t da diferença entre mulheres e homens na proporção de vítimas de violência (qualquer tipo)"
+#| cache: true
+
+teste_violencia <- testa_sexo(desenho_adultos, 'violencia')
+
+teste_violencia |>
+  mutate(diferenca = diferenca * 100) |>
+  tabela_teste()
+```
+
+Ao nível de 5%, `r conclusao_teste(teste_violencia, 'diferença entre mulheres e homens na proporção de vítimas de violência')` (p-valores: `r p_valores_recortes(teste_violencia)`).
+
+Na @tbl-teste-violencia-sexo, a diferença é a proporção de vítimas entre as mulheres menos a proporção entre os homens, em pontos percentuais. No Brasil, ela é positiva, de poucos pontos percentuais, e significativa ao nível de 5%. Com uma amostra grande, mesmo uma diferença pequena pode ser significativa: o teste diz se há evidência de diferença, e o tamanho dela precisa ser avaliado à parte.
+
+### Sexo e cor ou raça
+
+A violência não atinge da mesma forma todas as mulheres, nem todos os homens. Cruzar o sexo com a cor ou raça mostra se as desigualdades se somam. O grupo "Outras" (amarelas e indígenas) tem amostra pequena, e os seus intervalos são largos.
+
+```{r}
+#| label: violencia-cor-sexo
+#| cache: true
+
+violencia_cor_sexo <- proporcao(
+  desenho_adultos,
+  'violencia',
+  por = c('cor_raca', 'sexo')
+)
+```
+
+```{r, fig.height = 4.5}
+#| label: fig-violencia-cor-sexo
+#| fig-cap: "Proporção de pessoas de 18 anos ou mais que sofreram violência (qualquer tipo, 12 meses), por cor ou raça e sexo, com IC de 95%"
+
+grafico_precisao(violencia_cor_sexo, x = 'cor_raca')
+```
+
+A @fig-violencia-cor-sexo mostra que, no Brasil, a proporção de vítimas de violência (qualquer tipo) é maior entre as pessoas pretas e pardas do que entre as brancas, para os dois sexos. Entre brancos, pretos e pardos, a estimativa das mulheres é maior do que a dos homens, e as duas desigualdades se somam: a maior proporção estimada de vítimas é a das mulheres pretas, e a menor, a dos homens brancos. Só entre as pessoas brancas os intervalos dos dois sexos não se sobrepõem, mas a sobreposição, sozinha, não permite descartar uma diferença nos outros grupos.
+
+```{r}
+#| label: tbl-violencia-cor-sexo
+#| tbl-cap: "Proporção de pessoas de 18 anos ou mais que sofreram violência (qualquer tipo, 12 meses), por cor ou raça e sexo"
+
+violencia_cor_sexo |>
+  select(-indicador) |>
+  arrange(recorte, cor_raca, sexo) |>
+  tabela_precisao()
+```
+
+A @tbl-violencia-cor-sexo traz as mesmas estimativas da @fig-violencia-cor-sexo, com as medidas de precisão. No Brasil, o CV é baixo entre as pessoas brancas, pretas e pardas, e um pouco maior entre as pretas, que são menos numerosas na amostra do que as brancas e as pardas. No grupo "Outras", que tem a menor amostra, o erro-padrão e o CV são bem maiores para os dois sexos. Por isso, embora a diferença estimada entre mulheres e homens seja a maior nesse grupo, ela é também a mais incerta.
+
+### Quem agride e onde
+
+Para cada tipo de violência, a vítima informou o agressor da única ocorrência ou da mais grave. A distribuição das vítimas por agressor é calculada entre as vítimas de cada tipo, por sexo: o desenho é recortado para as vítimas, e o denominador passa a ser o total de vítimas.
+
+```{r}
+#| label: agressor-sexo
+#| cache: true
+#| cache.vars: !expr c('tipos_violencia', 'agressor_sexo')
+
+# Uma distribuição por tipo de violência, empilhadas, com o tipo na coluna
+# 'tipo'
+tipos_violencia <- c(
+  'Psicológica' = 'psicologica', 'Física' = 'fisica', 'Sexual' = 'sexual'
+)
+
+agressor_sexo <- lapply(names(tipos_violencia), function(tipo) {
+  sufixo <- tipos_violencia[[tipo]]
+  vitimas <- sem_avisos_inofensivos(
+    subset(
+      desenho_adultos,
+      desenho_adultos$variables[[paste0('violencia_', sufixo)]] == 1
+    )
+  )
+  distribuicao(vitimas, paste0('agressor_', sufixo)) |>
+    mutate(
+      tipo = factor(tipo, levels = names(tipos_violencia)),
+      .after = recorte
+    )
+}) |>
+  bind_rows()
+```
+
+```{r, fig.height = 9}
+#| label: fig-agressor-sexo
+#| fig-cap: "Distribuição das vítimas de 18 anos ou mais pelo agressor da única ocorrência ou da mais grave, por tipo de violência e sexo, com IC de 95%"
+
+grafico_agressor <- agressor_sexo |>
+  filter(recorte == 'Brasil') |>
+  mutate(
+    texto = paste0(
+      tipo,
+      '<br>',
+      categoria,
+      '<br>',
+      sexo,
+      ': ',
+      texto_ic(estimativa, ic_inf, ic_sup)
+    )
+  ) |>
+  # group define a posição dos pontos: nos gráficos horizontais, o primeiro
+  # grupo fica embaixo, então Mulher vem antes para Homem aparecer em cima,
+  # na mesma ordem da legenda
+  ggplot(
+    aes(
+      x = estimativa,
+      y = categoria,
+      colour = sexo,
+      text = texto,
+      group = factor(sexo, levels = c('Mulher', 'Homem'))
+    )
+  ) +
+  geom_linerange(
+    aes(xmin = ic_inf, xmax = ic_sup),
+    na.rm = TRUE,
+    position = position_dodge(width = 0.6)
+  ) +
+  geom_point(position = position_dodge(width = 0.6)) +
+  facet_wrap(~ tipo, ncol = 1) +
+  scale_colour_manual(values = cores_sexo) +
+  # Rótulos longos quebrados em linhas de até 35 caracteres: com linhas mais
+  # curtas, os rótulos de três linhas se sobrepõem
+  scale_y_discrete(limits = rev, labels = \(x) str_wrap(x, 35)) +
+  labs(x = 'Distribuição das vítimas (%), Brasil', y = NULL, colour = NULL) +
+  theme_minimal()
+
+ggplotly(grafico_agressor, tooltip = 'text') |>
+  layout(legend = legenda_topo) |>
+  config(displayModeBar = FALSE)
+```
+
+Na @fig-agressor-sexo, no Brasil, o perfil dos agressores é diferente para mulheres e homens em todos os tipos de violência. Entre as mulheres, os agressores mais frequentes são os parceiros íntimos (cônjuge, companheiro(a), namorado(a) ou ex), sobretudo, e os familiares, como pai, mãe, padrasto, madrasta, irmão(ã) e filho(a). Na violência sexual, quase todos os agressores desse conjunto são parceiros ou ex-parceiros. Entre os homens, o perfil se inverte: os agressores mais frequentes são pessoas de fora das relações íntimas e familiares, como amigo(a), colega ou vizinho(a) e pessoas desconhecidas. Na violência sexual contra homens, os intervalos de confiança são largos, e essa leitura é menos segura. Uma ressalva: a categoria "Outros" inclui outros parentes (código 07 do agressor). Por isso, "familiares" aqui são só os listados na figura.
+
+```{r}
+#| label: tbl-agressor-sexo
+#| tbl-cap: "Distribuição das vítimas de 18 anos ou mais pelo agressor da única ocorrência ou da mais grave, por tipo de violência e sexo"
+
+# Os dois rótulos mais longos são encurtados só na tabela, para todas as linhas
+# terem a mesma altura; os rótulos completos estão na figura
+agressor_sexo |>
+  arrange(recorte, tipo, sexo, categoria) |>
+  mutate(
+    categoria = case_when(
+      str_detect(categoria, '^Cônjuge') ~ 'Parceiro(a) íntimo(a) ou ex',
+      str_detect(categoria, '^Pai, mãe') ~ 'Familiares (pais, irmãos, filhos)',
+      .default = as.character(categoria)
+    )
+  ) |>
+  rename(agressor = categoria) |>
+  tabela_precisao()
+```
+
+A @tbl-agressor-sexo traz as mesmas estimativas da @fig-agressor-sexo, com as medidas de precisão. No Brasil, a precisão diminui da violência psicológica para a física e desta para a sexual, porque o número de vítimas na amostra é cada vez menor. Na psicológica e na física, o CV é baixo em todas as categorias. Na sexual, só a parcela de parceiros íntimos entre as mulheres tem CV baixo: nas demais categorias, para as mulheres e para os homens, o CV é mais alto, sobretudo entre os familiares, que são a menor parcela nos dois sexos. Por isso, as conclusões sobre a violência sexual devem se limitar às diferenças mais nítidas: a parcela de parceiros íntimos, maior entre as mulheres, e a de amigos, colegas ou vizinhos, maior entre os homens, embora os intervalos de confiança dos dois sexos quase se toquem.
+
+O local da ocorrência completa o quadro. Para a violência física:
+
+```{r}
+#| label: local-fisica
+#| cache: true
+#| cache.vars: 'local_fisica'
+
+vitimas_fisica <- sem_avisos_inofensivos(
+  subset(desenho_adultos, violencia_fisica == 1)
+)
+
+local_fisica <- distribuicao(vitimas_fisica, 'local_fisica')
+```
+
+```{r, fig.height = 4.5}
+#| label: fig-local-fisica
+#| fig-cap: "Distribuição das vítimas de violência física de 18 anos ou mais pelo local da única ocorrência ou da mais grave, por sexo, com IC de 95%"
+
+grafico_local <- local_fisica |>
+  filter(recorte == 'Brasil') |>
+  mutate(
+    texto = paste0(
+      categoria,
+      '<br>',
+      sexo,
+      ': ',
+      texto_ic(estimativa, ic_inf, ic_sup)
+    )
+  ) |>
+  # Como na figura do agressor, group põe Homem em cima
+  ggplot(
+    aes(
+      x = estimativa,
+      y = categoria,
+      colour = sexo,
+      text = texto,
+      group = factor(sexo, levels = c('Mulher', 'Homem'))
+    )
+  ) +
+  geom_linerange(
+    aes(xmin = ic_inf, xmax = ic_sup),
+    na.rm = TRUE,
+    position = position_dodge(width = 0.6)
+  ) +
+  geom_point(position = position_dodge(width = 0.6)) +
+  scale_colour_manual(values = cores_sexo) +
+  scale_y_discrete(limits = rev, labels = \(x) str_wrap(x, 25)) +
+  labs(x = 'Distribuição das vítimas (%), Brasil', y = NULL, colour = NULL) +
+  theme_minimal()
+
+ggplotly(grafico_local, tooltip = 'text') |>
+  layout(legend = legenda_topo) |>
+  config(displayModeBar = FALSE)
+```
+
+A @fig-local-fisica mostra que, no Brasil, o local da violência física é diferente para mulheres e homens, e os intervalos de confiança dos dois sexos não se sobrepõem em nenhum dos locais. Entre as mulheres, a grande maioria das vítimas foi agredida numa residência, o que combina com o perfil dos agressores da @fig-agressor-sexo, em que predominam os parceiros íntimos e os familiares. Entre os homens vítimas, a via pública ou outro local público é o local mais frequente, seguido da residência, e o trabalho e os outros locais têm parcelas maiores do que entre as mulheres vítimas.
+
+```{r}
+#| label: tbl-local-fisica
+#| tbl-cap: "Distribuição das vítimas de violência física de 18 anos ou mais pelo local da única ocorrência ou da mais grave, por sexo"
+
+local_fisica |>
+  arrange(recorte, sexo, categoria) |>
+  rename(local = categoria) |>
+  tabela_precisao()
+```
+
+A @tbl-local-fisica traz as mesmas estimativas da @fig-local-fisica, com as medidas de precisão. No Brasil, o CV é menor nos locais mais frequentes, a residência e a via pública, e maior nos menos frequentes. O maior CV é o do trabalho entre as mulheres, um local com poucas vítimas na amostra, e essa estimativa deve ser lida com mais cautela.
+
+::: {.callout-note}
+## Distribuições entre as vítimas
+Nas distribuições por agressor e por local, o denominador são as vítimas, e não a população. Com a violência sexual, que atinge uma parcela pequena da população, o número de vítimas na amostra é pequeno, sobretudo entre os homens e nos recortes geográficos: os intervalos ficam largos, e o bloco 7 mostra como avaliar se uma estimativa assim pode ser divulgada.
+:::
+
+## 7. Orientação sexual e grupos pequenos
+
+### Violência segundo a orientação sexual
+
+A população que se declara homossexual ou bissexual é pequena, e a amostra também. O bloco anterior comparou homens e mulheres, grupos com dezenas de milhares de pessoas na amostra cada um. Aqui, os grupos têm tamanhos muito diferentes: o de heterossexuais continua com dezenas de milhares de pessoas, mas o de homossexuais ou bissexuais tem algumas centenas em cada sexo, e o de outra orientação, só algumas dezenas. Antes de estimar, vale contar quantas pessoas da amostra há em cada grupo:
+
+```{r}
+#| label: tbl-amostra-orientacao
+#| tbl-cap: "Pessoas de 18 anos ou mais na amostra, por orientação sexual e sexo"
+
+amostra_orientacao <- pns |>
+  filter(adulto == 1) |>
+  count(orientacao_sexual, sexo) |>
+  pivot_wider(names_from = sexo, values_from = n) |>
+  # De fator para texto, para a linha do total caber na mesma coluna
+  mutate(orientacao_sexual = as.character(orientacao_sexual))
+
+# Linha com o total da amostra de cada sexo
+total <- amostra_orientacao |>
+  summarise(orientacao_sexual = 'Total', across(c(Homem, Mulher), sum))
+
+bind_rows(amostra_orientacao, total) |>
+  rename('Orientação sexual' = orientacao_sexual) |>
+  knitr::kable(
+    align = c('l', 'r', 'r'),
+    format.args = list(big.mark = '.', decimal.mark = ',')
+  )
+```
+
+A @tbl-amostra-orientacao traz contagens da amostra, sem os pesos: ela mostra quantas pessoas sustentam cada estimativa, e não quantas há na população (as estimativas da população estão na primeira tabela do bloco 5). A grande maioria da amostra se declarou heterossexual, para os dois sexos, e há mais pessoas em "não sabe ou recusou-se" do que em "homossexual ou bissexual". As mulheres são maioria em todos os grupos, exceto no de homossexuais ou bissexuais. O grupo "outra orientação" é tão pequeno que, sobretudo entre os homens, poucas vítimas já mudam bastante a estimativa. Quanto menos pessoas no grupo, maior tende a ser o erro-padrão, e cada cruzamento a mais, como o do sexo, deixa os grupos ainda menores. Quando o indicador é raro, como a violência sexual, há ainda poucas vítimas em cada grupo.
+
+As proporções de vítimas de violência por orientação sexual:
+
+```{r}
+#| label: violencia-orientacao
+#| cache: true
+
+violencia_orientacao <- proporcao(
+  desenho_adultos,
+  c(
+    'violencia', 'violencia_psicologica', 'violencia_fisica', 'violencia_sexual'
+  ),
+  por = 'orientacao_sexual'
+)
+```
+
+```{r, fig.height = 5}
+#| label: fig-violencia-orientacao
+#| fig-cap: "Proporção de pessoas de 18 anos ou mais que sofreram violência (12 meses), por tipo e orientação sexual, com IC de 95%"
+
+grafico_precisao(
+  violencia_orientacao,
+  x = 'indicador',
+  cor = 'orientacao_sexual'
+) |>
+  escala_livre()
+```
+
+A @fig-violencia-orientacao mostra que, no Brasil, a proporção de vítimas de violência é maior entre as pessoas homossexuais ou bissexuais do que entre as heterossexuais em todos os tipos, e os intervalos de confiança dos dois grupos não se sobrepõem. A proporção de vítimas de violência de qualquer tipo é mais que o dobro da observada entre as pessoas heterossexuais, e a de violência sexual, mais de sete vezes. As pessoas que não sabem ou se recusaram a responder ficam numa posição intermediária: entre elas, a proporção de vítimas é maior do que entre as heterossexuais, exceto na violência sexual, em que os intervalos se sobrepõem, e menor do que entre as homossexuais ou bissexuais. No grupo "outra orientação", os intervalos são muito largos, e a figura não permite conclusões.
+
+### Orientação sexual e violência: uma regressão
+
+A @fig-violencia-orientacao compara proporções. Uma regressão logística com o desenho amostral (`svyglm()` com `family = quasibinomial()`) faz a mesma comparação em outra escala, a da **razão de chances**, e permite manter outras características fixas. Aqui, um modelo para cada tipo de violência, com a orientação sexual e o sexo. Acima de 1, o grupo tem mais chance de sofrer violência do que o de referência (a pessoa heterossexual, na orientação, e o homem, no sexo); abaixo de 1, menos. A regressão é feita só para o Brasil.
+
+```{r}
+#| label: regressao-violencia
+#| cache: true
+#| cache.vars: 'razoes_violencia'
+
+# Um modelo por tipo de violência, com a orientação sexual e o sexo
+tipos_violencia_modelo <- c(
+  'Qualquer tipo' = 'violencia',
+  'Psicológica' = 'violencia_psicologica',
+  'Física' = 'violencia_fisica',
+  'Sexual' = 'violencia_sexual'
+)
+
+razoes_violencia <- lapply(names(tipos_violencia_modelo), function(tipo) {
+  variavel <- tipos_violencia_modelo[[tipo]]
+  modelo <- sem_avisos_inofensivos(
+    svyglm(
+      reformulate(c('orientacao_sexual', 'sexo'), variavel),
+      design = desenho_adultos,
+      family = quasibinomial()
+    )
+  )
+  # Razões de chances e IC: exp() dos coeficientes e dos limites
+  sem_avisos_inofensivos(
+    tidy(modelo, conf.int = TRUE, exponentiate = TRUE)
+  ) |>
+    filter(term != '(Intercept)') |>
+    mutate(tipo = tipo, .before = 1)
+}) |>
+  bind_rows()
+```
+
+```{r}
+#| label: tbl-regressao-violencia
+#| tbl-cap: "Razões de chances de sofrer violência (12 meses) segundo a orientação sexual e o sexo, pessoas de 18 anos ou mais, Brasil (regressão logística com o desenho amostral)"
+
+razoes_violencia |>
+  mutate(
+    Termo = if_else(
+      term == 'sexoMulher',
+      'Sexo: Mulher',
+      paste0('Orientação sexual: ', str_remove(term, '^orientacao_sexual'))
+    ),
+    'Razão de chances' = uma_casa(estimate),
+    'p-valor' = p_valor_texto(p.value)
+  ) |>
+  select('Tipo de violência' = tipo, Termo, 'Razão de chances', 'p-valor') |>
+  knitr::kable(align = c('l', 'l', 'r', 'r'))
+```
+
+```{r, fig.height = 6}
+#| label: fig-regressao-violencia
+#| fig-cap: "Razões de chances de sofrer violência (12 meses) segundo a orientação sexual e o sexo, pessoas de 18 anos ou mais, Brasil, com IC de 95% (escala logarítmica)"
+
+# Número com duas casas decimais, para o texto do mouse
+duas_casas <- function(x) format(round(x, 2), nsmall = 2, decimal.mark = ',')
+
+termos <- c(
+  'Homossexual ou bissexual', 'Outra orientação', 'Não sabe ou recusou-se',
+  'Mulher (× homem)'
+)
+
+grafico_razoes <- razoes_violencia |>
+  mutate(
+    termo = if_else(
+      term == 'sexoMulher',
+      'Mulher (× homem)',
+      str_remove(term, '^orientacao_sexual')
+    ),
+    termo = factor(termo, levels = termos),
+    tipo = factor(tipo, levels = unique(tipo)),
+    texto = paste0(
+      tipo,
+      '<br>',
+      termo,
+      ': ',
+      duas_casas(estimate),
+      ' (IC: ',
+      duas_casas(conf.low),
+      ' a ',
+      duas_casas(conf.high),
+      ')',
+      '<br>p-valor: ',
+      p_valor_texto(p.value)
+    )
+  ) |>
+  # Como na figura do agressor, group põe o primeiro termo em cima
+  ggplot(
+    aes(
+      x = estimate,
+      y = tipo,
+      colour = termo,
+      text = texto,
+      group = factor(termo, levels = rev(termos))
+    )
+  ) +
+  # A linha tracejada é a razão de chances 1: chances iguais
+  geom_vline(xintercept = 1, linetype = 'dashed', colour = 'grey50') +
+  geom_linerange(
+    aes(xmin = conf.low, xmax = conf.high),
+    position = position_dodge(width = 0.7)
+  ) +
+  geom_point(position = position_dodge(width = 0.7)) +
+  scale_y_discrete(limits = rev) +
+  scale_colour_viridis_d(end = 0.85) +
+  labs(x = 'Razão de chances (escala logarítmica)', y = NULL, colour = NULL) +
+  theme_minimal()
+
+# Escala logarítmica no plotly, e livre: ao esconder um grupo na legenda
+# (por exemplo, "Outra orientação"), o eixo se ajusta aos que ficaram. As
+# marcas do eixo ficam em valores redondos
+marcas <- c(0.1, 0.25, 0.5, 1, 2, 4, 8, 16)
+
+ggplotly(grafico_razoes, tooltip = 'text') |>
+  escala_livre(eixo = 'x') |>
+  layout(
+    legend = legenda_topo,
+    xaxis = list(
+      type = 'log',
+      tickmode = 'array',
+      tickvals = marcas,
+      ticktext = format(
+        marcas,
+        decimal.mark = ',',
+        drop0trailing = TRUE,
+        trim = TRUE
+      )
+    )
+  ) |>
+  config(displayModeBar = FALSE)
+```
+
+A @tbl-regressao-violencia e a @fig-regressao-violencia mostram que, no Brasil, mantido o sexo, a chance de sofrer violência é maior entre as pessoas homossexuais ou bissexuais do que entre as heterossexuais, nos quatro tipos, com p-valores abaixo de 0,001. A razão de chances cresce com a gravidade da violência: é de mais de três na de qualquer tipo e na psicológica, de mais de quatro na física e de quase oito na sexual. As pessoas que não sabem ou se recusaram a responder também têm chance maior do que as heterossexuais, exceto na violência sexual. As estimativas de "outra orientação" vêm de um grupo muito pequeno e são muito imprecisas: na figura, os seus intervalos de confiança são os mais largos. Clicar em "Outra orientação" na legenda esconde esse grupo, e a escala se ajusta aos demais. Mantida a orientação sexual, as mulheres têm chance maior do que os homens de sofrer violência de qualquer tipo, psicológica e sexual, mas não física, como na @fig-violencia-sexo.
+
+### O semáforo do coeficiente de variação 
+
+O coeficiente de variação ajuda a decidir se uma estimativa pode ser divulgada. O IBGE classifica as estimativas quanto à precisão em faixas de CV (IBGE, 2018) e define o que fazer em cada uma na divulgação dos seus resultados (IBGE, 2024). As cores do semáforo são deste relatório e seguem essas faixas:
+
+| Semáforo | Conceito | Intervalo do CV | Na divulgação do IBGE |
+|---|---|---|---|
+| 🟢 | Exata | Zero | Sem restrição |
+| 🟢 | Ótima | Até 5% | Sem restrição |
+| 🟢 | Boa | Mais de 5% a 15% | Sem restrição |
+| 🟡 | Razoável | Mais de 15% a 30% | Com o alerta de "imprecisa" |
+| 🟠 | Pouco precisa | Mais de 30% a 50% | Com o alerta de "muito imprecisa e uso com precaução" |
+| 🔴 | Imprecisa | Mais de 50% | Suprimida, com um símbolo no lugar |
+
+: Fonte: IBGE (2018), [Coeficiente de variação](https://ftp.ibge.gov.br/Indicadores_Sociais/Sintese_de_Indicadores_Sociais/Indicadores_Sociais_2018_tabulacoes_especiais/documentacao/Coeficiente_de_Variacao.pdf), documentação da Síntese de Indicadores Sociais 2018 (faixas e conceitos); IBGE (2024), [Guia para lidar com estimativas imprecisas](https://biblioteca.ibge.gov.br/visualizacao/livros/liv102146.pdf) (faixas e critérios de divulgação).
+
+Há ainda um caso fora da classificação: ⚪ **sem casos na amostra**, quando nenhuma pessoa da amostra está no numerador. A estimativa é 0%, mas não há como medir a sua precisão: o CV e o IC não existem. Um 0,0 com CV preenchido é diferente: há casos na amostra, e a proporção só ficou abaixo de 0,05% no arredondamento.
+
+As estimativas imprecisas (CV acima de 50%) aparecem nas tabelas deste relatório, com o sinal vermelho, só para mostrar o que esse nível de precisão significa. Numa divulgação, elas não deveriam ser publicadas.
+
+```{r}
+#| label: funcao-semaforo
+
+# Classificação das estimativas quanto à precisão, pelas faixas de CV (%) do
+# IBGE (2018). Os conceitos são do IBGE; as cores, deste relatório
+semaforo <- function(cv) {
+  case_when(
+    is.na(cv) ~ '⚪ sem casos',
+    cv == 0 ~ '🟢 exata',
+    cv <= 5 ~ '🟢 ótima',
+    cv <= 15 ~ '🟢 boa',
+    cv <= 30 ~ '🟡 razoável',
+    cv <= 50 ~ '🟠 pouco precisa',
+    .default = '🔴 imprecisa'
+  )
+}
+```
+
+```{r}
+#| label: tbl-violencia-orientacao
+#| tbl-cap: "Proporção de pessoas de 18 anos ou mais que sofreram violência (12 meses), por tipo e orientação sexual, com o semáforo do CV"
+
+violencia_orientacao |>
+  mutate(precisao = semaforo(cv)) |>
+  arrange(recorte, indicador, orientacao_sexual) |>
+  tabela_precisao()
+```
+
+A @tbl-violencia-orientacao traz as mesmas estimativas da @fig-violencia-orientacao, com as medidas de precisão e o semáforo do CV. No Brasil, o semáforo fica verde em todas as proporções estimadas para as pessoas heterossexuais. Entre as homossexuais ou bissexuais e as que não sabem ou se recusaram a responder, fica verde em todas as proporções, menos na de violência sexual, em que fica amarelo: é o indicador mais raro, e há poucas vítimas em cada grupo. No grupo "outra orientação", nenhuma proporção fica verde: a de qualquer tipo e a psicológica ficam amarelas, a física, laranja, e a sexual, vermelha. O semáforo resume a precisão, mas não substitui o intervalo de confiança: nesse grupo, mesmo as proporções amarelas têm intervalos muito largos.
+
+Quando a estimativa de um grupo é imprecisa, há três caminhos: agregar o grupo a outro com sentido teórico próximo, agregar o território (uma Grande Região em vez de uma UF, ou o Brasil), ou não divulgar a estimativa. Os três têm custos: agregar esconde diferenças dentro do grupo novo, e não divulgar tira o grupo da análise.
+
+### Agregar ou separar?
+
+As publicações do IBGE juntam homossexuais e bissexuais. Separar os dois grupos mostra o que a agregação esconde, e o que custa em precisão:
+
+```{r}
+#| label: violencia-orientacao-detalhada
+#| cache: true
+#| cache.vars: 'violencia_orientacao_detalhada'
+
+# A orientação sexual com homossexuais e bissexuais separados. O update()
+# acrescenta a variável ao desenho, sem refazê-lo
+desenho_detalhado <- update(
+  desenho_adultos,
+  orientacao_detalhada = factor(
+    case_when(
+      Y008 == 1 ~ 'Heterossexual',
+      Y008 == 2 ~ 'Bissexual',
+      Y008 == 3 ~ 'Homossexual'
+    ),
+    levels = c('Heterossexual', 'Homossexual', 'Bissexual')
+  )
+)
+
+violencia_orientacao_detalhada <- proporcao(
+  desenho_detalhado,
+  'violencia',
+  por = c('orientacao_detalhada', 'sexo')
+)
+```
+
+```{r}
+#| label: tbl-violencia-orientacao-detalhada
+#| tbl-cap: "Proporção de pessoas de 18 anos ou mais que sofreram violência (qualquer tipo, 12 meses), por orientação sexual detalhada, com o semáforo do CV"
+
+violencia_orientacao_detalhada |>
+  select(-indicador) |>
+  mutate(precisao = semaforo(cv)) |>
+  arrange(recorte, orientacao_detalhada, sexo) |>
+  tabela_precisao()
+```
+
+A @tbl-violencia-orientacao-detalhada mostra que, no Brasil, a proporção de vítimas de violência é maior entre as pessoas homossexuais e entre as bissexuais do que entre as heterossexuais, para os dois sexos, e os intervalos de confiança não se sobrepõem aos das heterossexuais. As estimativas das pessoas bissexuais são as maiores, sobretudo entre as mulheres, o que a agregação esconde. Mas os intervalos das pessoas homossexuais e bissexuais do mesmo sexo se sobrepõem, e a tabela, sozinha, não permite concluir que as duas proporções são diferentes. Entre mulheres e homens, os intervalos só não se sobrepõem no grupo heterossexual. O custo de separar, aqui também por sexo, aparece na precisão: o semáforo continua verde, mas o CV de cada grupo é bem maior do que o do grupo agregado na @tbl-violencia-orientacao, e o dos homens bissexuais fica perto do limite do amarelo.
+
+### A violência depende da orientação sexual?
+
+O teste qui-quadrado de independência verifica se a violência (qualquer tipo) e a orientação sexual estão associadas:
+
+$$
+\begin{cases}
+H_0: \text{a violência é independente da orientação sexual} \\
+H_1: \text{a violência não é independente da orientação sexual}
+\end{cases}
+$$
+
+```{r}
+#| label: tbl-teste-violencia-orientacao
+#| tbl-cap: "Teste qui-quadrado de independência entre a violência (qualquer tipo, 12 meses) e a orientação sexual, com a correção de Rao-Scott"
+#| cache: true
+
+teste_orientacao <- testa_independencia(
+  desenho_adultos,
+  'violencia',
+  'orientacao_sexual'
+)
+
+tabela_teste(teste_orientacao)
+```
+
+Ao nível de 5%, `r conclusao_teste(teste_orientacao, 'associação entre a violência e a orientação sexual')` (p-valores: `r p_valores_recortes(teste_orientacao)`). Com grupos pequenos, o teste tem pouco poder: não rejeitar a hipótese nula num recorte pode significar só que a amostra não basta para detectar a diferença. Nos recortes com poucas pessoas em alguma combinação de categorias, o `svychisq()` pode avisar que a aproximação do qui-quadrado pode estar incorreta. Esse aviso não é escondido, porque é um alerta real sobre a qualidade do teste.
+
+A @tbl-teste-violencia-orientacao mostra que, no Brasil, há evidência de associação entre a violência e a orientação sexual, mas não diz entre quais grupos está a diferença. Para isso, é preciso voltar à @fig-violencia-orientacao: a diferença mais nítida é a das pessoas homossexuais ou bissexuais, com proporções de vítimas maiores do que entre as heterossexuais.
+
+### Quem não sabe ou se recusou a responder
+
+A proporção de pessoas que não sabem ou se recusaram a responder a orientação sexual também é um resultado. Ela mostra onde a pergunta encontra mais dificuldade. Uma hipótese é que termos como "heterossexual" sejam menos familiares para as pessoas com menos anos de estudo; a proporção por nível de instrução permite ver se os resultados são compatíveis com ela.
+
+```{r}
+#| label: nao-sabe-recusou-instrucao
+#| cache: true
+
+nao_sabe_recusou_instrucao <- proporcao(
+  desenho_adultos,
+  'nao_sabe_recusou',
+  por = c('instrucao', 'sexo')
+)
+```
+
+```{r, fig.height = 4.5}
+#| label: fig-nao-sabe-recusou-instrucao
+#| fig-cap: "Proporção de pessoas de 18 anos ou mais que não sabem ou se recusaram a responder a orientação sexual, por nível de instrução e sexo, com IC de 95%"
+
+nao_sabe_recusou_instrucao |>
+  mutate(
+    instrucao = str_wrap(instrucao, 20),
+    instrucao = factor(instrucao, levels = unique(instrucao))
+  ) |>
+  grafico_precisao(x = 'instrucao')
+```
+
+A @fig-nao-sabe-recusou-instrucao mostra que, no Brasil, a menor proporção estimada de pessoas que não sabem ou se recusaram a responder a orientação sexual é a de quem tem superior completo, para os dois sexos. Entre as mulheres, o intervalo de confiança desse grupo não se sobrepõe ao de nenhum outro nível; entre os homens, sobrepõe-se apenas ao do médio completo e superior incompleto. A proporção, porém, não diminui a cada nível de instrução: a maior estimativa é a de quem tem fundamental completo e médio incompleto, embora o intervalo se sobreponha ao de quem não tem instrução ou tem fundamental incompleto. Em cada nível, os intervalos de mulheres e homens se sobrepõem. A dificuldade com os termos da pergunta pode explicar parte do resultado, mas a categoria junta "não sabe" e "recusou-se", e a figura não separa os dois motivos.
+
+## 8. Parentalidade
+
+### Ter filhos, para homens e mulheres
+
+A proporção de homens que já tiveram filho biológico e a de mulheres que já tiveram parto, por grupo de idade. Lembre que as duas perguntas não são iguais (bloco 4). Os grupos de idade começam aos 15 anos, como nas publicações do IBGE.
+
+```{r}
+#| label: tem-filho-idade
+#| cache: true
+
+tem_filho_idade <- proporcao(
+  desenho,
+  'tem_filho',
+  por = c('faixa_etaria_15', 'sexo')
+)
+```
+
+```{r, fig.height = 4.5}
+#| label: fig-tem-filho-idade
+#| fig-cap: "Proporção de homens que já tiveram filho biológico e de mulheres que já tiveram parto, entre as pessoas de 15 anos ou mais, por grupo de idade, com IC de 95%"
+
+grafico_precisao(tem_filho_idade, x = 'faixa_etaria_15')
+```
+
+A leitura da @fig-tem-filho-idade se concentra nos três primeiros grupos de idade: a partir dos 60 anos, o período reprodutivo das mulheres já terminou, e a proporção descreve outra geração. No Brasil, a maior mudança entre grupos vizinhos é a dos 15 a 29 para os 30 a 39 anos: no primeiro grupo, a minoria já teve filho ou parto; no segundo, a maioria. A proporção é ainda maior dos 40 aos 59 anos, sobretudo entre os homens, o que é compatível com parte das pessoas tendo o primeiro filho depois dos 30. Até os 39 anos, a proporção de mulheres que já tiveram parto é maior do que a de homens que já tiveram filho, e os intervalos de confiança não se sobrepõem; dos 40 aos 59, as proporções são próximas, e os intervalos se sobrepõem, o que sugere que as mulheres têm o primeiro filho mais cedo. A figura não mostra, porém, com que idade os filhos nasceram: quem tem de 30 a 39 anos pode ter tido filho antes dos 30. Para os homens, o IBGE aponta um aumento da idade ao nascimento do primeiro filho, em especial no urbano; para as mulheres, a PNS 2019 não traz essa idade.
+
+```{r}
+#| label: tbl-tem-filho-idade
+#| tbl-cap: "Proporção de homens que já tiveram filho biológico e de mulheres que já tiveram parto, entre as pessoas de 15 anos ou mais, por grupo de idade"
+
+tem_filho_idade |>
+  select(-indicador) |>
+  arrange(recorte, faixa_etaria_15, sexo) |>
+  tabela_precisao()
+```
+
+A @tbl-tem-filho-idade traz as mesmas estimativas da @fig-tem-filho-idade, com as medidas de precisão. No Brasil, o CV é baixo em todos os grupos de idade, para os dois sexos, porque a amostra é grande e as proporções não são pequenas. O maior CV é o das pessoas de 15 a 29 anos, o grupo com as menores proporções.
+
+O número médio de filhos (homens) e de partos (mulheres), pelos mesmos grupos de idade:
+
+```{r}
+#| label: tbl-numero-filhos
+#| tbl-cap: "Número médio de filhos biológicos (homens) e de partos (mulheres), entre as pessoas de 15 anos ou mais, por grupo de idade"
+#| cache: true
+
+numero_filhos_idade <- media(
+  desenho,
+  'numero_filhos',
+  por = c('faixa_etaria_15', 'sexo')
+)
+
+numero_filhos_idade |>
+  arrange(recorte, faixa_etaria_15, sexo) |>
+  tabela_precisao(unidade = 'filhos ou partos')
+```
+
+A @tbl-numero-filhos mostra que, no Brasil, o número médio de filhos (homens) e de partos (mulheres) é maior nos grupos de idade mais velhos, para os dois sexos. Em todos os grupos, a média das mulheres é maior do que a dos homens, e os intervalos de confiança não se sobrepõem. Isso vale até entre as pessoas de 60 anos ou mais, em que a proporção dos homens que já tiveram filho é maior do que a das mulheres que já tiveram parto (@fig-tem-filho-idade): a proporção conta quem teve ao menos um, e a média, quantos. Como a média inclui quem não teve nenhum, ela é baixa entre os mais jovens. O CV é baixo em todos os grupos, e maior dos 15 aos 29 anos. Filhos e partos não são a mesma contagem, e parte da diferença entre os sexos pode vir das próprias perguntas.
+
+### A idade dos homens no nascimento do primeiro filho
+
+A idade ao nascimento do primeiro filho só foi perguntada aos homens. A média é calculada entre os homens que já tiveram filho biológico, por cor ou raça:
+
+```{r}
+#| label: tbl-idade-primeiro-filho
+#| tbl-cap: "Idade média dos homens de 15 anos ou mais no nascimento do primeiro filho, entre os que já tiveram filho biológico, por cor ou raça"
+#| cache: true
+#| cache.vars: 'idade_primeiro_filho'
+
+pais <- sem_avisos_inofensivos(subset(desenho, pai == 1))
+
+idade_primeiro_filho <- media(pais, 'idade_primeiro_filho', por = 'cor_raca')
+
+idade_primeiro_filho |>
+  arrange(recorte, cor_raca) |>
+  tabela_precisao(unidade = 'anos')
+```
+
+A @tbl-idade-primeiro-filho mostra que, no Brasil, os homens brancos tiveram o primeiro filho mais tarde do que os pretos e os pardos: a diferença entre as médias é de mais de um ano e meio, e os intervalos de confiança não se sobrepõem. As médias dos homens pretos e dos pardos são praticamente iguais. No grupo "Outras", com a menor amostra, o intervalo é o mais largo e se sobrepõe ao dos brancos e, por muito pouco, ao dos pretos. A precisão é boa em todos os grupos, com CV baixo até em "Outras". A média só considera os homens que já são pais: ela não descreve os que ainda terão o primeiro filho.
+
+### A participação dos homens no pré-natal
+
+Entre os homens com mulher grávida ou com filho de menos de 6 anos, a proporção dos que acompanharam o pré-natal, por situação do domicílio:
+
+```{r}
+#| label: prenatal-situacao
+#| cache: true
+#| cache.vars: 'prenatal_situacao'
+
+homens_prenatal <- sem_avisos_inofensivos(
+  subset(desenho, !is.na(acompanhou_prenatal))
+)
+
+prenatal_situacao <- proporcao(
+  homens_prenatal,
+  'acompanhou_prenatal',
+  por = 'situacao'
+)
+```
+
+```{r}
+#| label: tbl-prenatal-situacao
+#| tbl-cap: "Proporção de homens de 15 anos ou mais que acompanharam o pré-natal, entre os que tinham mulher grávida ou filho de menos de 6 anos, por situação do domicílio"
+
+prenatal_situacao |>
+  select(-indicador) |>
+  mutate(precisao = semaforo(cv)) |>
+  arrange(recorte, situacao) |>
+  tabela_precisao()
+```
+
+A @tbl-prenatal-situacao mostra que, no Brasil, a proporção de homens que acompanharam o pré-natal é maior no urbano do que no rural: a diferença é de mais de dez pontos percentuais, e os intervalos de confiança não se sobrepõem. O semáforo fica verde nos dois grupos, e o CV é maior no rural. Quem não acompanhou inclui os casos em que a parceira não fez pré-natal (bloco 4). Por isso, a diferença pode refletir tanto a participação dos homens quanto o acesso ao pré-natal, e a tabela não separa as duas coisas.
+
+### Pais e mães jovens: uma regressão
+
+Entre as pessoas de 15 a 29 anos, a chance de já ter tido filho (homens) ou parto (mulheres) depende do sexo, da cor ou raça, do nível de instrução e da situação do domicílio. Uma regressão logística com o desenho amostral (`svyglm()` com `family = quasibinomial()`) estima o efeito de cada característica mantendo as outras fixas. O resultado é apresentado como razão de chances, como no bloco 7. As categorias de referência são homem, branca, sem instrução e fundamental incompleto, e urbano. A regressão é feita só para o Brasil.
+
+```{r}
+#| label: tbl-regressao-filho
+#| tbl-cap: "Razões de chances de ter tido filho (homens) ou parto (mulheres), pessoas de 15 a 29 anos, Brasil (regressão logística com o desenho amostral)"
+#| cache: true
+#| cache.vars: 'razoes_chances'
+
+jovens <- sem_avisos_inofensivos(
+  subset(desenho, idade <= 29 & cor_raca != 'Outras')
+)
+
+modelo_filho <- sem_avisos_inofensivos(
+  svyglm(
+    tem_filho ~ sexo + cor_raca + instrucao + situacao,
+    design = jovens,
+    family = quasibinomial()
+  )
+)
+
+# Razões de chances e IC: exp() dos coeficientes e dos limites
+razoes_chances <- sem_avisos_inofensivos(
+  tidy(modelo_filho, conf.int = TRUE, exponentiate = TRUE)
+) |>
+  filter(term != '(Intercept)')
+
+# Nome legível de cada termo: a variável (pelos rótulos) e a categoria
+rotulo_termo <- function(termo) {
+  variavel <- names(rotulos)[
+    sapply(names(rotulos), \(v) startsWith(termo, v))
+  ][1]
+  paste0(rotulos[[variavel]], ': ', str_remove(termo, variavel))
+}
+
+razoes_chances |>
+  mutate(
+    Termo = sapply(term, rotulo_termo),
+    'Razão de chances' = uma_casa(estimate),
+    'IC de 95%' = paste0(
+      uma_casa(conf.low),
+      '\u00a0a\u00a0',
+      uma_casa(conf.high)
+    ),
+    'p-valor' = p_valor_texto(p.value)
+  ) |>
+  select(Termo, 'Razão de chances', 'IC de 95%', 'p-valor') |>
+  knitr::kable(align = c('l', 'r', 'r', 'r'))
+```
+
+Mantidas as outras características, a chance de uma mulher de 15 a 29 anos já ter tido parto é `r uma_casa(razoes_chances$estimate[razoes_chances$term == 'sexoMulher'])` vez(es) a chance de um homem da mesma idade já ter tido filho. Parte dessa diferença vem das próprias perguntas: as mulheres respondem sobre partos, e os homens sobre filhos que conhecem.
+
+A @tbl-regressao-filho mostra que, mantidas as outras características, as pessoas pretas e as pardas de 15 a 29 anos têm mais chance de já ter tido filho ou parto do que as brancas, e as que vivem no rural, mais do que as do urbano. Nos três níveis de instrução acima da referência, a chance é menor, e a menor estimativa é a do superior completo. Nenhum dos intervalos de confiança inclui o 1, e todos os efeitos são significativos ao nível de 5%. Os intervalos das pessoas pretas e das pardas se sobrepõem, assim como os dos três níveis de instrução entre si. A regressão mostra associações, e não causas: ter filho cedo também pode interromper os estudos, e a idade, que não está no modelo, se relaciona com a instrução e com ter filhos.
+
+## 9. Seu indicador
+
+Para fechar, cada grupo cria um indicador novo, de preferência cruzando duas dimensões do curso, e o acrescenta ao relatório. O caminho é o mesmo dos blocos anteriores: definir o indicador, criar a dummy, estimar com o desenho, apresentar e testar.
+
+<!-- dia: antes de "O exemplo abaixo mostra o caminho completo" -->
+Em grupos, preencham a ficha do indicador, calculem o indicador com o desenho amostral, apresentem o resultado numa tabela com o semáforo do CV e testem uma comparação. Depois, incluam o resultado no [relatório](relatorio.qmd).
+
+::: {.callout-note icon=false}
+## Ficha do indicador
+- **Nome:**
+- **Definição:**
+- **Numerador:**
+- **Denominador:**
+- **População de referência:**
+- **Variáveis da PNS:**
+- **Desagregação:**
+- **Comparação a testar:**
+:::
+
+<!-- /dia -->
+
+O exemplo abaixo mostra o caminho completo para um indicador que cruza a violência e as relações próximas.
+
+::: {.callout-note icon=false}
+## Ficha do indicador (exemplo)
+- **Nome:** Proporção de vítimas de violência por parceiro íntimo
+- **Definição:** pessoas que sofreram violência psicológica, física ou sexual cujo agressor (da única ocorrência ou da mais grave) foi cônjuge, companheiro(a), namorado(a) ou ex, nos 12 meses anteriores à entrevista
+- **Numerador:** pessoas de 18 anos ou mais vítimas de violência por parceiro íntimo em pelo menos um dos três tipos
+- **Denominador:** pessoas de 18 anos ou mais
+- **População de referência:** moradores selecionados de 18 anos ou mais
+- **Variáveis da PNS:** `V006`, `V018`, `V032` (agressor), pelas variáveis `agressor_psicologica`, `agressor_fisica` e `agressor_sexual` do bloco 4
+- **Desagregação:** sexo; Brasil e recortes geográficos
+- **Comparação a testar:** a proporção de vítimas entre as mulheres é igual à observada entre os homens?
+:::
+
+```{r}
+#| label: seu-indicador
+
+# 1. A dummy do numerador, criada no desenho com o update(). O %in% trata
+#    como "não" quem não foi vítima (agressor NA)
+parceiro <- 'Cônjuge, companheiro(a), namorado(a) ou ex'
+
+desenho_adultos <- update(
+  desenho_adultos,
+  violencia_parceiro = if_else(
+    agressor_psicologica %in% parceiro | agressor_fisica %in% parceiro |
+      agressor_sexual %in% parceiro,
+    1,
+    0
+  )
+)
+
+# 2. A proporção por sexo, para o Brasil e os recortes
+violencia_parceiro <- proporcao(desenho_adultos, 'violencia_parceiro')
+```
+
+```{r}
+#| label: tbl-seu-indicador
+#| tbl-cap: "Proporção de pessoas de 18 anos ou mais que sofreram violência por parceiro íntimo (12 meses), por sexo"
+
+violencia_parceiro |>
+  select(-indicador) |>
+  mutate(precisao = semaforo(cv)) |>
+  arrange(recorte, sexo) |>
+  tabela_precisao()
+```
+
+A @tbl-seu-indicador mostra que, no Brasil, a proporção de vítimas de violência por parceiro íntimo entre as mulheres é mais que o dobro da observada entre os homens, e os intervalos de confiança não se sobrepõem. O semáforo fica verde para os dois sexos, com CV maior entre os homens, em que a proporção é menor. Diferente da @fig-agressor-sexo, em que o denominador são as vítimas, aqui ele são todas as pessoas de 18 anos ou mais. Como só o agressor da única ocorrência ou da mais grave de cada tipo é registrado, a proporção pode subestimar a violência por parceiro íntimo.
+
+```{r}
+#| label: tbl-teste-seu-indicador
+#| tbl-cap: "Teste t da diferença entre mulheres e homens na proporção de vítimas de violência por parceiro íntimo"
+
+# 3. A comparação: a diferença entre as proporções de mulheres e homens
+teste_parceiro <- testa_sexo(desenho_adultos, 'violencia_parceiro')
+
+teste_parceiro |>
+  mutate(diferenca = diferenca * 100) |>
+  tabela_teste()
+```
+
+Ao nível de 5%, `r conclusao_teste(teste_parceiro, 'diferença entre mulheres e homens na proporção de vítimas de violência por parceiro íntimo')` (p-valores: `r p_valores_recortes(teste_parceiro)`).
+
+Na @tbl-teste-seu-indicador, a diferença é a proporção de vítimas entre as mulheres menos a proporção entre os homens. No Brasil, ela é positiva e maior do que a da violência de qualquer tipo (@tbl-teste-violencia-sexo): a desigualdade entre os sexos aparece mais quando o agressor é um parceiro íntimo.
+
+<!-- dia: fim -->
+## Encerramento
+
+O mesmo relatório pode ser renderizado para outro recorte geográfico: basta mudar o parâmetro `recortes`, porque a base e o desenho já baixados têm todo o Brasil.
+<!-- /dia -->

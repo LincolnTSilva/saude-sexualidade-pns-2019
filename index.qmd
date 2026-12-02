@@ -53,7 +53,7 @@ Desta vez, a leitura da base e o código de preparação andam mais rápido, par
 1. Localizar no questionário e no dicionário da PNS as variáveis de um indicador, e saber quem respondeu a cada pergunta.
 2. Recodificar variáveis e construir as variáveis dos indicadores de orientação sexual, violência e parentalidade.
 3. Aplicar o desenho amostral e o peso do morador selecionado com os pacotes `srvyr` e `survey`.
-4. Calcular taxas, médias e distribuições, com intervalo de confiança e coeficiente de variação.
+4. Calcular proporções, médias e distribuições, com intervalo de confiança e coeficiente de variação.
 5. Desagregar indicadores por sexo, cor ou raça, idade e território, avaliando a precisão.
 6. Reconhecer os limites de mensuração e os cuidados com grupos numericamente pequenos.
 7. Testar diferenças entre grupos e comunicar os resultados em tabelas e gráficos.
