@@ -112,6 +112,14 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./dia1.html">
  <span class="dropdown-text">Dia 1: da pesquisa aos primeiros indicadores</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./dia2.html">
+ <span class="dropdown-text">Dia 2: violência, orientação sexual e parentalidade</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./relatorio.html">
+ <span class="dropdown-text">Relatório</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -129,6 +137,13 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="./about.html"> 
 <span class="menu-text">Sobre</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/LincolnTSilva/saude-sexualidade-pns-2019"> <i class="bi bi-github" role="img" aria-label="Repositório no GitHub">
+</i> 
+<span class="menu-text"></span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -190,7 +205,7 @@ ul.task-list li input[type="checkbox"] {
 <td>A PNS 2019, leitura da base, recodificação e indicadores com precisão</td>
 </tr>
 <tr class="even">
-<td>Dia 2: violência, orientação sexual e parentalidade (disponível depois do Dia 1)</td>
+<td><a href="./dia2.html">Dia 2: violência, orientação sexual e parentalidade</a></td>
 <td>Análise das três dimensões, grupos pequenos e atividade final</td>
 </tr>
 </tbody>
@@ -198,7 +213,8 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="relatório-final" class="level2">
 <h2 class="anchored" data-anchor-id="relatório-final">Relatório final</h2>
-<p>Relatório em Quarto, parametrizado por recorte geográfico, com os indicadores do curso. Disponível depois do Dia 1.</p>
+<p><a href="./relatorio.html">Relatório em Quarto</a>, parametrizado por recorte geográfico, com os indicadores do curso.</p>
+<p><a href="downloads/relatorio.qmd" class="btn btn-primary"><i class="bi bi-download"></i> Baixar o relatório (.qmd)</a></p>
 </section>
 <section id="dicionário-resumido" class="level2">
 <h2 class="anchored" data-anchor-id="dicionário-resumido">Dicionário resumido</h2>
@@ -507,7 +523,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="indicadores-trabalhados" class="level2">
 <h2 class="anchored" data-anchor-id="indicadores-trabalhados">Indicadores trabalhados</h2>
-<p>Os indicadores calculados no curso, como na tabela “Das variáveis aos indicadores” do bloco 4.</p>
+<p>Os indicadores calculados no <a href="./relatorio.html">relatório</a>, como na tabela “Das variáveis aos indicadores” do bloco 4.</p>
 <table class="caption-top table">
 <caption>Todos os indicadores podem ser desagregados por <code>sexo</code>, <code>cor_raca</code>, <code>faixa_etaria</code>, <code>instrucao</code>, <code>rendimento</code>, <code>situacao</code> e pelo recorte geográfico. Os de violência também por <code>orientacao_sexual</code>.</caption>
 <colgroup>
@@ -542,15 +558,15 @@ ul.task-list li input[type="checkbox"] {
 <td><code>orientacao_sexual</code></td>
 </tr>
 <tr class="odd">
-<td>Taxa de pessoas homossexuais ou bissexuais</td>
-<td>Taxa</td>
+<td>Proporção de pessoas homossexuais ou bissexuais</td>
+<td>Proporção</td>
 <td>Pessoas homossexuais ou bissexuais</td>
 <td>Pessoas de 18 anos ou mais</td>
 <td><code>homo_bi</code></td>
 </tr>
 <tr class="even">
-<td>Taxa de pessoas que não sabem ou se recusaram a responder a orientação sexual</td>
-<td>Taxa</td>
+<td>Proporção de pessoas que não sabem ou se recusaram a responder a orientação sexual</td>
+<td>Proporção</td>
 <td>Pessoas que não sabem ou se recusaram a responder</td>
 <td>Pessoas de 18 anos ou mais</td>
 <td><code>nao_sabe_recusou</code></td>
@@ -563,15 +579,15 @@ ul.task-list li input[type="checkbox"] {
 <td></td>
 </tr>
 <tr class="even">
-<td>Taxa de violência (qualquer tipo), psicológica, física e sexual nos 12 meses</td>
-<td>Taxa</td>
+<td>Proporção de vítimas de violência (qualquer tipo), psicológica, física e sexual nos 12 meses</td>
+<td>Proporção</td>
 <td>Vítimas de cada tipo</td>
 <td>Pessoas de 18 anos ou mais</td>
 <td><code>violencia</code>, <code>violencia_psicologica</code>, <code>violencia_fisica</code>, <code>violencia_sexual</code></td>
 </tr>
 <tr class="odd">
-<td>Taxa de violência sexual alguma vez na vida</td>
-<td>Taxa</td>
+<td>Proporção de vítimas de violência sexual alguma vez na vida</td>
+<td>Proporção</td>
 <td>Vítimas, nos 12 meses ou antes</td>
 <td>Pessoas de 18 anos ou mais</td>
 <td><code>violencia_sexual_vida</code></td>
@@ -591,15 +607,15 @@ ul.task-list li input[type="checkbox"] {
 <td></td>
 </tr>
 <tr class="even">
-<td>Taxa de homens que já foram pais</td>
-<td>Taxa</td>
+<td>Proporção de homens que já foram pais</td>
+<td>Proporção</td>
 <td>Homens com filho biológico</td>
 <td>Homens de 15 anos ou mais</td>
 <td><code>pai</code></td>
 </tr>
 <tr class="odd">
-<td>Taxa de mulheres que já tiveram parto</td>
-<td>Taxa</td>
+<td>Proporção de mulheres que já tiveram parto</td>
+<td>Proporção</td>
 <td>Mulheres com pelo menos um parto</td>
 <td>Mulheres de 15 anos ou mais</td>
 <td><code>mae</code></td>
@@ -619,8 +635,8 @@ ul.task-list li input[type="checkbox"] {
 <td><code>idade_primeiro_filho</code></td>
 </tr>
 <tr class="even">
-<td>Taxa de participação no pré-natal</td>
-<td>Taxa</td>
+<td>Proporção de homens que participaram do pré-natal</td>
+<td>Proporção</td>
 <td>Homens que acompanharam o pré-natal</td>
 <td>Homens com mulher grávida ou com filho de menos de 6 anos</td>
 <td><code>acompanhou_prenatal</code></td>

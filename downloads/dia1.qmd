@@ -1,6 +1,7 @@
 ---
 title: "Dia 1: da pesquisa aos primeiros indicadores"
 subtitle: "3 horas · da pergunta de pesquisa às primeiras estimativas com precisão"
+lang: pt
 code-tools: true
 # Sem larguras fixas: cada coluna das tabelas se ajusta ao conteúdo
 tbl-colwidths: false
@@ -562,18 +563,18 @@ pns <- pns |>
 |---|---|---|---|---|
 | **Orientação sexual** | | | | |
 | Distribuição por orientação sexual | Distribuição | Pessoas em cada categoria | Pessoas de 18 anos ou mais | `orientacao_sexual` |
-| Taxa de pessoas homossexuais ou bissexuais | Taxa | Pessoas homossexuais ou bissexuais | Pessoas de 18 anos ou mais | `homo_bi` |
-| Taxa de pessoas que não sabem ou se recusaram a responder a orientação sexual | Taxa | Pessoas que não sabem ou se recusaram a responder | Pessoas de 18 anos ou mais | `nao_sabe_recusou` |
+| Proporção de pessoas homossexuais ou bissexuais | Proporção | Pessoas homossexuais ou bissexuais | Pessoas de 18 anos ou mais | `homo_bi` |
+| Proporção de pessoas que não sabem ou se recusaram a responder a orientação sexual | Proporção | Pessoas que não sabem ou se recusaram a responder | Pessoas de 18 anos ou mais | `nao_sabe_recusou` |
 | **Violência** | | | | |
-| Taxa de violência (qualquer tipo), psicológica, física e sexual nos 12 meses | Taxa | Vítimas de cada tipo | Pessoas de 18 anos ou mais | `violencia`, `violencia_psicologica`, `violencia_fisica`, `violencia_sexual` |
-| Taxa de violência sexual alguma vez na vida | Taxa | Vítimas, nos 12 meses ou antes | Pessoas de 18 anos ou mais | `violencia_sexual_vida` |
+| Proporção de vítimas de violência (qualquer tipo), psicológica, física e sexual nos 12 meses | Proporção | Vítimas de cada tipo | Pessoas de 18 anos ou mais | `violencia`, `violencia_psicologica`, `violencia_fisica`, `violencia_sexual` |
+| Proporção de vítimas de violência sexual alguma vez na vida | Proporção | Vítimas, nos 12 meses ou antes | Pessoas de 18 anos ou mais | `violencia_sexual_vida` |
 | Agressor e local da ocorrência | Distribuição | Vítimas em cada categoria | Vítimas de cada tipo | `agressor_*`, `local_*` |
 | **Parentalidade** | | | | |
-| Taxa de homens que já foram pais | Taxa | Homens com filho biológico | Homens de 15 anos ou mais | `pai` |
-| Taxa de mulheres que já tiveram parto | Taxa | Mulheres com pelo menos um parto | Mulheres de 15 anos ou mais | `mae` |
+| Proporção de homens que já foram pais | Proporção | Homens com filho biológico | Homens de 15 anos ou mais | `pai` |
+| Proporção de mulheres que já tiveram parto | Proporção | Mulheres com pelo menos um parto | Mulheres de 15 anos ou mais | `mae` |
 | Número médio de filhos (homens) ou de partos (mulheres) | Média | Soma dos filhos ou dos partos | Homens ou mulheres de 15 anos ou mais | `numero_filhos` |
 | Idade média ao nascimento do primeiro filho | Média | Soma das idades | Homens com filho biológico | `idade_primeiro_filho` |
-| Taxa de participação no pré-natal | Taxa | Homens que acompanharam o pré-natal | Homens com mulher grávida ou com filho de menos de 6 anos | `acompanhou_prenatal` |
+| Proporção de homens que participaram do pré-natal | Proporção | Homens que acompanharam o pré-natal | Homens com mulher grávida ou com filho de menos de 6 anos | `acompanhou_prenatal` |
 
 : Todos os indicadores podem ser desagregados por `sexo`, `cor_raca`, `faixa_etaria`, `instrucao`, `rendimento`, `situacao` e pelo recorte geográfico. Os de violência também por `orientacao_sexual`.
 
@@ -581,17 +582,17 @@ pns <- pns |>
 
 ### A estimativa pontual: a soma dos pesos
 
-Cada morador selecionado representa um número de pessoas da população: o seu peso, `V00291`. Uma taxa é a soma dos pesos das pessoas do numerador dividida pela soma dos pesos das pessoas do denominador. Com o `dplyr`, a taxa de pessoas homossexuais ou bissexuais entre os adultos, por sexo, é:
+Cada morador selecionado representa um número de pessoas da população: o seu peso, `V00291`. Uma proporção é a soma dos pesos das pessoas do numerador dividida pela soma dos pesos das pessoas do denominador. Com o `dplyr`, a proporção de pessoas homossexuais ou bissexuais entre os adultos, por sexo, é:
 
 ```{r}
-#| label: taxa-dplyr
+#| label: proporcao-dplyr
 
 pns |>
   filter(adulto == 1) |>
   group_by(sexo) |>
   summarise(
     pessoas_amostra = n(),
-    taxa_homo_bi = sum(V00291 * homo_bi) / sum(V00291) * 100
+    proporcao_homo_bi = sum(V00291 * homo_bi) / sum(V00291) * 100
   )
 ```
 
@@ -615,10 +616,10 @@ getOption('survey.lonely.psu')
 getOption('survey.adjust.domain.lonely')
 ```
 
-Com o desenho, a mesma taxa ganha erro-padrão (EP), intervalo de confiança de 95% (IC) e coeficiente de variação (CV). No `srvyr`, o desenho vira um objeto que aceita os verbos do `dplyr`:
+Com o desenho, a mesma proporção ganha erro-padrão (EP), intervalo de confiança de 95% (IC) e coeficiente de variação (CV). No `srvyr`, o desenho vira um objeto que aceita os verbos do `dplyr`:
 
 ```{r}
-#| label: taxa-srvyr
+#| label: proporcao-srvyr
 #| warning: false
 
 desenho |>
@@ -626,7 +627,7 @@ desenho |>
   filter(adulto == 1) |>
   group_by(sexo) |>
   summarise(
-    taxa_homo_bi = survey_mean(
+    proporcao_homo_bi = survey_mean(
       homo_bi,
       na.rm = TRUE,
       proportion = TRUE,
@@ -634,10 +635,10 @@ desenho |>
       vartype = c('se', 'ci', 'cv')
     )
   ) |>
-  mutate(across(starts_with('taxa_homo_bi'), ~ .x * 100))
+  mutate(across(starts_with('proporcao_homo_bi'), ~ .x * 100))
 ```
 
-- **Intervalo de confiança de 95%:** Para taxas, o IC é calculado na escala logit (`prop_method = 'xlogit'`), que mantém os limites entre 0% e 100%.
+- **Intervalo de confiança de 95%:** Para proporções, o IC é calculado na escala logit (`prop_method = 'xlogit'`), que mantém os limites entre 0% e 100%.
 - **Coeficiente de variação:** o erro-padrão dividido pela estimativa, em %. Permite comparar a precisão de estimativas de escalas diferentes. No bloco 7, ele vira um semáforo.
 
 ::: {.callout-note}
@@ -699,10 +700,10 @@ estima_recortes <- function(desenho, variavel, por) {
 }
 
 # IC na escala logit (por padrão, de 95%), como o prop_method = 'xlogit' do
-# srvyr, e CV, a partir da estimativa e do EP de uma taxa entre 0 e 1; depois,
-# tudo em %. Num grupo sem nenhum caso na amostra (taxa 0) ou só com casos
-# (taxa 1), o logit é infinito: o IC fica NA. Com taxa 0, o CV também fica NA
-# (divisão por zero)
+# srvyr, e CV, a partir da estimativa e do EP de uma proporção entre 0 e 1;
+# depois, tudo em %. Num grupo sem nenhum caso na amostra (proporção 0) ou só
+# com casos (proporção 1), o logit é infinito: o IC fica NA. Com proporção 0,
+# o CV também fica NA (divisão por zero)
 #
 # nivel: nível de confiança do IC (0.95 = 95%). O z é o quantil da normal
 # padrão que deixa (1 - nivel) / 2 em cada cauda: 1,96 para 95%, 1,64 para
@@ -750,11 +751,11 @@ nomes_indicadores <- c(
   acompanhou_prenatal = 'Acompanhou o pré-natal'
 )
 
-# Taxa (média de uma dummy), em %. Aceita várias dummies de uma vez, por
+# Proporção (média de uma dummy), em %. Aceita várias dummies de uma vez, por
 # exemplo variavel = c('violencia_fisica', 'violencia_sexual'): o svyby()
 # estima todas na mesma passada, e a coluna 'indicador' diz de qual dummy é
 # cada linha. nivel: nível de confiança do IC (0.95 = 95%)
-taxa <- function(desenho, variavel, por = 'sexo', nivel = 0.95) {
+proporcao <- function(desenho, variavel, por = 'sexo', nivel = 0.95) {
   estimativas <- estima_recortes(desenho, variavel, por)
 
   # Com uma dummy só, o svyby() chama as colunas de 'nome' e 'se'; com
@@ -842,7 +843,7 @@ rotulos <- c(
 
 # Tabela com a estimativa e as medidas de precisão
 # nivel: o nível de confiança usado na estimativa, só para o título da coluna
-# do IC (o mesmo passado a taxa(), media() ou distribuicao())
+# do IC (o mesmo passado a proporcao(), media() ou distribuicao())
 tabela_precisao <- function(resultado, unidade = '%', nivel = 0.95) {
   tabela <- resultado |>
     mutate(
@@ -910,7 +911,7 @@ grafico_precisao <- function(
   resultado,
   x,
   cor = 'sexo',
-  titulo_y = 'Taxa (%)'
+  titulo_y = 'Proporção (%)'
 ) {
   cores <- if (cor == 'sexo') {
     scale_colour_manual(values = cores_sexo)
@@ -954,6 +955,23 @@ grafico_precisao <- function(
     layout(legend = legenda_topo) |>
     config(displayModeBar = FALSE)
 }
+
+# Libera o eixo vertical: ao esconder uma série na legenda, a escala se ajusta
+# às que ficaram. O ggplotly() fixa os limites e as marcas do eixo
+# eixo: 'y' (o vertical, no padrão) ou 'x' (o horizontal)
+escala_livre <- function(grafico, eixo = 'y') {
+  eixos <- grep(
+    paste0('^', eixo, 'axis'),
+    names(grafico$x$layout),
+    value = TRUE
+  )
+  for (eixo in eixos) {
+    grafico$x$layout[[eixo]]$autorange <- TRUE
+    grafico$x$layout[[eixo]]$range <- NULL
+    grafico$x$layout[[eixo]]$tickmode <- 'auto'
+  }
+  layout(grafico, separators = ',.')
+}
 ```
 
 ### A orientação sexual da população adulta
@@ -979,17 +997,17 @@ orientacao_sexo |>
   tabela_precisao()
 ```
 
-Na @tbl-orientacao-sexo, a distribuição por orientação sexual é parecida entre homens e mulheres no Brasil: a grande maioria se declara heterossexual, e os intervalos de confiança dos dois sexos se sobrepõem em todas as categorias, exceto "outra orientação", que reúne muito poucas pessoas. Cabe destacar que "não sabe ou recusou-se" é a segunda maior categoria, acima de "homossexual ou bissexual". Isso sugere como o tema é sensível: parte das pessoas prefere não revelar a sua orientação sexual, por receio de discriminação ou por falta de privacidade na entrevista, e outra parte pode ter dificuldade com os termos da pergunta. Por isso, a taxa de pessoas homossexuais ou bissexuais mede quem se declarou assim na entrevista e pode subestimar esse grupo.
+Na @tbl-orientacao-sexo, a distribuição por orientação sexual é parecida entre homens e mulheres no Brasil: a grande maioria se declara heterossexual, e os intervalos de confiança dos dois sexos se sobrepõem em todas as categorias, exceto "outra orientação", que reúne muito poucas pessoas. Cabe destacar que "não sabe ou recusou-se" é a segunda maior categoria, acima de "homossexual ou bissexual". Isso sugere como o tema é sensível: parte das pessoas prefere não revelar a sua orientação sexual, por receio de discriminação ou por falta de privacidade na entrevista, e outra parte pode ter dificuldade com os termos da pergunta. Por isso, a proporção de pessoas homossexuais ou bissexuais mede quem se declarou assim na entrevista e pode subestimar esse grupo.
 
-Os resultados estão arredondados para uma casa decimal, como nas publicações do IBGE. Por isso, um 0,0 na estimativa ou no EP não quer dizer zero: uma taxa positiva menor que 0,05% aparece como 0,0. O CV preenchido mostra que há casos na amostra; quando não há nenhum, o IC e o CV aparecem como "–".
+Os resultados estão arredondados para uma casa decimal, como nas publicações do IBGE. Por isso, um 0,0 na estimativa ou no EP não quer dizer zero: uma proporção positiva menor que 0,05% aparece como 0,0. O CV preenchido mostra que há casos na amostra; quando não há nenhum, o IC e o CV aparecem como "–".
 
-A taxa de pessoas homossexuais ou bissexuais por grupo de idade e sexo:
+A proporção de pessoas homossexuais ou bissexuais por grupo de idade e sexo:
 
 ```{r}
 #| label: homo-bi-idade
 #| cache: true
 
-homo_bi_idade <- taxa(
+homo_bi_idade <- proporcao(
   desenho_adultos,
   'homo_bi',
   por = c('faixa_etaria', 'sexo')
@@ -998,7 +1016,7 @@ homo_bi_idade <- taxa(
 
 ```{r, fig.height = 4.5}
 #| label: fig-homo-bi-idade
-#| fig-cap: "Taxa de pessoas homossexuais ou bissexuais entre as pessoas de 18 anos ou mais, por grupo de idade e sexo, com IC de 95%"
+#| fig-cap: "Proporção de pessoas homossexuais ou bissexuais entre as pessoas de 18 anos ou mais, por grupo de idade e sexo, com IC de 95%"
 
 grafico_precisao(homo_bi_idade, x = 'faixa_etaria')
 ```
@@ -1015,11 +1033,11 @@ Os gráficos do relatório são feitos com o `ggplot2` e transformados em gráfi
 Para um relatório em PDF ou Word, basta a função `grafico_precisao()` devolver o objeto `grafico` em vez de chamar o `ggplotly()`: o gráfico sai estático.
 :::
 
-Na @fig-homo-bi-idade, no Brasil, a taxa de pessoas homossexuais ou bissexuais é menor nos grupos de idade mais velhos, para os dois sexos, e os intervalos de confiança de grupos de idade vizinhos não se sobrepõem. Como a PNS 2019 retrata um único momento, a figura não permite separar o efeito da idade do efeito da geração, nem saber quanto da diferença vem da disposição para declarar a orientação sexual.
+Na @fig-homo-bi-idade, no Brasil, a proporção de pessoas homossexuais ou bissexuais é menor nos grupos de idade mais velhos, para os dois sexos, e os intervalos de confiança de grupos de idade vizinhos não se sobrepõem. Como a PNS 2019 retrata um único momento, a figura não permite separar o efeito da idade do efeito da geração, nem saber quanto da diferença vem da disposição para declarar a orientação sexual.
 
 ```{r}
 #| label: tbl-homo-bi-idade
-#| tbl-cap: "Taxa de pessoas homossexuais ou bissexuais entre as pessoas de 18 anos ou mais, por grupo de idade e sexo"
+#| tbl-cap: "Proporção de pessoas homossexuais ou bissexuais entre as pessoas de 18 anos ou mais, por grupo de idade e sexo"
 
 homo_bi_idade |>
   select(-indicador) |>
@@ -1027,27 +1045,40 @@ homo_bi_idade |>
   tabela_precisao()
 ```
 
-A @tbl-homo-bi-idade traz as mesmas estimativas da @fig-homo-bi-idade, com as medidas de precisão. No Brasil, o CV é maior entre as pessoas de 60 anos ou mais, sobretudo entre as mulheres, embora o erro-padrão desse grupo seja o menor: como a taxa é muito pequena, mesmo um erro pequeno é grande em relação a ela. O bloco 7 volta a esse ponto, com uma classificação do CV.
+A @tbl-homo-bi-idade traz as mesmas estimativas da @fig-homo-bi-idade, com as medidas de precisão. No Brasil, o CV é maior entre as pessoas de 60 anos ou mais, sobretudo entre as mulheres, embora o erro-padrão desse grupo seja o menor: como a proporção é muito pequena, mesmo um erro pequeno é grande em relação a ela. O bloco 7 volta a esse ponto, com uma classificação do CV.
 
 Os resultados devem ser lidos com as ressalvas do bloco 1: a pergunta capta a autoidentificação, e a resposta pode ser afetada pelo estigma e pela falta de privacidade. O bloco 7 volta à categoria "não sabe ou recusou-se", por nível de instrução.
 
 ### Exercício: quem não sabe ou se recusou a responder explica a diferença entre as idades?
 
-Na @fig-homo-bi-idade, a taxa de pessoas homossexuais ou bissexuais é menor nos grupos de idade mais velhos. Uma explicação possível é que as pessoas mais velhas tenham mais dificuldade ou menos disposição para responder à pergunta. Se fosse assim, o que se esperaria da taxa de "não sabe ou recusou-se" em cada grupo de idade?
+Na @fig-homo-bi-idade, a proporção de pessoas homossexuais ou bissexuais é menor nos grupos de idade mais velhos. Uma explicação possível é que as pessoas mais velhas tenham mais dificuldade ou menos disposição para responder à pergunta. Se fosse assim, o que se esperaria da proporção de "não sabe ou recusou-se" em cada grupo de idade?
 
-1. Calcule a taxa de pessoas que não sabem ou se recusaram a responder (`nao_sabe_recusou`) por grupo de idade e sexo, entre as pessoas de 18 anos ou mais.
+1. Calcule a proporção de pessoas que não sabem ou se recusaram a responder (`nao_sabe_recusou`) por grupo de idade e sexo, entre as pessoas de 18 anos ou mais.
 2. Faça o gráfico, como na @fig-homo-bi-idade.
-3. Compare os dois gráficos, no Brasil: a taxa de "não sabe ou recusou-se" explica a diferença entre as idades na taxa de pessoas homossexuais ou bissexuais? O que essa comparação não permite saber?
+3. Compare os dois gráficos, no Brasil: a proporção de "não sabe ou recusou-se" explica a diferença entre as idades na proporção de pessoas homossexuais ou bissexuais? O que essa comparação não permite saber?
+
+#### Resolução
 
 ```{r}
-#| label: exercicio-nao-sabe-recusou
+#| label: nao-sabe-recusou-idade
+#| cache: true
 
-# 1. A taxa por grupo de idade e sexo
-
-
-# 2. O gráfico
-
-
+# 1. A proporção por grupo de idade e sexo
+nao_sabe_recusou_idade <- proporcao(
+  desenho_adultos,
+  'nao_sabe_recusou',
+  por = c('faixa_etaria', 'sexo')
+)
 ```
 
-**Sua análise:**
+```{r, fig.height = 4.5}
+#| label: fig-nao-sabe-recusou-idade
+#| fig-cap: "Proporção de pessoas de 18 anos ou mais que não sabem ou se recusaram a responder a orientação sexual, por grupo de idade e sexo, com IC de 95%"
+
+# 2. O gráfico
+grafico_precisao(nao_sabe_recusou_idade, x = 'faixa_etaria')
+```
+
+Se a explicação fosse a dificuldade ou a menor disposição das pessoas mais velhas para responder, a proporção de "não sabe ou recusou-se" deveria ser maior entre elas. A @fig-nao-sabe-recusou-idade mostra que, no Brasil, não é o que acontece: as pessoas de 18 a 29 anos têm as maiores proporções nas duas figuras. São as que mais se declaram homossexuais ou bissexuais e também as que mais não sabem ou se recusam a responder. A partir dos 30 anos, as duas proporções se comportam de forma diferente: a de homossexuais ou bissexuais continua menor a cada grupo, e a de "não sabe ou recusou-se" não segue uma tendência única. Por isso, entre as pessoas mais velhas, a proporção de "não sabe ou recusou-se" é bem maior do que a de homossexuais ou bissexuais, e a possível subestimação desse grupo pesa mais, em termos relativos.
+
+Mesmo assim, essa categoria não parece explicar sozinha a diferença entre as idades: ainda que todas as pessoas que não souberam ou se recusaram a responder fossem homossexuais ou bissexuais, a soma das duas proporções seria maior entre os jovens. A comparação não permite saber por que a pessoa não respondeu, porque a categoria junta "não sabe" e "recusou-se", nem separar o efeito da idade do efeito da geração.
